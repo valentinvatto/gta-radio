@@ -24,6 +24,9 @@ src/
   app.tsx         the app at a glance: its providers, and which view each address shows
   catalogue/      every series, game and station, and what is worked out from them
   player/         the one audio element, and the state the pages read
+  favorites/      the stations the visitor loves
+  category/       the list picked on the homepage
+  storage/        how a choice is kept in the visitor's browser
   views/          one folder per view: what a route shows
   components/     shared UI; layout/ is the frame around every page
   seo/            each page's title and description, and the files search engines read
