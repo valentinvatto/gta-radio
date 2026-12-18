@@ -5,7 +5,7 @@ What changed in each version of Grand Theft Radio. Every change adds its lines u
 
 ## Unreleased
 
-## 1.1.0 - 2026-12-18
+## 2.0.0 - 2026-12-18
 
 ### New
 
