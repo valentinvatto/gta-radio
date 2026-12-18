@@ -8,8 +8,8 @@ import { Container } from '@valentinvatto/grove/container';
 import { SearchField } from '@valentinvatto/grove/searchField';
 
 // Dependencies
-import heroPicture from '/assets/hero.svg';
-import narrowPicture from '/assets/heroNarrow.svg';
+import heroPicture from '@assets/hero.svg';
+import narrowPicture from '@assets/heroNarrow.svg';
 
 interface Props {
 	query: string;

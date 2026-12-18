@@ -15,7 +15,7 @@ import { NavBar, NavBarItem, NavBarItems } from '@valentinvatto/grove/navBar';
 
 // Dependencies
 import { site } from '@radio/seo/site';
-import monogram from '/assets/monogram.svg';
+import monogram from '@assets/monogram.svg';
 
 // Constants
 const LINKS = [

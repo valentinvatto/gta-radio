@@ -5,7 +5,10 @@ import { fileURLToPath } from 'node:url';
 export default defineConfig({
 	plugins: [react()],
 	resolve: {
-		alias: { '@radio': fileURLToPath(new URL('./src', import.meta.url)) },
+		alias: {
+			'@radio': fileURLToPath(new URL('./src', import.meta.url)),
+			'@assets': fileURLToPath(new URL('./assets', import.meta.url)),
+		},
 	},
 	server: { port: 5180 },
 	build: {
