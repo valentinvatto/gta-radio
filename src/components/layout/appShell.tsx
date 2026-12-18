@@ -1,6 +1,8 @@
 import { useLayoutEffect } from 'react';
 import { Page, PageContent } from '@valentinvatto/grove/page';
 import { NavigationType, Outlet, useLocation, useNavigationType } from 'react-router';
+
+// Components
 import { TabTitle } from './tabTitle';
 import { PlayerBar } from './playerBar';
 import { SiteFooter } from './siteFooter';

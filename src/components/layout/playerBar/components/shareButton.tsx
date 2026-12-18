@@ -1,13 +1,7 @@
 import { useState } from 'react';
 import { Share2 } from 'lucide-react';
-
-// Components
-import { ShareDialog } from './shareDialog';
-
-// Grove
 import { IconButton } from '@valentinvatto/grove/iconButton';
-
-// Types
+import { ShareDialog } from './shareDialog';
 import type { RadioStation } from '@radio/catalogue/types';
 
 interface Props {

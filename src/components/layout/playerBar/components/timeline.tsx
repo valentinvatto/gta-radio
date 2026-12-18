@@ -1,6 +1,4 @@
 import { useEffect, useRef } from 'react';
-
-// Dependencies
 import { usePlayer } from '@radio/player/context';
 
 interface Props {

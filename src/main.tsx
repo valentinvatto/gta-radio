@@ -1,6 +1,6 @@
 import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router';
+import { createRoot } from 'react-dom/client';
 import { App } from './app';
 import '@valentinvatto/grove/theme.css';
 import './theme/index.css'; // After Grove's, to win from it.

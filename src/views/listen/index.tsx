@@ -19,9 +19,9 @@ import { Container } from '@valentinvatto/grove/container';
 import { useFavorites } from '@radio/favorites';
 import { usePlayer } from '@radio/player/context';
 import { isInList } from '@radio/catalogue/lists';
-import { setCategory, useCategory } from '@radio/category';
 import { stations } from '@radio/catalogue/stations';
 import { matchesSearch } from '@radio/catalogue/search';
+import { setCategory, useCategory } from '@radio/category';
 
 // Types
 import type { StationList } from '@radio/catalogue/types';

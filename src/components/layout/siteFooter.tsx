@@ -1,5 +1,8 @@
 import { Heart } from 'lucide-react';
 
+// Components
+import { GithubIcon } from './githubIcon';
+
 // Grove
 import { Link } from '@valentinvatto/grove/link';
 import { Footer } from '@valentinvatto/grove/footer';
@@ -9,7 +12,6 @@ import { IconButton } from '@valentinvatto/grove/iconButton';
 
 // Dependencies
 import { site } from '@radio/seo/site';
-import { GithubIcon } from './githubIcon';
 
 export function SiteFooter() {
 	return (

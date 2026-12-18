@@ -1,7 +1,5 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router';
-
-// Dependencies
 import { site } from '@radio/seo/site';
 import { findPage } from '@radio/seo/pages';
 import { usePlayer } from '@radio/player/context';

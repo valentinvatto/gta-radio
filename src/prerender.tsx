@@ -1,6 +1,6 @@
 import { StrictMode } from 'react';
-import { renderToString } from 'react-dom/server';
 import { StaticRouter } from 'react-router';
+import { renderToString } from 'react-dom/server';
 import { App } from './app';
 import { notFoundPage, pages, type PageInfo } from './seo/pages';
 import { renderHead, renderRobots, renderSitemap } from './seo/files';

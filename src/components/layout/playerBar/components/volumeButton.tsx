@@ -1,11 +1,7 @@
 import { Volume2, VolumeX } from 'lucide-react';
-
-// Grove
 import { Slider } from '@valentinvatto/grove/slider';
 import { Popover } from '@valentinvatto/grove/popover';
 import { IconButton } from '@valentinvatto/grove/iconButton';
-
-// Dependencies
 import { usePlayer } from '@radio/player/context';
 
 export function VolumeButton() {
