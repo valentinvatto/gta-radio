@@ -45,6 +45,8 @@ These rules apply to changing code as much as to adding it.
 - What follows comes from the list the station was started in: a game, the favorites or everything. It goes
   round in that list, and the previous and next buttons use it too. Changing the filter changes nothing until
   a station is started from the new list.
+- A shared link opens with its station waiting in the player and the station's game picked on the homepage, as
+  if it was started from there.
 - Moving around a recording turns live off. Only the visitor turns it back on.
 - Components read the player through its hook and never touch the audio element.
 - The status follows the browser's own events, not guesses. Every status is shown in words: archive.org can
@@ -63,7 +65,8 @@ These rules apply to changing code as much as to adding it.
 - A title starts with what people search for and ends with the site's name. A description says what is on
   the page in one or two sentences, under about 160 characters. No two pages share either.
 - The homepage is the hub: every station is on it, in one list ordered by game and then by name. Filtering happens
-  in place; a game or a series never gets a page of its own.
+  in place; a game or a series never gets a page of its own. The browser remembers what was picked; a search looks
+  everywhere and leaves that choice alone.
 - One `h1` per page, and headings in order. What changes the address is a link, never a button.
 - The site's own address is written once, beside its name.
 

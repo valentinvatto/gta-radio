@@ -7,7 +7,7 @@ import { useStoredValue } from '@radio/storage';
 import { useMediaSession } from './useMediaSession';
 import { stations } from '@radio/catalogue/stations';
 import { getBroadcastPosition } from './broadcast';
-import { findSharedStation, forgetSharedStation } from './link';
+import { findSharedStation, settleSharedStation } from './link';
 import { findList, findNeighbour, getListId } from '@radio/catalogue/lists';
 import { liveSetting, loopSetting, resumeSetting, volumeSetting } from './settings';
 
@@ -43,7 +43,7 @@ export function PlayerProvider({ children }: Props) {
 	const isOn = status === 'loading' || status === 'playing';
 
 	// Effects
-	useEffect(forgetSharedStation, []);
+	useEffect(settleSharedStation, []);
 
 	useEffect(() => {
 		if (audioRef.current) audioRef.current.volume = volume;
@@ -197,7 +197,7 @@ function findFirst(): { station: RadioStation; position: number; list: StationLi
 	if (typeof window === 'undefined') return null; // The build writes the pages for everyone, without a visitor.
 
 	const shared = findSharedStation();
-	if (shared) return { station: shared, position: 0, list: 'all' };
+	if (shared) return { station: shared, position: 0, list: shared.game };
 
 	const saved = resumeSetting.read();
 	const station = stations.find(({ key }) => key === saved?.key);

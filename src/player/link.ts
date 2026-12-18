@@ -1,3 +1,4 @@
+import { setCategory } from '@radio/category';
 import { stations } from '@radio/catalogue/stations';
 import type { RadioStation } from '@radio/catalogue/types';
 
@@ -16,8 +17,14 @@ export function findSharedStation(): RadioStation | undefined {
 	return stations.find((station) => station.key === key);
 }
 
-/** Cleans the address, so a reload later doesn't bring the shared station back over one picked since. */
-export function forgetSharedStation(): void {
+/**
+ * Shows the shared station's game on the homepage, then cleans the address, so a reload later doesn't bring the
+ * station back over one picked since.
+ */
+export function settleSharedStation(): void {
+	const station = findSharedStation();
+	if (station) setCategory(station.game);
+
 	const address = new URL(window.location.href);
 	if (!address.searchParams.has(STATION_PARAM)) return;
 

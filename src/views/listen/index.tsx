@@ -19,6 +19,7 @@ import { Container } from '@valentinvatto/grove/container';
 import { useFavorites } from '@radio/favorites';
 import { usePlayer } from '@radio/player/context';
 import { isInList } from '@radio/catalogue/lists';
+import { setCategory, useCategory } from '@radio/category';
 import { stations } from '@radio/catalogue/stations';
 import { matchesSearch } from '@radio/catalogue/search';
 
@@ -29,20 +30,21 @@ export function ListenView() {
 	// Data
 	const player = usePlayer();
 	const favorites = useFavorites();
+	const category = useCategory();
 
 	// State
 	const listRef = useRef<HTMLDivElement>(null);
 	const [query, setQuery] = useState('');
-	const [filter, setFilter] = useState<StationList>('all');
 
 	// Derived values
+	const filter = query ? 'all' : category; // A search looks everywhere, and leaves the category as it was.
 	const isOneGame = typeof filter === 'object';
 	const shown = stations.filter((station) => isInList(station, filter, favorites) && matchesSearch(station, query));
 
 	// Handlers
-	function handleSearch(next: string) {
-		setQuery(next);
-		if (next) setFilter('all'); // A search looks everywhere, whatever was picked before.
+	function handlePick(next: StationList) {
+		setQuery('');
+		setCategory(next);
 	}
 
 	function handleSurprise() {
@@ -50,16 +52,11 @@ export function ListenView() {
 		player.play(others[Math.floor(Math.random() * others.length)], 'all');
 	}
 
-	function handleShowAll() {
-		setQuery('');
-		setFilter('all');
-	}
-
 	return (
 		<>
 			<Hero
 				query={query}
-				onSearch={handleSearch}
+				onSearch={setQuery}
 				onSearchSubmit={() => listRef.current?.scrollIntoView()}
 				onSurprise={handleSurprise}
 			/>
@@ -70,7 +67,7 @@ export function ListenView() {
 							<Text variant="h2" id="browse">
 								Browse by game
 							</Text>
-							<GameFilter value={filter} onChange={setFilter} />
+							<GameFilter value={filter} onChange={handlePick} />
 						</Stack>
 						<div className="listen-layout">
 							<div ref={listRef}>
@@ -84,7 +81,7 @@ export function ListenView() {
 										</div>
 									</Inline>
 									{shown.length === 0 && (
-										<NoStations isSearch={query !== ''} onShowAll={handleShowAll} />
+										<NoStations isSearch={query !== ''} onShowAll={() => handlePick('all')} />
 									)}
 									<Grid
 										as="ul"
