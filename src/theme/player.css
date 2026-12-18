@@ -309,7 +309,8 @@ html:has(.player) {
 	}
 }
 
-@media (min-width: 48rem) {
+/* Not on a phone held sideways: turned back, it would go on looping with no button to stop it */
+@media (min-width: 48rem) and (min-height: 30rem) {
 	.player__loop {
 		display: contents;
 	}
