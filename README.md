@@ -77,6 +77,9 @@ serves that branch as it is. To connect it, once, after the first `pnpm ship`:
 3. In **Settings → Build → Branch control**, set preview branches to **None**. The other branches hold
    source code, not a site.
 
+A blank page whose console says `Failed to load module script` means that Cloudflare serves the source code of
+`main` instead of `dist`: check step 2.
+
 The site's own address is in [src/seo/site.ts](src/seo/site.ts). Change it there when the domain
 changes: search engines and link previews use it.
 
