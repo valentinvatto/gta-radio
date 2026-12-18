@@ -20,7 +20,8 @@ What changed in each version of Grand Theft Radio. Every change adds its lines u
 - ⏭️ **The next station stays in your list.** Start one from San Andreas or from your favorites, and what
   plays after it comes from there too.
 - 🎛️ **A calmer player.** One row: play in the middle, the line along the top edge, and the volume behind its
-  button. The loop button shows only off live, and "Back to live" is now "Go live".
+  button. On a computer it names the game too. The loop button shows only off live, and "Back to live" is now
+  "Go live".
 - 🔊 **Your volume is remembered.**
 - 🌿 **New colours and a new top of the homepage,** in the green of Grove Street.
 - ⭐ **A new logo:** a G with its star. The picture shown when you share the site now has stations on it.
@@ -29,11 +30,12 @@ What changed in each version of Grand Theft Radio. Every change adds its lines u
   VI:MP, the multiplayer for GTA VI.
 - 🎮 **Pick a game by its logo** on the homepage.
 - 🏷️ **Cleaner cards.** Genres are gone, from the cards and from search.
-- ⏳ **You can see a station load.** The play button spins until it plays, a press still stops it, and the player no longer
+- ⏳ **You can see a station load.** The play button spins until it plays, and the player no longer
   jumps on a phone.
 - ⚡ **Less blinking** when the page loads: headings no longer jump, and opening the volume or share no longer
   shakes the page.
-- 📱 **On a phone, the heart is on the station's card** instead of in the player.
+- 📱 **A player made for phones.** Two rows with room for your thumb: previous and next are there now, and so are
+  the heart, share and live.
 
 ## 1.0.0 - 2026-12-18
 

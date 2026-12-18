@@ -13,7 +13,6 @@ import { HeartButton } from '@radio/components/heartButton';
 // Grove
 import { Text } from '@valentinvatto/grove/text';
 import { Image } from '@valentinvatto/grove/image';
-import { Spinner } from '@valentinvatto/grove/spinner';
 import { Container } from '@valentinvatto/grove/container';
 import { IconButton } from '@valentinvatto/grove/iconButton';
 
@@ -22,7 +21,7 @@ import { usePlayer } from '@radio/player/context';
 
 // Constants
 const STATUS = {
-	loading: { text: 'Tuning in', icon: Pause, action: 'Pause' },
+	loading: { text: 'Buffering', icon: Pause, action: 'Pause' },
 	playing: { text: 'Playing', icon: Pause, action: 'Pause' },
 	paused: { text: 'Paused', icon: Play, action: 'Play' },
 	failed: { text: 'No signal. Try again?', icon: RotateCw, action: 'Try again' },
@@ -73,7 +72,9 @@ export function PlayerBar() {
 	const { text, icon, action } = STATUS[status];
 	const shown = dragged ?? position;
 	const played = { '--played': duration ? shown / duration : 0 } as CSSProperties; // React's type has no custom properties.
-	const hasTime = !isLive && duration !== null && status !== 'failed';
+	const isInterrupted = status === 'loading' || status === 'failed';
+	const isOnAir = isLive && status === 'playing';
+	const hasTime = !isLive && duration !== null && !isInterrupted;
 
 	return (
 		<section className="player" aria-label="Player">
@@ -85,13 +86,21 @@ export function PlayerBar() {
 							<Image src={station.coverUrl} alt="" radius="control" bordered={false} priority />
 						</div>
 						<div className="player__name">
-							<Text variant="title" as="p" truncate>
+							<Text variant="label" as="p" truncate>
 								{station.name}
 							</Text>
-							<div className={`player__status ${hasTime ? 'player__status--timed' : ''}`}>
-								<div role="status">
+							<div className="player__status">
+								{!isInterrupted && (
+									<div className={`player__game ${isOnAir || hasTime ? 'player__game--led' : ''}`}>
+										<Text variant="caption" tone="soft" truncate>
+											{station.game.shortName}
+										</Text>
+									</div>
+								)}
+								{/* Always there, so screen readers hear it change. The button already shows playing and paused. */}
+								<div role="status" className={isInterrupted || isOnAir ? '' : 'player__unseen'}>
 									<Text variant="caption" tone="soft" truncate>
-										{status === 'playing' && isLive ? 'On air' : text}
+										{isOnAir ? 'On air' : text}
 									</Text>
 								</div>
 								{hasTime && (
@@ -101,31 +110,20 @@ export function PlayerBar() {
 								)}
 							</div>
 						</div>
-						<div className="player__wide">
+						<div className="player__heart">
 							<HeartButton station={station} />
 						</div>
 					</div>
 					<div className="player__buttons">
-						<div className="player__more">
-							<IconButton icon={SkipBack} aria-label="Previous station" onPress={() => step(-1)} />
-						</div>
-						<div className="player__play">
-							<IconButton
-								icon={icon}
-								aria-label={action}
-								variant="primary"
-								onPress={isOn ? pause : resume}
-							/>
-							{/* Around the icon, not Grove's isLoading: that ignores presses, and a slow station must be easy to stop. */}
-							{status === 'loading' && (
-								<span className="player__spinner">
-									<Spinner size={32} tone="current" label={null} />
-								</span>
-							)}
-						</div>
-						<div className="player__more">
-							<IconButton icon={SkipForward} aria-label="Next station" onPress={() => step(1)} />
-						</div>
+						<IconButton icon={SkipBack} aria-label="Previous station" onPress={() => step(-1)} />
+						<IconButton
+							icon={icon}
+							aria-label={action}
+							variant="primary"
+							isLoading={status === 'loading'}
+							onPress={isOn ? pause : resume}
+						/>
+						<IconButton icon={SkipForward} aria-label="Next station" onPress={() => step(1)} />
 					</div>
 					<div className="player__buttons player__buttons--end">
 						{!isLive && (
@@ -139,13 +137,15 @@ export function PlayerBar() {
 							</div>
 						)}
 						<LiveButton />
-						<div className="player__wide">
+						<div className="player__volume-button">
 							<VolumeButton />
 						</div>
 						<div className="player__share">
 							<ShareButton station={station} />
 						</div>
-						<IconButton icon={X} aria-label="Close the player" onPress={stop} />
+						<div className="player__close">
+							<IconButton icon={X} aria-label="Close the player" onPress={stop} />
+						</div>
 					</div>
 				</div>
 			</Container>
