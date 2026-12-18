@@ -1,4 +1,3 @@
-import { resumeSetting } from './settings';
 import { stations } from '@radio/catalogue/stations';
 import type { RadioStation } from '@radio/catalogue/types';
 
@@ -10,16 +9,18 @@ export function getStationLink(station: RadioStation): string {
 	return `${window.location.origin}/?${STATION_PARAM}=${station.key}`;
 }
 
-/**
- * Puts the station a shared link names where the player looks for last time's. The address loses it, so a
- * reload later doesn't bring it back over whatever was picked since.
- */
-export function openSharedStation(): void {
+/** The station a shared link asks for, if this page was opened with one. */
+export function findSharedStation(): RadioStation | undefined {
+	const key = new URL(window.location.href).searchParams.get(STATION_PARAM);
+
+	return stations.find((station) => station.key === key);
+}
+
+/** Cleans the address, so a reload later doesn't bring the shared station back over one picked since. */
+export function forgetSharedStation(): void {
 	const address = new URL(window.location.href);
-	const key = address.searchParams.get(STATION_PARAM);
-	if (key === null) return;
+	if (!address.searchParams.has(STATION_PARAM)) return;
 
 	address.searchParams.delete(STATION_PARAM);
 	window.history.replaceState(window.history.state, '', address);
-	if (stations.some((station) => station.key === key)) resumeSetting.save({ key, position: 0, list: 'all' });
 }

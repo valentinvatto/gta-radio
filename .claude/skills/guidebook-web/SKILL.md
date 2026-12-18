@@ -142,7 +142,7 @@ The order in `AGENTS.md` always holds. On top of it:
 ## Playbook: add a view
 
 1. **The view.** A folder in `views/` whose `index` exports `<Name>View`.
-2. **The route.** Add it to the route list. No layout or logic in the router.
+2. **The route.** Add it to the routes in `app.tsx`. No layout or logic there.
 3. **The page.** Add its address, title and description to the list of pages; the sitemap follows.
 4. **The way there.** A link in the navigation, the footer or where someone would look for it.
 5. **Build, and read the written HTML file:** the text must be in it.

@@ -56,7 +56,7 @@ place in the downloads.
 
 ## Development
 
-You need Node 22.18 or newer, and a GitHub token for [Grove](https://github.com/valentinvatto/grove#setup),
+You need Node 22.22 or newer, and a GitHub token for [Grove](https://github.com/valentinvatto/grove#setup),
 which GitHub asks for even when a package is public. Once per computer, make a classic token with only
 `read:packages` and save it outside this project:
 

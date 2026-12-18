@@ -7,6 +7,7 @@ import { useStoredValue } from '@radio/storage';
 import { useMediaSession } from './useMediaSession';
 import { stations } from '@radio/catalogue/stations';
 import { getBroadcastPosition } from './broadcast';
+import { findSharedStation, forgetSharedStation } from './link';
 import { findList, findNeighbour, getListId } from '@radio/catalogue/lists';
 import { liveSetting, loopSetting, resumeSetting, volumeSetting } from './settings';
 
@@ -31,10 +32,10 @@ export function PlayerProvider({ children }: Props) {
 
 	// State
 	const audioRef = useRef<HTMLAudioElement>(null);
-	const [last] = useState(findLast); // Waits in the bar, paused: music starts only when someone presses something.
-	const startRef = useRef(last?.position ?? 0); // Where a recording starts when it isn't live, in seconds.
-	const [station, setStation] = useState<RadioStation | null>(last?.station ?? null);
-	const [list, setList] = useState<StationList>(last?.list ?? 'all'); // Where the next station comes from.
+	const [first] = useState(findFirst); // Waits in the bar, paused: music starts only when someone presses something.
+	const startRef = useRef(first?.position ?? 0); // Where a recording starts when it isn't live, in seconds.
+	const [station, setStation] = useState<RadioStation | null>(first?.station ?? null);
+	const [list, setList] = useState<StationList>(first?.list ?? 'all'); // Where the next station comes from.
 	const [status, setStatus] = useState<PlayerStatus>('paused');
 	const [duration, setDuration] = useState<number | null>(null);
 
@@ -42,6 +43,8 @@ export function PlayerProvider({ children }: Props) {
 	const isOn = status === 'loading' || status === 'playing';
 
 	// Effects
+	useEffect(forgetSharedStation, []);
+
 	useEffect(() => {
 		if (audioRef.current) audioRef.current.volume = volume;
 	}, [volume]);
@@ -189,9 +192,12 @@ export function PlayerProvider({ children }: Props) {
 }
 
 // Internals
-/** Read once, not followed: it is saved every few seconds. */
-function findLast(): { station: RadioStation; position: number; list: StationList } | null {
+/** What waits in the bar: a shared link's station, or else the last one. Read once, not followed. */
+function findFirst(): { station: RadioStation; position: number; list: StationList } | null {
 	if (typeof window === 'undefined') return null; // The build writes the pages for everyone, without a visitor.
+
+	const shared = findSharedStation();
+	if (shared) return { station: shared, position: 0, list: 'all' };
 
 	const saved = resumeSetting.read();
 	const station = stations.find(({ key }) => key === saved?.key);

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Menu } from 'lucide-react';
-import { Link, useLocation } from '@tanstack/react-router';
+import { Link, useLocation } from 'react-router';
 
 // Grove
 import { Show } from '@valentinvatto/grove/show';

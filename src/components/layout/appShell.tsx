@@ -1,38 +1,32 @@
-import { useCallback } from 'react';
-import { ThemeProvider } from '@valentinvatto/grove';
+import { useLayoutEffect } from 'react';
 import { Page, PageContent } from '@valentinvatto/grove/page';
-import { Outlet, useRouter } from '@tanstack/react-router';
-
-// Components
+import { NavigationType, Outlet, useLocation, useNavigationType } from 'react-router';
 import { TabTitle } from './tabTitle';
 import { PlayerBar } from './playerBar';
 import { SiteFooter } from './siteFooter';
 import { SiteHeader } from './siteHeader';
 
-// Dependencies
-import { PlayerProvider } from '@radio/player';
-
-// The player sits above the pages, so the music goes on while someone looks around.
 export function AppShell() {
-	// State
-	const router = useRouter();
+	// Data
+	const { key } = useLocation(); // New on every visit, also to the page that is already open.
+	const navigation = useNavigationType();
 
-	// Handlers
-	const handleNavigate = useCallback((to: string) => router.history.push(to), [router]);
+	// Effects
+	useLayoutEffect(() => {
+		if (navigation !== NavigationType.Pop) window.scrollTo(0, 0); // On back and forward the browser finds the old place.
+	}, [key, navigation]);
 
 	return (
-		<ThemeProvider navigate={handleNavigate}>
-			<PlayerProvider>
-				<TabTitle />
-				<Page>
-					<SiteHeader />
-					<PageContent>
-						<Outlet />
-					</PageContent>
-					<SiteFooter />
-					<PlayerBar />
-				</Page>
-			</PlayerProvider>
-		</ThemeProvider>
+		<>
+			<TabTitle />
+			<Page>
+				<SiteHeader />
+				<PageContent>
+					<Outlet />
+				</PageContent>
+				<SiteFooter />
+				<PlayerBar />
+			</Page>
+		</>
 	);
 }

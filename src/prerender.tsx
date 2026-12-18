@@ -1,7 +1,7 @@
 import { StrictMode } from 'react';
 import { renderToString } from 'react-dom/server';
-import { RouterProvider } from '@tanstack/react-router';
-import { createAppRouter } from './router';
+import { StaticRouter } from 'react-router';
+import { App } from './app';
 import { notFoundPage, pages, type PageInfo } from './seo/pages';
 import { renderHead, renderRobots, renderSitemap } from './seo/files';
 
@@ -13,23 +13,21 @@ const APP_SLOT = '<!-- app -->';
 
 // Functions
 /** What the build adds beside the app: one HTML file per address, and what search engines ask for. */
-export async function renderFiles(template: string): Promise<SiteFile[]> {
-	const files = await Promise.all([...pages, notFoundPage].map((page) => renderPage(template, page)));
-
+export function renderFiles(template: string): SiteFile[] {
 	return [
-		...files,
+		...[...pages, notFoundPage].map((page) => renderPage(template, page)),
 		{ name: 'sitemap.xml', content: renderSitemap() },
 		{ name: 'robots.txt', content: renderRobots() },
 	];
 }
 
 // Internals
-async function renderPage(template: string, page: PageInfo): Promise<SiteFile> {
-	const router = createAppRouter(page.path);
-	await router.load();
+function renderPage(template: string, page: PageInfo): SiteFile {
 	const html = renderToString(
 		<StrictMode>
-			<RouterProvider router={router} />
+			<StaticRouter location={page.path}>
+				<App />
+			</StaticRouter>
 		</StrictMode>
 	);
 

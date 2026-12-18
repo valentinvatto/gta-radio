@@ -23,7 +23,7 @@ try {
 
 	/** @type {typeof import('../../src/prerender')} */
 	const { renderFiles } = await import(pathToFileURL(path.resolve(RENDERER, 'prerender.js')).href);
-	const files = await renderFiles(readFileSync(path.join(SITE, 'index.html'), 'utf8'));
+	const files = renderFiles(readFileSync(path.join(SITE, 'index.html'), 'utf8'));
 	for (const { name, content } of files) writeSiteFile(name, content);
 
 	printMessage(`Built ${files.length} pages and search engine files into ${SITE}/.`);

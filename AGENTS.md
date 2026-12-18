@@ -15,14 +15,15 @@ reformat or reorganize unrelated files.
 
 ## Stack and layout
 
-TypeScript, React and Vite, with TanStack Router. A static site: no server and no database. One
+TypeScript, React and Vite, with React Router. A static site: no server and no database. One
 package, pnpm.
 
 ```text
 src/
+  main.tsx        starts the app in the browser
+  app.tsx         the app at a glance: its providers, and which view each address shows
   catalogue/      every series, game and station, and what is worked out from them
   player/         the one audio element, and the state the pages read
-  router/         the route list: path -> view
   views/          one folder per view: what a route shows
   components/     shared UI; layout/ is the frame around every page
   seo/            each page's title and description, and the files search engines read
