@@ -27,7 +27,7 @@ export function Hero({ query, onSearch, onSearchSubmit, onSurprise }: Props) {
 							The mission can wait.
 						</Text>
 						<Text variant="body-lg" align="center">
-							The radio from GTA V, GTA IV, San Andreas and more, all in one place.
+							The radio from GTA VI, GTA V, San Andreas and more, all in one place.
 						</Text>
 						<div className="hero__panel">
 							<Surface padding="md" radius="dialog">

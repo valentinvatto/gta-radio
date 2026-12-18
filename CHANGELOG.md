@@ -7,6 +7,7 @@ What changed in each version of Grand Theft Radio. Every change adds its lines u
 
 ### New
 
+- 🌴 **Two more games: GTA VI and Vice City.** 34 new stations, which makes 97 from seven games.
 - 🔗 **Share a station.** Press share in the player and copy the link. It opens the site with that station
   picked, ready to play, among the others from its game.
 - ⏯️ **Your station waits for you.** Come back or reload, and the last station is still in the player, one

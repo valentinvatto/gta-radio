@@ -1,12 +1,8 @@
 import type { ReactNode } from 'react';
-
-// Grove
 import { Text } from '@valentinvatto/grove/text';
 import { Stack } from '@valentinvatto/grove/stack';
 import { Section } from '@valentinvatto/grove/section';
 import { Container } from '@valentinvatto/grove/container';
-
-// Dependencies
 import { site } from '@radio/seo/site';
 
 export function AboutView() {
@@ -32,13 +28,13 @@ export function AboutView() {
 						</Text>
 						<Text>
 							That was years ago, and people still turn up in that thread asking for links, and thanking
-							me for it. So this is that comment, grown up: every station in one place, a press away, and
+							me for it. So this is that comment, grown up: the stations in one place, a press away, and
 							nobody has to spend an afternoon hunting for it.
 						</Text>
 					</Stack>
 					<Answer question="Is it really live?">
-						Sort of. We like to simulate the feeling of a radio: a station keeps going while you're away,
-						you join it where it is right now, and everyone else hears the same.
+						Sort of. It works like the radio in a car: a station keeps going while you're away, you join it
+						where it is right now, and everyone else hears the same.
 					</Answer>
 					<Answer question="Am I stuck with a song I don't like?">
 						No. Drag the line, or go back to the start, however you want. That turns live off, and it stays

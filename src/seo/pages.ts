@@ -19,7 +19,7 @@ export const pages: PageInfo[] = [
 		path: '/',
 		title: `${site.name}: listen to GTA radio stations online`,
 		description:
-			'The mission can wait. Listen to the radio from GTA V, GTA IV, San Andreas, Vice City Stories and GTA III, free in your browser.',
+			'The mission can wait. Listen to the radio from GTA VI, GTA V, GTA IV, San Andreas, Vice City and GTA III, free in your browser.',
 	},
 	{
 		path: '/downloads',

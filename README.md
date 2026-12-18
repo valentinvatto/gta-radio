@@ -8,8 +8,8 @@
 You steal a car, your song comes on, and the mission can wait. This site is for that song: pick a
 station and listen, without starting the game.
 
-It starts with Grand Theft Auto: 63 stations from GTA V, GTA IV, San Andreas, Vice City Stories and
-GTA III. Other games we love can join later.
+It starts with Grand Theft Auto: 97 stations from GTA VI, GTA V, GTA IV, San Andreas, Vice City
+Stories, Vice City and GTA III. Other games we love can join later.
 
 Like in the games, the stations never stop. You tune in to the middle of a song, and so does everyone
 else who is listening. Rather listen your way? Drag the line, and live stays off until you want it back.
@@ -40,7 +40,7 @@ files; it only plays them from there:
   each station where the clock says it is.
 - **The pages** (`src/views`): React, with [Grove](https://github.com/valentinvatto/grove) for the
   look. The build writes each page as a finished HTML file, so search engines can read it.
-- **Favorites** (`src/favorites`): kept in the visitor's own browser.
+- **Favorites and the picked game** (`src/favorites`, `src/category`): kept in the visitor's own browser.
 - **Hosting**: plain files on Cloudflare Pages. There is no server and no database.
 
 ## Add a station
