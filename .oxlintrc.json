@@ -1,0 +1,101 @@
+{
+	"$schema": "./node_modules/oxlint/configuration_schema.json",
+	"plugins": ["typescript", "unicorn", "oxc", "import", "react", "jsx-a11y", "vitest", "promise"],
+	"categories": {
+		"correctness": "error",
+		"suspicious": "error"
+	},
+	"rules": {
+		"eqeqeq": ["error", "smart"],
+		"no-var": "error",
+		"prefer-const": "error",
+		"no-console": ["error", { "allow": ["warn", "error"] }],
+		"no-param-reassign": "error",
+		"no-else-return": "error",
+		"no-useless-return": "error",
+		"curly": ["error", "multi-line"],
+
+		"typescript/no-floating-promises": "error",
+		"typescript/no-misused-promises": "error",
+		"typescript/await-thenable": "error",
+		"typescript/return-await": ["error", "in-try-catch"],
+		"typescript/only-throw-error": "error",
+		"typescript/prefer-promise-reject-errors": "error",
+		"typescript/switch-exhaustiveness-check": "error",
+		"typescript/no-explicit-any": "error",
+		"typescript/no-non-null-assertion": "error",
+		"typescript/no-unnecessary-type-assertion": "error",
+		"typescript/no-unnecessary-type-arguments": "error",
+		"typescript/no-deprecated": "error",
+		"typescript/ban-ts-comment": ["error", { "ts-expect-error": "allow-with-description" }],
+		"typescript/consistent-type-imports": "error",
+		"typescript/prefer-nullish-coalescing": ["error", { "ignorePrimitives": { "string": true } }],
+		"typescript/prefer-optional-chain": "error",
+		"typescript/no-unsafe-argument": "error",
+		"typescript/no-unsafe-assignment": "error",
+		"typescript/no-unsafe-call": "error",
+		"typescript/no-unsafe-member-access": "error",
+		"typescript/no-unsafe-return": "error",
+
+		"import/no-cycle": "error",
+		"import/no-self-import": "error",
+		"import/no-duplicates": "error",
+
+		"react/rules-of-hooks": "error",
+		"jsx-a11y/no-autofocus": ["error", { "ignoreNonDOM": true }],
+		"jsx-a11y/no-noninteractive-element-interactions": [
+			"error",
+			{ "handlers": ["onClick", "onMouseDown", "onMouseUp", "onKeyPress", "onKeyDown", "onKeyUp"] }
+		],
+		"react/exhaustive-deps": "error",
+		"react/jsx-no-useless-fragment": "error",
+
+		"vitest/no-focused-tests": "error",
+		"vitest/no-disabled-tests": "error",
+		"vitest/valid-expect": ["error", { "maxArgs": 2 }],
+
+		"react/react-in-jsx-scope": "off",
+		"react/exhaustive-effect-dependencies": "off",
+		"react/no-array-index-key": "off",
+		"typescript/require-await": "off",
+		"typescript/consistent-return": "off",
+		"typescript/no-unsafe-type-assertion": "off",
+		"unicorn/consistent-function-scoping": "off",
+		"unicorn/no-array-sort": "off",
+		"unicorn/no-array-reverse": "off",
+		"import/no-unassigned-import": "off",
+		"promise/always-return": "off",
+		"vitest/expect-expect": "off",
+		"jsx-a11y/prefer-tag-over-role": "off",
+		"jsx-a11y/media-has-caption": "off",
+		"no-underscore-dangle": "off"
+	},
+	"overrides": [
+		{
+			"files": ["**/tests/**", "**/*.test.ts", "**/*.test.tsx"],
+			"rules": {
+				"typescript/no-non-null-assertion": "off",
+				"typescript/no-unsafe-argument": "off",
+				"typescript/no-unsafe-assignment": "off",
+				"typescript/no-unsafe-call": "off",
+				"typescript/no-unsafe-member-access": "off",
+				"typescript/no-unsafe-return": "off"
+			}
+		},
+		{
+			"files": ["**/*.js", "**/*.mjs"],
+			"rules": {
+				"typescript/no-unsafe-argument": "off",
+				"typescript/no-unsafe-assignment": "off",
+				"typescript/no-unsafe-call": "off",
+				"typescript/no-unsafe-member-access": "off",
+				"typescript/no-unsafe-return": "off"
+			}
+		},
+		{
+			"files": ["src/router/**"],
+			"rules": { "typescript/only-throw-error": "off" }
+		}
+	],
+	"ignorePatterns": ["**/dist/**", "**/dist-prerender/**", "**/node_modules/**"]
+}

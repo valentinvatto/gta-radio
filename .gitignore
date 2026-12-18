@@ -1,1 +1,14 @@
-.plans
+node_modules/
+# Built by the release and pushed to the dist branch, never committed here
+dist/
+dist-prerender/
+*.tsbuildinfo
+*.log
+
+# Secrets: real values never get committed.
+.env
+.env.*
+!.env.example
+
+# Designs and implementation plans; local working notes.
+.plans/

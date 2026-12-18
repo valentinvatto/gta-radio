@@ -1,0 +1,136 @@
+/* Floats above the page, at the bottom of the window */
+.player {
+	position: sticky;
+	bottom: 0;
+	z-index: 20; /* Below the navigation. */
+	padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+	pointer-events: none;
+}
+
+/* Keeps what the keyboard reaches out from under the player */
+html:has(.player) {
+	scroll-padding-bottom: 11rem;
+}
+
+.player__box {
+	position: relative;
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 0.75rem;
+	padding: 0.75rem 0.75rem 0.5rem;
+	border: 2px solid var(--color-primary-text);
+	border-inline-start-width: 6px;
+	border-radius: var(--radius-dialog);
+	background: var(--color-surface);
+	box-shadow: 0 1rem 3rem var(--gr-shadow);
+	overflow: hidden;
+	pointer-events: auto;
+}
+
+.player__cover {
+	width: 3rem;
+}
+
+.player__controls {
+	display: flex;
+	align-items: center;
+	gap: 0.25rem;
+}
+
+/* Its own row, until a wide screen has room for it between the name and the buttons */
+.player__timeline {
+	grid-column: 1 / -1;
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+/* As wide as the longest time, so the line stays put while it counts */
+.player__time {
+	display: none;
+	flex-shrink: 0;
+	width: 3.75rem;
+	text-align: center;
+	font-variant-numeric: tabular-nums;
+}
+
+/* As wide as "Back to live", so nothing moves when it changes */
+.player__live {
+	flex-shrink: 0;
+	width: 6.75rem;
+	min-height: var(--spacing-control-sm);
+	border: 1.5px solid var(--color-edge-strong);
+	border-radius: var(--radius-pill);
+	color: var(--color-ink);
+	font-size: var(--text-caption);
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.player__live:hover {
+	background: var(--color-raised);
+}
+
+.player__live--on {
+	border-color: var(--color-primary-text);
+	color: var(--color-primary-text);
+}
+
+.player__live--on::before {
+	content: '';
+	display: inline-block;
+	width: 0.5rem;
+	height: 0.5rem;
+	margin-inline-end: 0.4rem;
+	border-radius: var(--radius-pill);
+	background: currentcolor;
+}
+
+/* Previous, next and the volume need more room than a phone has */
+.player__more,
+.player__volume {
+	display: none;
+}
+
+@media (min-width: 40rem) {
+	.player__box {
+		gap: 1rem;
+		padding: 1rem 1rem 0.5rem;
+	}
+
+	.player__cover {
+		width: 4rem;
+	}
+
+	.player__more {
+		display: contents;
+	}
+
+	.player__time {
+		display: block;
+	}
+}
+
+@media (min-width: 64rem) {
+	.player__controls {
+		gap: 0.5rem;
+	}
+
+	.player__volume {
+		display: block;
+		width: 11rem;
+		margin-inline-start: 0.5rem;
+	}
+}
+
+@media (min-width: 90rem) {
+	.player__box {
+		grid-template-columns: auto minmax(0, 14rem) minmax(0, 1fr) auto;
+		padding: 1rem;
+	}
+
+	.player__timeline {
+		grid-area: 1 / 3;
+	}
+}

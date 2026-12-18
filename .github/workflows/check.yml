@@ -1,0 +1,52 @@
+# Every pull request, and every change on main: the same checks as `pnpm check`. `pnpm ship` refuses
+# to release a commit that did not pass here.
+name: Check
+
+on:
+    pull_request:
+    push:
+        branches: [main]
+
+permissions:
+    contents: read
+
+concurrency:
+    group: check-${{ github.ref }}
+    cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+    check:
+        runs-on: ubuntu-latest
+        timeout-minutes: 20
+        permissions:
+            contents: read
+            packages: read # Grove, which must also give this repo access in its package settings.
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+            - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+              with:
+                  node-version: 22
+                  registry-url: https://npm.pkg.github.com
+                  scope: '@valentinvatto' # Only Grove comes from there.
+            - run: npm install --global "$(node -p "require('./package.json').packageManager")"
+            - run: pnpm install --frozen-lockfile
+              env:
+                  NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+            - run: pnpm check
+
+    # A change to what ships needs a new version. Needs only Node and git, so nothing is installed.
+    version:
+        if: github.event_name == 'pull_request'
+        runs-on: ubuntu-latest
+        timeout-minutes: 5
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+                  fetch-depth: 0 # The whole history: the check needs the point where the branch left main.
+            - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+              with:
+                  node-version: 22
+            - run: node scripts/version/index.mjs check origin/main
