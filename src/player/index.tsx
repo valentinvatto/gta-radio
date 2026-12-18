@@ -4,9 +4,9 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { PlayerContext } from './context';
 import { useFavorites } from '@radio/favorites';
 import { useStoredValue } from '@radio/storage';
+import { getBroadcastPosition } from './broadcast';
 import { useMediaSession } from './useMediaSession';
 import { stations } from '@radio/catalogue/stations';
-import { getBroadcastPosition } from './broadcast';
 import { findSharedStation, settleSharedStation } from './link';
 import { findList, findNeighbour, getListId } from '@radio/catalogue/lists';
 import { liveSetting, loopSetting, resumeSetting, volumeSetting } from './settings';
@@ -156,6 +156,7 @@ export function PlayerProvider({ children }: Props) {
 		station,
 		status,
 		isOn,
+		isStarting: status === 'loading' && duration === null,
 		isLive,
 		isLooping,
 		duration,

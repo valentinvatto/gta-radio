@@ -34,6 +34,7 @@ export function PlayerBar() {
 		status,
 		duration,
 		isOn,
+		isStarting,
 		isLive,
 		isLooping,
 		getPosition,
@@ -79,7 +80,7 @@ export function PlayerBar() {
 	return (
 		<section className="player" aria-label="Player">
 			<Container>
-				<div className={`player__box ${isLive ? 'player__box--live' : ''}`} style={played}>
+				<div className="player__box" style={played}>
 					<Timeline position={shown} onDrag={setDragged} onDrop={handleDrop} />
 					<div className="player__station">
 						<div className="player__cover">
@@ -120,7 +121,7 @@ export function PlayerBar() {
 							icon={icon}
 							aria-label={action}
 							variant="primary"
-							isLoading={status === 'loading'}
+							isLoading={isStarting}
 							onPress={isOn ? pause : resume}
 						/>
 						<IconButton icon={SkipForward} aria-label="Next station" onPress={() => step(1)} />

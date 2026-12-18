@@ -51,6 +51,8 @@ These rules apply to changing code as much as to adding it.
 - Components read the player through its hook and never touch the audio element.
 - The status follows the browser's own events, not guesses. Every status is shown in words: archive.org can
   take several seconds to answer.
+- While a station starts, its play button only spins: there is nothing to pause yet. A wait in the middle of a
+  station can always be paused.
 - Nothing is fetched from archive.org before someone presses play.
 - A quick second press replaces the first. A refusal caused by that is normal and never shown as an error.
 - Phones keep their own volume: some ignore the one a page sets.

@@ -8,6 +8,8 @@ export type Player = {
 	status: PlayerStatus;
 	/** Playing, or about to. */
 	isOn: boolean;
+	/** Starting, with nothing to pause yet. A wait in the middle of a station is not this: that one can be paused. */
+	isStarting: boolean;
 	/** Everyone hears the same moment. Off, someone moves around the recording as they like. */
 	isLive: boolean;
 	isLooping: boolean;
