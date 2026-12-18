@@ -5,6 +5,8 @@ What changed in each version of Grand Theft Radio. Every change adds its lines u
 
 ## Unreleased
 
+## 1.1.0 - 2026-12-18
+
 ### New
 
 - 🌴 **Two more games: GTA VI and Vice City.** 34 new stations, which makes 97 from seven games.
