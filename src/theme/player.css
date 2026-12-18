@@ -146,6 +146,20 @@ html:has(.player) {
 	gap: 0.25rem;
 }
 
+/* While a station loads: a ring round the play button's icon, which still takes every press */
+.player__play {
+	position: relative;
+}
+
+.player__spinner {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-items: center;
+	color: var(--color-on-primary);
+	pointer-events: none;
+}
+
 /* As wide as "Go live", so nothing moves when it changes */
 .player__live {
 	width: 5.5rem;
@@ -167,7 +181,7 @@ html:has(.player) {
 	color: var(--color-primary-text);
 }
 
-.player__live--on:not(.player__live--buffering)::before {
+.player__live--on::before {
 	content: '';
 	display: inline-block;
 	width: 0.5rem;
@@ -175,22 +189,6 @@ html:has(.player) {
 	margin-inline-end: 0.4rem;
 	border-radius: var(--radius-pill);
 	background: currentcolor;
-}
-
-/* While the station loads: the same pill, quieter, and not a press target */
-.player__live--buffering {
-	border-color: var(--color-edge);
-	color: var(--color-ink-muted);
-	cursor: progress;
-}
-
-.player__live--buffering:hover {
-	background: none;
-}
-
-.player__live-spinner {
-	display: grid;
-	place-items: center;
 }
 
 /* Inside its popover */

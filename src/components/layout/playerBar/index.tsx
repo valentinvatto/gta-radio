@@ -13,6 +13,7 @@ import { HeartButton } from '@radio/components/heartButton';
 // Grove
 import { Text } from '@valentinvatto/grove/text';
 import { Image } from '@valentinvatto/grove/image';
+import { Spinner } from '@valentinvatto/grove/spinner';
 import { Container } from '@valentinvatto/grove/container';
 import { IconButton } from '@valentinvatto/grove/iconButton';
 
@@ -108,7 +109,20 @@ export function PlayerBar() {
 						<div className="player__more">
 							<IconButton icon={SkipBack} aria-label="Previous station" onPress={() => step(-1)} />
 						</div>
-						<IconButton icon={icon} aria-label={action} variant="primary" onPress={isOn ? pause : resume} />
+						<div className="player__play">
+							<IconButton
+								icon={icon}
+								aria-label={action}
+								variant="primary"
+								onPress={isOn ? pause : resume}
+							/>
+							{/* Around the icon, not Grove's isLoading: that ignores presses, and a slow station must be easy to stop. */}
+							{status === 'loading' && (
+								<span className="player__spinner">
+									<Spinner size={32} tone="current" label={null} />
+								</span>
+							)}
+						</div>
 						<div className="player__more">
 							<IconButton icon={SkipForward} aria-label="Next station" onPress={() => step(1)} />
 						</div>

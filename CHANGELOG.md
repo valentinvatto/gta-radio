@@ -29,7 +29,7 @@ What changed in each version of Grand Theft Radio. Every change adds its lines u
   VI:MP, the multiplayer for GTA VI.
 - 🎮 **Pick a game by its logo** on the homepage.
 - 🏷️ **Cleaner cards.** Genres are gone, from the cards and from search.
-- ⏳ **You can see a station load.** The live button shows a spinner until it plays, and the player no longer
+- ⏳ **You can see a station load.** The play button spins until it plays, a press still stops it, and the player no longer
   jumps on a phone.
 - ⚡ **Less blinking** when the page loads: headings no longer jump, and opening the volume or share no longer
   shakes the page.
