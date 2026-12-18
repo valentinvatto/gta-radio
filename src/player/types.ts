@@ -1,4 +1,4 @@
-import type { RadioStation } from '@radio/catalogue/types';
+import type { RadioStation, StationList } from '@radio/catalogue/types';
 
 export type PlayerStatus = 'loading' | 'playing' | 'paused' | 'failed';
 
@@ -17,14 +17,15 @@ export type Player = {
 	volume: number;
 	/** In seconds. A function, because it changes all the time and only the timeline shows it. */
 	getPosition: () => number;
-	/** Also tries again after a failure. */
-	play: (station: RadioStation) => void;
+	/** Starts a station. The list it was picked from is where the next ones come from. */
+	play: (station: RadioStation, list: StationList) => void;
+	/** Goes on with the station in the bar; also tries again after a failure. */
+	resume: () => void;
 	pause: () => void;
 	/** Stops the audio and clears the station, which closes the player. */
 	stop: () => void;
-	/** Plays the station, or pauses it when it is the one that is on. */
-	toggle: (station: RadioStation) => void;
-	step: (by: number) => void;
+	/** To the next station of the list, or the one before. */
+	step: (by: 1 | -1) => void;
 	/** Goes to a moment of the recording, in seconds. This leaves live. */
 	seek: (position: number) => void;
 	setLive: (isLive: boolean) => void;
@@ -37,4 +38,6 @@ export type Resume = {
 	key: string;
 	/** In seconds; 0 when the station was live, where the clock decides. */
 	position: number;
+	/** A game's id, 'all' or 'favorites'. */
+	list: string;
 };

@@ -23,6 +23,8 @@ export type Series = {
 	games: Game[];
 };
 
+export type StationList = 'all' | 'favorites' | Game;
+
 export type RadioStation = Station & {
 	/** Unique across every game. */
 	key: string;

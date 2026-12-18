@@ -19,7 +19,9 @@ function parseResume(saved: unknown): Resume | null {
 	if (!('key' in saved) || typeof saved.key !== 'string') return null;
 	if (!('position' in saved) || typeof saved.position !== 'number') return null;
 
-	return { key: saved.key, position: saved.position };
+	const list = 'list' in saved && typeof saved.list === 'string' ? saved.list : 'all';
+
+	return { key: saved.key, position: saved.position, list };
 }
 
 function parseVolume(saved: unknown): number | null {

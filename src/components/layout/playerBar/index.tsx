@@ -29,8 +29,21 @@ const STATUS = {
 
 export function PlayerBar() {
 	// Data
-	const { station, status, duration, isLive, isLooping, getPosition, seek, toggle, step, stop, setLooping } =
-		usePlayer();
+	const {
+		station,
+		status,
+		duration,
+		isOn,
+		isLive,
+		isLooping,
+		getPosition,
+		seek,
+		pause,
+		resume,
+		step,
+		stop,
+		setLooping,
+	} = usePlayer();
 
 	// State
 	const [position, setPosition] = useState(getPosition);
@@ -95,7 +108,7 @@ export function PlayerBar() {
 						<div className="player__more">
 							<IconButton icon={SkipBack} aria-label="Previous station" onPress={() => step(-1)} />
 						</div>
-						<IconButton icon={icon} aria-label={action} variant="primary" onPress={() => toggle(station)} />
+						<IconButton icon={icon} aria-label={action} variant="primary" onPress={isOn ? pause : resume} />
 						<div className="player__more">
 							<IconButton icon={SkipForward} aria-label="Next station" onPress={() => step(1)} />
 						</div>

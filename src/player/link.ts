@@ -21,5 +21,5 @@ export function openSharedStation(): void {
 
 	address.searchParams.delete(STATION_PARAM);
 	window.history.replaceState(window.history.state, '', address);
-	if (stations.some((station) => station.key === key)) resumeSetting.save({ key, position: 0 });
+	if (stations.some((station) => station.key === key)) resumeSetting.save({ key, position: 0, list: 'all' });
 }

@@ -1,14 +1,14 @@
-import type { Filter } from '../types';
 import { games } from '@radio/catalogue/stations';
 import { findEmblem } from '@radio/catalogue/emblems';
+import type { StationList } from '@radio/catalogue/types';
 
 interface Props {
-	value: Filter;
-	onChange: (filter: Filter) => void;
+	value: StationList;
+	onChange: (filter: StationList) => void;
 }
 
 // Data
-const OPTIONS: { filter: Filter; name: string; emblem: ReturnType<typeof findEmblem> }[] = [
+const OPTIONS: { filter: StationList; name: string; emblem: ReturnType<typeof findEmblem> }[] = [
 	{ filter: 'all', name: 'All games', emblem: findEmblem('all') },
 	...games.map((game) => ({ filter: game, name: game.name, emblem: findEmblem(game.id) })),
 	{ filter: 'favorites', name: 'Favorites', emblem: findEmblem('favorites') },

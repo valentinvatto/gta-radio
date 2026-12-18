@@ -13,13 +13,6 @@ export const stations: RadioStation[] = games.flatMap((game) =>
 );
 
 // Functions
-/** The station `step` places further, going round at both ends. */
-export function findNeighbour(station: RadioStation, step: number): RadioStation {
-	const index = stations.indexOf(station) + step;
-
-	return stations[(index + stations.length) % stations.length];
-}
-
 /** The collection's page on archive.org, where its files can be downloaded. */
 export function getArchivePage(game: Game): string {
 	return `${ARCHIVE}/details/${game.archiveItem}`;

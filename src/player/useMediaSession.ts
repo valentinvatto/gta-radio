@@ -6,7 +6,7 @@ const ACTIONS = ['play', 'pause', 'previoustrack', 'nexttrack'] as const;
 
 // Functions
 /** Shows the station on the lock screen and lets headphones and media keys control it. */
-export function useMediaSession({ station, status, play, pause, step }: Player): void {
+export function useMediaSession({ station, status, resume, pause, step }: Player): void {
 	useEffect(() => {
 		if (!('mediaSession' in navigator)) return;
 		if (!station) {
@@ -25,7 +25,7 @@ export function useMediaSession({ station, status, play, pause, step }: Player):
 		if (!station || !('mediaSession' in navigator)) return;
 
 		navigator.mediaSession.playbackState = status === 'paused' || status === 'failed' ? 'paused' : 'playing';
-		navigator.mediaSession.setActionHandler('play', () => play(station));
+		navigator.mediaSession.setActionHandler('play', resume);
 		navigator.mediaSession.setActionHandler('pause', pause);
 		navigator.mediaSession.setActionHandler('previoustrack', () => step(-1));
 		navigator.mediaSession.setActionHandler('nexttrack', () => step(1));
@@ -35,5 +35,5 @@ export function useMediaSession({ station, status, play, pause, step }: Player):
 			navigator.mediaSession.playbackState = 'none';
 			for (const action of ACTIONS) navigator.mediaSession.setActionHandler(action, null);
 		};
-	}, [station, status, play, pause, step]);
+	}, [station, status, resume, pause, step]);
 }

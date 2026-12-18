@@ -17,6 +17,8 @@ What changed in each version of Grand Theft Radio. Every change adds its lines u
 
 ### Changed
 
+- ⏭️ **The next station stays in your list.** Start one from San Andreas or from your favorites, and what
+  plays after it comes from there too.
 - 🎛️ **A calmer player.** One row: play in the middle, the line along the top edge, and the volume behind its
   button. The loop button shows only off live, and "Back to live" is now "Go live".
 - 🔊 **Your volume is remembered.**
