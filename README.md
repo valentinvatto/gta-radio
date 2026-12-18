@@ -14,6 +14,14 @@ GTA III. Other games we love can join later.
 Like in the games, the stations never stop. You tune in to the middle of a song, and so does everyone
 else who is listening. Rather listen your way? Drag the line, and live stays off until you want it back.
 
+## Why it exists
+
+Because we love the music in these games. Every GTA takes place in its own time, and its radio is how you
+hear that time: the songs, the hosts, even the ads. It's a waste that you can't simply put it on.
+
+We would happily buy these stations on disc, but we know that's not something for sale. They're not easy to
+come by, so a few fans recorded them instead. It's a project made out of love for the music, and nothing more.
+
 ## Where the music comes from
 
 From [archive.org](https://archive.org), where other fans saved it. This project hosts none of the
@@ -42,8 +50,9 @@ files; it only plays them from there:
 2. Put its cover in `assets/stations/<game id>/<station id>`, square, as SVG, PNG, WebP or AVIF. Without
    one, the station gets a plain cover.
 
-A new game goes in the same file, with an icon from
-[Lucide](https://lucide.dev/icons), and gets its own button on the homepage and its place in the downloads.
+A new game goes in the same file, with its logo in `assets/games/logos/<game id>.png` (at most 360 × 300) and a
+square background in `assets/games/backgrounds/<game id>.svg`. It gets its own button on the homepage and its
+place in the downloads.
 
 ## Development
 

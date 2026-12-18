@@ -1,36 +1,34 @@
 import type { Filter } from '../types';
-import { Heart, RadioTower } from 'lucide-react';
-import type { LucideIcon } from 'lucide-react';
 import { games } from '@radio/catalogue/stations';
+import { findEmblem } from '@radio/catalogue/emblems';
 
 interface Props {
 	value: Filter;
 	onChange: (filter: Filter) => void;
 }
 
-type Option = { filter: Filter; label: string; icon: LucideIcon };
-
-// Constants
-const OPTIONS: Option[] = [
-	{ filter: 'all', label: 'All games', icon: RadioTower },
-	...games.map((game) => ({ filter: game, label: game.shortName, icon: game.icon })),
-	{ filter: 'favorites', label: 'Favorites', icon: Heart },
+// Data
+const OPTIONS: { filter: Filter; name: string; emblem: ReturnType<typeof findEmblem> }[] = [
+	{ filter: 'all', name: 'All games', emblem: findEmblem('all') },
+	...games.map((game) => ({ filter: game, name: game.name, emblem: findEmblem(game.id) })),
+	{ filter: 'favorites', name: 'Favorites', emblem: findEmblem('favorites') },
 ];
 
 // Buttons of our own: Grove's tags grow when picked, and its tabs hide the last games on a phone.
 export function GameFilter({ value, onChange }: Props) {
 	return (
 		<div className="game-filter" role="group" aria-labelledby="browse">
-			{OPTIONS.map(({ filter, label, icon: Icon }) => (
+			{OPTIONS.map(({ filter, name, emblem }) => (
 				<button
-					key={label}
+					key={name}
 					type="button"
+					title={name}
 					className="game-filter__option"
-					aria-pressed={filter === value}
+					aria-pressed={value === filter}
 					onClick={() => onChange(filter)}
 				>
-					<Icon size="1.25em" aria-hidden="true" />
-					{label}
+					<img className="game-filter__background" src={emblem.background} alt="" width={128} height={128} />
+					<img className="game-filter__logo" src={emblem.logo} alt={name} />
 				</button>
 			))}
 		</div>

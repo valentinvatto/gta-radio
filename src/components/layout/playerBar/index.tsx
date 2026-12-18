@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, type CSSProperties } from 'react';
 import { Pause, Play, Repeat, RotateCw, SkipBack, SkipForward, X } from 'lucide-react';
 
 // Components
@@ -21,7 +21,7 @@ import { usePlayer } from '@radio/player/context';
 
 // Constants
 const STATUS = {
-	loading: { text: 'Tuning in…', icon: Pause, action: 'Pause' },
+	loading: { text: 'Tuning in', icon: Pause, action: 'Pause' },
 	playing: { text: 'Playing', icon: Pause, action: 'Pause' },
 	paused: { text: 'Paused', icon: Play, action: 'Play' },
 	failed: { text: 'No signal. Try again?', icon: RotateCw, action: 'Try again' },
@@ -58,12 +58,13 @@ export function PlayerBar() {
 	// Derived values
 	const { text, icon, action } = STATUS[status];
 	const shown = dragged ?? position;
+	const played = { '--played': duration ? shown / duration : 0 } as CSSProperties; // React's type has no custom properties.
 	const hasTime = !isLive && duration !== null && status !== 'failed';
 
 	return (
 		<section className="player" aria-label="Player">
 			<Container>
-				<div className={`player__box ${isLive ? 'player__box--live' : ''}`}>
+				<div className={`player__box ${isLive ? 'player__box--live' : ''}`} style={played}>
 					<Timeline position={shown} onDrag={setDragged} onDrop={handleDrop} />
 					<div className="player__station">
 						<div className="player__cover">

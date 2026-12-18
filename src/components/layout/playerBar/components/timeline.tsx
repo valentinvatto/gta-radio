@@ -1,4 +1,4 @@
-import { useEffect, useRef, type CSSProperties } from 'react';
+import { useEffect, useRef } from 'react';
 
 // Dependencies
 import { usePlayer } from '@radio/player/context';
@@ -20,9 +20,6 @@ export function Timeline({ position, onDrag, onDrop }: Props) {
 	// State
 	const inputRef = useRef<HTMLInputElement>(null);
 
-	// Derived values
-	const played = { '--played': duration ? position / duration : 0 } as CSSProperties; // React's type has no custom properties.
-
 	// Effects
 	useEffect(() => {
 		const input = inputRef.current;
@@ -43,7 +40,6 @@ export function Timeline({ position, onDrag, onDrop }: Props) {
 			ref={inputRef}
 			type="range"
 			className="player__timeline"
-			style={played}
 			aria-label="Position in the recording"
 			aria-valuetext={`${Math.floor(position / 60)} of ${Math.floor((duration ?? 0) / 60)} minutes`}
 			disabled={duration === null} // Not on every wait: that would take the focus away after each move.

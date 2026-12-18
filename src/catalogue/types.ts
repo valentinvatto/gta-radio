@@ -1,5 +1,3 @@
-import type { LucideIcon } from 'lucide-react';
-
 export type Station = {
 	/** Unique within its game; also the name of its cover file. */
 	id: string;
@@ -9,13 +7,11 @@ export type Station = {
 };
 
 export type Game = {
-	/** Also the name of its covers' folder. */
+	/** Also the name of its covers' folder, its logo and its background. */
 	id: string;
 	name: string;
 	/** What fans call it, for a tab or under a station. */
 	shortName: string;
-	/** Beside the short name, where someone picks a game. */
-	icon: LucideIcon;
 	/** The last part of the collection's address on archive.org. */
 	archiveItem: string;
 	stations: Station[];

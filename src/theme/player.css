@@ -18,6 +18,11 @@ html:has(.player) {
 }
 
 .player__box {
+	--thumb: 0.875rem;
+	--played-end: calc(
+		var(--radius-dialog) + var(--thumb) / 2 + var(--played) * (100% - 2 * var(--radius-dialog) - var(--thumb))
+	);
+
 	position: relative;
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) auto auto;
@@ -31,32 +36,44 @@ html:has(.player) {
 	pointer-events: auto;
 }
 
-/* The line lies on the box's top edge, between its round corners. The padding above it belongs to the input too,
-   so it is easy to grab and still clear of the buttons */
-.player__timeline {
-	--thumb: 0.875rem;
-	--line: 0.25rem;
+/* The line: the box's top edge, round corners and all. A shape with the box's corners, of which the mask keeps
+   only the rim, thick at the top and thin at the sides */
+.player__box::before {
+	content: '';
+	position: absolute;
+	inset: -1.5px -1.5px auto;
+	height: var(--radius-dialog);
+	padding: 0.25rem 1.5px 0;
+	border-radius: var(--radius-dialog) var(--radius-dialog) 0 0;
+	background: linear-gradient(to right, var(--color-primary-text) var(--played-end), var(--color-edge-strong) 0);
+	mask:
+		linear-gradient(#000 0 0) content-box exclude,
+		linear-gradient(#000 0 0);
+	clip-path: inset(0 0 1px); /* The mask leaves a faint line at the bottom on some screens. */
+	pointer-events: none;
+}
 
+/* Until the station's length is known there is nothing to move along */
+.player__box:has(.player__timeline:disabled)::before {
+	background: var(--color-edge-strong);
+}
+
+/* Only its thumb shows, on the straight part of the line. The padding above belongs to the input too, so it is
+   easy to grab and still clear of the buttons */
+.player__timeline {
 	position: absolute;
 	inset-inline: var(--radius-dialog);
-	bottom: calc(100% - var(--thumb) / 2);
+	bottom: calc(100% - var(--thumb) / 2 - 0.5px);
 	box-sizing: content-box;
 	height: var(--thumb);
 	margin: 0;
 	padding: 0.625rem 0 0;
 	appearance: none;
-	background: linear-gradient(
-			to right,
-			var(--color-primary-text) calc(var(--played) * (100% - var(--thumb)) + var(--thumb) / 2),
-			var(--color-edge-strong) 0
-		)
-		center / 100% var(--line) no-repeat content-box;
+	background: none;
 	cursor: pointer;
 }
 
-/* Until the station's length is known there is nothing to move along */
 .player__timeline:disabled {
-	background-image: linear-gradient(var(--color-edge-strong), var(--color-edge-strong));
 	cursor: default;
 }
 
@@ -129,9 +146,9 @@ html:has(.player) {
 	gap: 0.25rem;
 }
 
-/* As wide as "Buffering…", so nothing moves when it changes */
+/* As wide as "Go live", so nothing moves when it changes */
 .player__live {
-	width: 6.5rem;
+	width: 5.5rem;
 	min-height: 2.75rem;
 	border: 1.5px solid var(--color-edge-strong);
 	border-radius: var(--radius-pill);
@@ -150,7 +167,7 @@ html:has(.player) {
 	color: var(--color-primary-text);
 }
 
-.player__live--on::before {
+.player__live--on:not(.player__live--buffering)::before {
 	content: '';
 	display: inline-block;
 	width: 0.5rem;
@@ -169,6 +186,11 @@ html:has(.player) {
 
 .player__live--buffering:hover {
 	background: none;
+}
+
+.player__live-spinner {
+	display: grid;
+	place-items: center;
 }
 
 /* Inside its popover */
@@ -193,10 +215,6 @@ html:has(.player) {
 		height: 1px;
 		overflow: hidden;
 		clip-path: inset(50%);
-	}
-
-	.player__live {
-		width: 5.5rem;
 	}
 }
 

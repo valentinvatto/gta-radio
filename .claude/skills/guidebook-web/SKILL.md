@@ -131,7 +131,7 @@ The order in `AGENTS.md` always holds. On top of it:
 
 1. Find the file on archive.org and copy its exact name, with its extension.
 2. Add the station to its game in the catalogue; the site sorts stations by name. For a new game, add the game with
-   its collection, where it should appear; for a new series, add the series.
+   its collection, where it should appear, and add its logo and background, named after its id, in `assets/games`; for a new series, add the series.
 3. Add its cover: square, named after its id, in its game's folder under the covers.
 4. A new game or series: check that the homepage's title, description and headline still fit.
 5. Play it. A wrong file name shows only when the station is asked for.

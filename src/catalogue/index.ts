@@ -1,4 +1,3 @@
-import { Bike, Building2, Martini, Mountain, Sunset, TrainFront, TreePalm } from 'lucide-react';
 import type { Series } from './types';
 
 // Every station on the site. Games show in this order, and their stations by name. A new station needs its
@@ -13,7 +12,6 @@ export const catalogue: Series[] = [
 				id: 'gta-vi',
 				name: 'Grand Theft Auto VI',
 				shortName: 'GTA VI',
-				icon: Sunset,
 				archiveItem: 'TODO-gta-vi', // No audio yet: the collection and the file names are still to come.
 				stations: [
 					{ id: 'afrobank-fm', name: 'AfroBank FM', file: 'AfroBank FM.mp3' },
@@ -59,7 +57,6 @@ export const catalogue: Series[] = [
 				id: 'gta-v',
 				name: 'Grand Theft Auto V',
 				shortName: 'GTA V',
-				icon: Mountain,
 				archiveItem: 'gta-v-radios',
 				stations: [
 					{
@@ -114,7 +111,6 @@ export const catalogue: Series[] = [
 				id: 'gta-iv',
 				name: 'Grand Theft Auto IV',
 				shortName: 'GTA IV',
-				icon: Building2,
 				archiveItem: 'gta-iv-radio',
 				stations: [
 					{
@@ -173,8 +169,7 @@ export const catalogue: Series[] = [
 			{
 				id: 'gta-san-andreas',
 				name: 'Grand Theft Auto: San Andreas',
-				shortName: 'GTA: SA',
-				icon: Bike,
+				shortName: 'San Andreas',
 				archiveItem: 'gta-sa-radios',
 				stations: [
 					{ id: 'k-dst', name: 'K-DST', file: 'K-DST.mp3' },
@@ -200,8 +195,7 @@ export const catalogue: Series[] = [
 			{
 				id: 'gta-vice-city-stories',
 				name: 'Grand Theft Auto: Vice City Stories',
-				shortName: 'GTA: VCS',
-				icon: TreePalm,
+				shortName: 'Vice City Stories',
 				archiveItem: 'gta-vice-city-stories',
 				stations: [
 					{ id: 'flash-fm', name: 'Flash FM', file: 'FLASH.mp3' },
@@ -218,8 +212,7 @@ export const catalogue: Series[] = [
 			{
 				id: 'gta-vice-city',
 				name: 'Grand Theft Auto: Vice City',
-				shortName: 'GTA: VC',
-				icon: Martini,
+				shortName: 'Vice City',
 				archiveItem: 'TODO-gta-vice-city', // No audio yet: the collection and the file names are still to come.
 				stations: [
 					{ id: 'wildstyle', name: 'Wildstyle', file: 'Wildstyle.mp3' },
@@ -237,7 +230,6 @@ export const catalogue: Series[] = [
 				id: 'gta-iii',
 				name: 'Grand Theft Auto III',
 				shortName: 'GTA III',
-				icon: TrainFront,
 				archiveItem: 'gta3radio',
 				stations: [
 					{ id: 'head-radio', name: 'Head Radio', file: 'HEAD.mp3' },

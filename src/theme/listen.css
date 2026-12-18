@@ -62,80 +62,58 @@
 	}
 }
 
-/* One button per game. The columns, and "All games" taking two places, fit nine buttons: change them with the
-   number of games, so no row is left uneven */
+/* One picture per game. Nine of them, so three or nine on a row leaves none uneven: change the columns with the
+   number of games */
 .game-filter {
 	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: 0.75rem;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 1rem;
+	max-width: 30rem; /* Three on a row would grow huge on a small tablet. */
 }
 
 .game-filter__option {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	gap: 0.5rem;
-	min-height: 3.5rem;
-	padding: 0.5rem;
-	border: 1.5px solid var(--color-edge-strong);
+	position: relative;
+	padding: 0;
+	border: 0;
 	border-radius: var(--radius-card);
-	background: var(--color-surface);
-	color: var(--color-ink);
-	font-size: var(--text-body-sm);
-	font-weight: 700;
-	line-height: 1.2;
+	background: none;
 	cursor: pointer;
-	transition:
-		border-color var(--duration-fast) var(--ease-gr),
-		background-color var(--duration-fast) var(--ease-gr);
+	transition: box-shadow var(--duration-fast) var(--ease-gr);
 }
 
-.game-filter__option svg {
-	flex-shrink: 0;
+.game-filter__background {
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	height: auto;
+	border: 1.5px solid var(--color-edge);
+	border-radius: inherit;
 }
 
-.game-filter__option:first-child {
-	grid-column: span 2;
+/* Every logo in the same room, whatever its shape */
+.game-filter__logo {
+	position: absolute;
+	inset: 12%;
+	width: 76%;
+	height: 76%;
+	object-fit: contain;
 }
 
 .game-filter__option:hover {
-	border-color: var(--color-ink-soft);
-	background: var(--color-raised);
+	box-shadow: 0 0 0 2px var(--color-ink-soft);
 }
 
+/* A ring with a gap, so it stands out on every picture */
 .game-filter__option[aria-pressed='true'] {
-	border-color: var(--color-primary-text);
-	background: var(--color-primary-soft);
-	color: var(--color-primary-text);
+	box-shadow:
+		0 0 0 3px var(--color-canvas),
+		0 0 0 6px var(--color-primary-text);
 }
 
-@media (min-width: 40rem) {
+@media (min-width: 48rem) {
 	.game-filter {
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-	}
-
-	.game-filter__option:first-child {
-		grid-column: auto;
-	}
-}
-
-@media (min-width: 64rem) {
-	.game-filter {
-		grid-template-columns: repeat(5, minmax(0, 1fr));
-	}
-
-	.game-filter__option:first-child {
-		grid-column: span 2;
-	}
-}
-
-@media (min-width: 84rem) {
-	.game-filter {
+		max-width: none;
 		grid-template-columns: repeat(9, minmax(0, 1fr));
-	}
-
-	.game-filter__option:first-child {
-		grid-column: auto;
 	}
 }
 
@@ -146,45 +124,52 @@
 	gap: 2.5rem;
 }
 
-/* On small screens the cards join the page: the sponsors above the stations, the other one below */
+/* On small screens the cards join the page: two above the stations, the last below */
 .side-cards {
 	display: contents;
 }
 
-.sponsor-card {
+.side-cards__first {
+	display: grid;
+	gap: 1.5rem;
 	order: -1;
 }
 
-.sponsor-card__message {
+.side-cards__icon {
 	display: grid;
+	flex-shrink: 0;
 	place-items: center;
-	min-height: 3rem;
+	width: 3rem;
+	height: 3rem;
+	border-radius: var(--radius-control);
+	background: var(--color-primary-soft);
+	color: var(--color-primary-text);
 }
 
 @media (min-width: 64rem) {
 	.listen-layout {
-		grid-template-columns: minmax(0, 1fr) 18rem;
+		grid-template-columns: minmax(0, 1fr) 20rem;
 		gap: 3rem;
 	}
 
-	/* Follows the scroll, below the navigation */
+	/* Follows the scroll below the navigation. In a window too low for all of it, it first scrolls on until its
+	   last card is clear of the player: 60rem is the height of the cards and the player */
 	.side-cards {
 		position: sticky;
-		top: 6.5rem;
+		top: min(6.5rem, 100vh - 60rem);
 		display: grid;
 		gap: 1.5rem;
 		align-self: start;
 	}
-
-	.sponsor-card__message {
-		min-height: 14rem;
-	}
 }
 
-@media (min-width: 90rem) {
-	.listen-layout {
-		grid-template-columns: minmax(0, 1fr) 20rem;
-	}
+/* The game under a station's name: close to it, so the two read as one */
+.station-game {
+	display: block;
+	margin-top: -0.375rem;
+	color: var(--color-ink-soft);
+	font-size: var(--text-body-sm);
+	font-weight: 600;
 }
 
 /* What lies on a station's cover: the heart at the top, play at the bottom */

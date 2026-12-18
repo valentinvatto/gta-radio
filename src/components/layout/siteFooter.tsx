@@ -1,6 +1,7 @@
-import { Text } from '@valentinvatto/grove/text';
+import { Heart } from 'lucide-react';
+
+// Grove
 import { Link } from '@valentinvatto/grove/link';
-import { Stack } from '@valentinvatto/grove/stack';
 import { Footer } from '@valentinvatto/grove/footer';
 import { Inline } from '@valentinvatto/grove/inline';
 import { Container } from '@valentinvatto/grove/container';
@@ -15,14 +16,15 @@ export function SiteFooter() {
 		<Footer>
 			<Container>
 				<Inline justify="between" wrap={false}>
-					<Stack gap="2xs">
-						<Text variant="body-sm">
-							Made with love with <Link href="https://github.com/valentinvatto/grove">Grove</Link>
-						</Text>
-						<Text variant="caption" as="p">
+					<div className="site-footer">
+						<p>
+							Made with <Heart className="site-footer__heart" size="1em" role="img" aria-label="love" />{' '}
+							and <Link href="https://github.com/valentinvatto/grove">Grove</Link>
+						</p>
+						<p className="site-footer__print">
 							Not affiliated with Rockstar Games or Take-Two Interactive.
-						</Text>
-					</Stack>
+						</p>
+					</div>
 					<IconButton icon={GithubIcon} aria-label="The code on GitHub" href={site.repository} />
 				</Inline>
 			</Container>

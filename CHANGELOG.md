@@ -23,11 +23,14 @@ What changed in each version of Grand Theft Radio. Every change adds its lines u
 - 🌿 **New colours and a new top of the homepage,** in the green of Grove Street.
 - ⭐ **A new logo:** a G with its star. The picture shown when you share the site now has stations on it.
 - 🖼️ **New covers** for every station, drawn by us: our own take on the logos you know from the games.
-- 🎮 **Shorter game names** on the buttons and cards: GTA: SA and GTA: VCS. Searching for the full name still works.
+- ☕ **New cards beside the stations:** a coffee for whoever keeps this running, and
+  VI:MP, the multiplayer for GTA VI.
+- 🎮 **Pick a game by its logo** on the homepage.
 - 🏷️ **Cleaner cards.** Genres are gone, from the cards and from search.
-- ⏳ **You can see a station load.** The live button says "Buffering…" until it plays, and the player no longer
+- ⏳ **You can see a station load.** The live button shows a spinner until it plays, and the player no longer
   jumps on a phone.
-- ⚡ **Less blinking** when the page loads.
+- ⚡ **Less blinking** when the page loads: headings no longer jump, and opening the volume or share no longer
+  shakes the page.
 - 📱 **On a phone, the heart is on the station's card** instead of in the player.
 
 ## 1.0.0 - 2026-12-18

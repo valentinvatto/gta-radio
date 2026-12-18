@@ -34,7 +34,7 @@ export function StationCard({ station, detail }: Props) {
 		<Card
 			variant="plain"
 			title={station.name}
-			meta={detail}
+			meta={detail && <span className="station-game">{detail}</span>}
 			isSelected={isCurrent}
 			onPress={() => player.toggle(station)}
 			media={
