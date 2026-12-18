@@ -1,4 +1,4 @@
-/* The top of the homepage: a picture from edge to edge, with everything on it in the middle */
+/* The top of the homepage: almost the page's own dark, with a hint of green from above */
 .hero {
 	position: relative;
 	display: grid;
@@ -6,27 +6,31 @@
 	min-height: 24rem;
 	padding-block: 3rem;
 	border-bottom: 1px solid var(--color-edge);
+	background: radial-gradient(
+		ellipse 70% 80% at 50% 0%,
+		color-mix(in srgb, var(--color-primary-text) 8%, var(--color-canvas)),
+		var(--color-canvas) 80%
+	);
 	overflow: hidden;
 }
 
-.hero__picture {
+/* Little pictures from the world of the radio, around the edges only: nothing lies behind the words */
+.hero__pattern {
 	position: absolute;
 	inset: 0;
-	width: 100%;
-	height: 100%;
-	object-fit: cover;
+	mask-image: radial-gradient(ellipse 62% 78% at center, transparent 45%, #000 110%);
 }
 
-/* Dark enough behind the text to read it on the sun */
-.hero::after {
+/* The picture is only a stencil, so the colour is the palette's. Tilted, and larger than the hero so its
+   corners stay filled */
+.hero__pattern::before {
 	content: '';
 	position: absolute;
-	inset: 0;
-	background: radial-gradient(
-		ellipse at center,
-		color-mix(in srgb, var(--color-canvas) 84%, transparent) 25%,
-		color-mix(in srgb, var(--color-canvas) 40%, transparent) 90%
-	);
+	inset: -50%;
+	rotate: -14deg;
+	background: var(--color-primary-text);
+	opacity: 0.2;
+	mask: url('../../assets/heroPattern.svg') center / 13rem;
 }
 
 .hero__content {
@@ -35,11 +39,15 @@
 	width: 100%;
 }
 
+/* Holds Grove's Surface, so the field stands out from the dark around it */
+.hero__panel {
+	width: min(100%, 44rem);
+	margin: 1rem auto 0;
+}
+
 .hero__search {
 	display: grid;
 	gap: 0.75rem;
-	width: min(100%, 42rem);
-	margin: 1rem auto 0;
 }
 
 @media (min-width: 40rem) {
@@ -54,7 +62,8 @@
 	}
 }
 
-/* One button per game. "All games" takes two places until they fit on one line, so no row is left uneven */
+/* One button per game. The columns, and "All games" taking two places, fit nine buttons: change them with the
+   number of games, so no row is left uneven */
 .game-filter {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -102,13 +111,27 @@
 
 @media (min-width: 40rem) {
 	.game-filter {
-		grid-template-columns: repeat(4, minmax(0, 1fr));
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.game-filter__option:first-child {
+		grid-column: auto;
 	}
 }
 
 @media (min-width: 64rem) {
 	.game-filter {
-		grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+	}
+
+	.game-filter__option:first-child {
+		grid-column: span 2;
+	}
+}
+
+@media (min-width: 84rem) {
+	.game-filter {
+		grid-template-columns: repeat(9, minmax(0, 1fr));
 	}
 
 	.game-filter__option:first-child {
@@ -169,6 +192,16 @@
 	position: relative;
 }
 
+/* A plain card has no box, so the cover draws its own edge: a cover's own dark never melts into the page */
+.station-cover::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	border: 1.5px solid color-mix(in srgb, var(--color-ink) 28%, transparent);
+	border-radius: var(--radius-card);
+	pointer-events: none;
+}
+
 .station-cover__heart,
 .station-cover__play {
 	position: absolute;
@@ -198,8 +231,8 @@
 	color: var(--color-on-primary);
 }
 
-/* With a mouse, a heart that is off waits for the pointer or the keyboard. A finger has no such moment, so
-   there the player is the place to give a heart, and only given ones show */
+/* With a mouse, a heart that is off waits for the pointer or the keyboard. A finger has no such moment, and a
+   phone's player has no room for a heart, so there it always shows */
 .station-cover__heart--off {
 	opacity: 0;
 	transition: opacity var(--duration-fast) var(--ease-gr);
@@ -211,6 +244,6 @@ li:is(:hover, :focus-within) .station-cover__heart--off {
 
 @media (hover: none) {
 	.station-cover__heart--off {
-		display: none;
+		opacity: 1;
 	}
 }

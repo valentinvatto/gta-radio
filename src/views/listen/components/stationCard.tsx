@@ -16,8 +16,8 @@ import type { RadioStation } from '@radio/catalogue/types';
 
 interface Props {
 	station: RadioStation;
-	/** The small line under the name. */
-	detail: string;
+	/** The small line under the name; none when the list already says which game. */
+	detail?: string;
 }
 
 export function StationCard({ station, detail }: Props) {

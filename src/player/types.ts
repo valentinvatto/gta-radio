@@ -20,6 +20,8 @@ export type Player = {
 	/** Also tries again after a failure. */
 	play: (station: RadioStation) => void;
 	pause: () => void;
+	/** Stops the audio and clears the station, which closes the player. */
+	stop: () => void;
 	/** Plays the station, or pauses it when it is the one that is on. */
 	toggle: (station: RadioStation) => void;
 	step: (by: number) => void;
@@ -28,4 +30,11 @@ export type Player = {
 	setLive: (isLive: boolean) => void;
 	setLooping: (isLooping: boolean) => void;
 	setVolume: (volume: number) => void;
+};
+
+/** What the next visit needs to pick up where this one ended. */
+export type Resume = {
+	key: string;
+	/** In seconds; 0 when the station was live, where the clock decides. */
+	position: number;
 };

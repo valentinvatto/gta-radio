@@ -23,3 +23,10 @@
 	width: 2.25rem;
 	height: 2.25rem;
 }
+
+/* Grove's pictures start invisible and fade in. On a reload the page is drawn twice (the written one, then
+   the app's), so every picture would vanish and fade back. Here they show as soon as the browser has them. */
+.gr-fade-in {
+	opacity: 1;
+	transition: none;
+}

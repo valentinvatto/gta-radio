@@ -1,16 +1,19 @@
-import { useCallback, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 
 // Dependencies
 import { PlayerContext } from './context';
 import { useStoredValue } from '@radio/storage';
 import { useMediaSession } from './useMediaSession';
 import { getBroadcastPosition } from './broadcast';
-import { liveSetting, loopSetting } from './settings';
-import { findNeighbour } from '@radio/catalogue/stations';
+import { liveSetting, loopSetting, resumeSetting, volumeSetting } from './settings';
+import { findNeighbour, stations } from '@radio/catalogue/stations';
 
 // Types
-import type { Player, PlayerStatus } from './types';
+import type { Player, PlayerStatus, Resume } from './types';
 import type { RadioStation } from '@radio/catalogue/types';
+
+// Constants
+const SAVE_EVERY = 5000; // In ms.
 
 interface Props {
 	children: ReactNode;
@@ -20,14 +23,16 @@ export function PlayerProvider({ children }: Props) {
 	// Data
 	const isLive = useStoredValue(liveSetting);
 	const isLooping = useStoredValue(loopSetting);
+	const volume = useStoredValue(volumeSetting);
+	const saved = useStoredValue(resumeSetting);
 
 	// State
 	const audioRef = useRef<HTMLAudioElement>(null);
-	const startRef = useRef(0); // Where a recording starts when it isn't live, in seconds.
-	const [station, setStation] = useState<RadioStation | null>(null);
+	const [last] = useState(() => findLast(saved)); // Waits in the bar, paused: music starts only when someone presses something.
+	const startRef = useRef(last?.position ?? 0); // Where a recording starts when it isn't live, in seconds.
+	const [station, setStation] = useState<RadioStation | null>(last?.station ?? null);
 	const [status, setStatus] = useState<PlayerStatus>('paused');
 	const [duration, setDuration] = useState<number | null>(null);
-	const [volume, setVolume] = useState(1);
 
 	// Derived values
 	const isOn = status === 'loading' || status === 'playing';
@@ -38,13 +43,14 @@ export function PlayerProvider({ children }: Props) {
 			const audio = audioRef.current;
 			if (!audio) return;
 
-			const isSame = next === station;
+			const isLoaded = audio.getAttribute('src') === next.streamUrl; // Not after a reload, when only the bar is back.
+			if (next !== station) startRef.current = 0;
+			else if (isLoaded) startRef.current = readPosition(audio, startRef.current);
 			setStation(next);
 			setStatus('loading');
 
 			// Live loads again even after a pause, because the station went on meanwhile.
-			if (isLive || !isSame || audio.error) {
-				startRef.current = isSame ? audio.currentTime : 0;
+			if (isLive || !isLoaded || audio.error) {
 				setDuration(null);
 				audio.src = next.streamUrl;
 			}
@@ -59,6 +65,19 @@ export function PlayerProvider({ children }: Props) {
 	const handlePause = useCallback(() => {
 		audioRef.current?.pause();
 		setStatus('paused');
+	}, []);
+
+	const handleStop = useCallback(() => {
+		const audio = audioRef.current;
+		if (audio) {
+			audio.pause();
+			audio.removeAttribute('src'); // Not an empty src, which the browser reports as an error.
+			audio.load();
+		}
+		resumeSetting.save(null);
+		setStation(null);
+		setStatus('paused');
+		setDuration(null);
 	}, []);
 
 	const handleToggle = useCallback(
@@ -85,11 +104,6 @@ export function PlayerProvider({ children }: Props) {
 		const audio = audioRef.current;
 		liveSetting.save(next);
 		if (next && audio) audio.currentTime = getBroadcastPosition(audio.duration, Date.now());
-	}, []);
-
-	const handleVolume = useCallback((next: number) => {
-		if (audioRef.current) audioRef.current.volume = next;
-		setVolume(next);
 	}, []);
 
 	function handleLoaded() {
@@ -120,12 +134,13 @@ export function PlayerProvider({ children }: Props) {
 			getPosition: () => audioRef.current?.currentTime ?? 0,
 			play: handlePlay,
 			pause: handlePause,
+			stop: handleStop,
 			toggle: handleToggle,
 			step: handleStep,
 			seek: handleSeek,
 			setLive: handleLive,
 			setLooping: loopSetting.save,
-			setVolume: handleVolume,
+			setVolume: volumeSetting.save,
 		}),
 		[
 			station,
@@ -137,14 +152,38 @@ export function PlayerProvider({ children }: Props) {
 			volume,
 			handlePlay,
 			handlePause,
+			handleStop,
 			handleToggle,
 			handleStep,
 			handleSeek,
 			handleLive,
-			handleVolume,
 		]
 	);
 	useMediaSession(player);
+
+	// Effects
+	useEffect(() => {
+		if (audioRef.current) audioRef.current.volume = volume;
+	}, [volume]);
+
+	useEffect(() => {
+		if (!station) return;
+		const { key } = station;
+
+		function save() {
+			const audio = audioRef.current;
+			if (audio) resumeSetting.save({ key, position: isLive ? 0 : readPosition(audio, startRef.current) });
+		}
+
+		save();
+		const timer = isOn && !isLive ? setInterval(save, SAVE_EVERY) : undefined;
+		window.addEventListener('pagehide', save);
+
+		return () => {
+			clearInterval(timer);
+			window.removeEventListener('pagehide', save);
+		};
+	}, [station, isLive, isOn]);
 
 	return (
 		<PlayerContext value={player}>
@@ -162,4 +201,16 @@ export function PlayerProvider({ children }: Props) {
 			/>
 		</PlayerContext>
 	);
+}
+
+// Internals
+function findLast(saved: Resume | null): { station: RadioStation; position: number } | null {
+	const station = stations.find(({ key }) => key === saved?.key);
+
+	return saved && station ? { station, position: saved.position } : null;
+}
+
+/** In seconds. An audio element says 0 until its recording has loaded, so until then it is where it will start. */
+function readPosition(audio: HTMLAudioElement, start: number): number {
+	return audio.readyState === HTMLMediaElement.HAVE_NOTHING ? start : audio.currentTime;
 }

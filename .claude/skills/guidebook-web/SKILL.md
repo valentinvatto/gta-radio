@@ -70,7 +70,7 @@ These rules apply to changing code as much as to adding it.
   components and props; do not rebuild them or reach into their insides with CSS.
 - If a screen needs something Grove does not offer, use the closest variant and raise the gap with the
   developer. Changes to Grove happen in Grove, not here.
-- The site's colours are one palette passed to Grove's provider. Every colour comes from a palette role,
+- The site's colours are Grove's own palette, never one of our own. Every colour comes from a palette role,
   except inside a drawn picture.
 - Where a Grove component needs to change pages, the router gives it the way to do so; links stay real
   links.

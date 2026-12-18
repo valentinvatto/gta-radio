@@ -13,5 +13,8 @@ export default defineConfig({
 	server: { port: 5180 },
 	build: {
 		assetsInlineLimit: 0, // Covers stay files of their own, so a page doesn't carry them all in its script.
+		rolldownOptions: {
+			output: { codeSplitting: { groups: [{ name: 'libraries', test: /node_modules/ }] } },
+		},
 	},
 });

@@ -21,6 +21,7 @@ export function renderHead(page: PageInfo): string {
 		`<meta property="og:image" content="${IMAGE}" />`,
 		'<meta property="og:image:width" content="1200" />',
 		'<meta property="og:image:height" content="630" />',
+		`<meta property="og:image:alt" content="${site.name}" />`,
 		'<meta name="twitter:card" content="summary_large_image" />',
 	];
 	if (page.path === '/') tags.push(renderSiteName());

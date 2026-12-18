@@ -95,7 +95,7 @@ export function ListenView() {
 											<GridItem key={station.key} as="li">
 												<StationCard
 													station={station}
-													detail={isOneGame ? station.genre : station.game.shortName}
+													detail={isOneGame ? undefined : station.game.shortName}
 												/>
 											</GridItem>
 										))}

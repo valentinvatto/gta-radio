@@ -30,7 +30,8 @@ export const pages: PageInfo[] = [
 	{
 		path: '/about',
 		title: `About | ${site.name}`,
-		description: 'How live radio works on Grand Theft Radio, how to turn it off, and where the music comes from.',
+		description:
+			'Why Grand Theft Radio exists, how live radio works here, how to turn it off, and where the music comes from.',
 	},
 ];
 

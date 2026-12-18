@@ -4,7 +4,6 @@ export type Station = {
 	/** Unique within its game; also the name of its cover file. */
 	id: string;
 	name: string;
-	genre: string;
 	/** The file's name inside the game's archive.org item. */
 	file: string;
 };

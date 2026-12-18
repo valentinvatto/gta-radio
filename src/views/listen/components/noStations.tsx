@@ -15,7 +15,7 @@ export function NoStations({ isSearch, onShowAll }: Props) {
 			<EmptyState
 				icon={SearchX}
 				title="Just static"
-				description="Nothing here by that name. Try a game or a genre."
+				description="Nothing here by that name. Try the name of a game."
 				headingLevel={3}
 				action={action}
 			/>
@@ -26,7 +26,7 @@ export function NoStations({ isSearch, onShowAll }: Props) {
 		<EmptyState
 			icon={Heart}
 			title="No favorites yet"
-			description="Play a station and press the heart. It will wait for you here."
+			description="Press the heart on a station. It will wait for you here."
 			headingLevel={3}
 			action={action}
 		/>
