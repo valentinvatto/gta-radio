@@ -1,5 +1,5 @@
-import { games } from './stations';
-import type { RadioStation } from '../types';
+import { games } from '.';
+import type { RadioStation } from './types';
 
 // Constants
 const shortNames = new Map(games.map(({ shortName }) => [simplify(shortName), shortName]));

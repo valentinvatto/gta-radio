@@ -21,7 +21,7 @@ export function SiteFooter() {
 					<div className="site-footer">
 						<p>
 							Made with <Heart className="site-footer__heart" size="1em" role="img" aria-label="love" />{' '}
-							and <Link href="https://github.com/valentinvatto/grove">Grove</Link>
+							and <Link href={site.grove}>Grove</Link>
 						</p>
 						<p className="site-footer__print">
 							Not affiliated with Rockstar Games or Take-Two Interactive.

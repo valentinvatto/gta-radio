@@ -1,4 +1,4 @@
-import { games } from '@/libs/catalogue/parts/stations';
+import { games } from '@/libs/catalogue';
 import type { StationList } from '@/libs/catalogue/types';
 
 interface Props {
@@ -6,7 +6,7 @@ interface Props {
 	onChange: (filter: StationList) => void;
 }
 
-// Data
+// Constants
 const PICTURES = '/assets/games';
 const OPTIONS: { filter: StationList; id: string; name: string; logo: string }[] = [
 	{ filter: 'all', id: 'all', name: 'All games', logo: 'all.svg' },

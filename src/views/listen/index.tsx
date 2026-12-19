@@ -17,12 +17,12 @@ import { Grid, GridItem } from '@valentinvatto/grove/grid';
 import { Container } from '@valentinvatto/grove/container';
 
 // Dependencies
+import { stations } from '@/libs/catalogue';
 import { useFavorites } from '@/libs/favorites';
 import { usePlayer } from '@/libs/player/context';
-import { isInList } from '@/libs/catalogue/parts/lists';
-import { stations } from '@/libs/catalogue/parts/stations';
+import { isInList } from '@/libs/catalogue/lists';
+import { matchesSearch } from '@/libs/catalogue/search';
 import { readStation, showInAddress } from '@/libs/address';
-import { matchesSearch } from '@/libs/catalogue/parts/search';
 
 // Types
 import type { StationList } from '@/libs/catalogue/types';

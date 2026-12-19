@@ -1,5 +1,5 @@
-import { games, stations } from './stations';
-import type { RadioStation, StationList } from '../types';
+import { games, stations } from '.';
+import type { RadioStation, StationList } from './types';
 
 export function isInList({ key, game }: RadioStation, list: StationList, favorites: readonly string[]): boolean {
 	if (list === 'all') return true;

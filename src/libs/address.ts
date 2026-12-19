@@ -1,4 +1,4 @@
-import { stations } from './catalogue/parts/stations';
+import { stations } from './catalogue';
 import type { RadioStation } from './catalogue/types';
 
 // Constants
