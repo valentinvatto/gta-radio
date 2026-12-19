@@ -1,4 +1,5 @@
-import { useRef, useState } from 'react';
+import { useLocation } from 'react-router';
+import { useEffect, useRef, useState } from 'react';
 
 // Components
 import { Hero } from './components/hero';
@@ -16,50 +17,51 @@ import { Grid, GridItem } from '@valentinvatto/grove/grid';
 import { Container } from '@valentinvatto/grove/container';
 
 // Dependencies
-import { useFavorites } from '@radio/favorites';
-import { usePlayer } from '@radio/player/context';
-import { stations } from '@radio/catalogue/stations';
-import { matchesSearch } from '@radio/catalogue/search';
+import { stations } from '@/libs/catalogue';
+import { useFavorites } from '@/libs/favorites';
+import { usePlayer } from '@/libs/player/context';
+import { isInList } from '@/libs/catalogue/lists';
+import { matchesSearch } from '@/libs/catalogue/search';
+import { readStation, showInAddress } from '@/libs/address';
 
 // Types
-import type { Filter } from './types';
-import type { RadioStation } from '@radio/catalogue/types';
+import type { StationList } from '@/libs/catalogue/types';
 
 export function ListenView() {
 	// Data
 	const player = usePlayer();
 	const favorites = useFavorites();
+	const { key } = useLocation(); // New on every visit, also to the page that is already open.
 
 	// State
 	const listRef = useRef<HTMLDivElement>(null);
 	const [query, setQuery] = useState('');
-	const [filter, setFilter] = useState<Filter>('all');
+	const [category, setCategory] = useState<StationList>(() => readStation()?.game ?? 'all');
 
 	// Derived values
+	const filter = query ? 'all' : category; // A search looks everywhere, and leaves the category as it was.
 	const isOneGame = typeof filter === 'object';
-	const shown = stations.filter((station) => isInFilter(station, filter, favorites) && matchesSearch(station, query));
+	const shown = stations.filter((station) => isInList(station, filter, favorites) && matchesSearch(station, query));
+
+	// Effects
+	useEffect(() => showInAddress(player.station), [player.station, key]);
 
 	// Handlers
-	function handleSearch(next: string) {
-		setQuery(next);
-		if (next) setFilter('all'); // A search looks everywhere, whatever was picked before.
+	function handlePick(next: StationList) {
+		setQuery('');
+		setCategory(next);
 	}
 
 	function handleSurprise() {
 		const others = stations.filter((station) => station !== player.station);
-		player.play(others[Math.floor(Math.random() * others.length)]);
-	}
-
-	function handleShowAll() {
-		setQuery('');
-		setFilter('all');
+		player.play(others[Math.floor(Math.random() * others.length)], 'all');
 	}
 
 	return (
 		<>
 			<Hero
 				query={query}
-				onSearch={handleSearch}
+				onSearch={setQuery}
 				onSearchSubmit={() => listRef.current?.scrollIntoView()}
 				onSurprise={handleSurprise}
 			/>
@@ -70,7 +72,7 @@ export function ListenView() {
 							<Text variant="h2" id="browse">
 								Browse by game
 							</Text>
-							<GameFilter value={filter} onChange={setFilter} />
+							<GameFilter value={filter} onChange={handlePick} />
 						</Stack>
 						<div className="listen-layout">
 							<div ref={listRef}>
@@ -84,7 +86,7 @@ export function ListenView() {
 										</div>
 									</Inline>
 									{shown.length === 0 && (
-										<NoStations isSearch={query !== ''} onShowAll={handleShowAll} />
+										<NoStations isSearch={query !== ''} onShowAll={() => handlePick('all')} />
 									)}
 									<Grid
 										as="ul"
@@ -95,7 +97,8 @@ export function ListenView() {
 											<GridItem key={station.key} as="li">
 												<StationCard
 													station={station}
-													detail={isOneGame ? station.genre : station.game.shortName}
+													list={filter}
+													detail={isOneGame ? undefined : station.game.shortName}
 												/>
 											</GridItem>
 										))}
@@ -112,14 +115,7 @@ export function ListenView() {
 }
 
 // Internals
-function isInFilter(station: RadioStation, filter: Filter, favorites: readonly string[]): boolean {
-	if (filter === 'all') return true;
-	if (filter === 'favorites') return favorites.includes(station.key);
-
-	return station.game === filter;
-}
-
-function getListTitle(filter: Filter): string {
+function getListTitle(filter: StationList): string {
 	if (filter === 'all') return 'All stations';
 	if (filter === 'favorites') return 'Your favorites';
 

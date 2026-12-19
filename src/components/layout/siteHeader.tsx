@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Menu } from 'lucide-react';
-import { Link, useLocation } from '@tanstack/react-router';
+import { Link, useLocation } from 'react-router';
 
 // Grove
 import { Show } from '@valentinvatto/grove/show';
@@ -14,8 +14,7 @@ import { SidebarItem, SidebarSection } from '@valentinvatto/grove/sidebar';
 import { NavBar, NavBarItem, NavBarItems } from '@valentinvatto/grove/navBar';
 
 // Dependencies
-import { site } from '@radio/seo/site';
-import monogram from '@assets/monogram.svg';
+import { site } from '@/libs/site';
 
 // Constants
 const LINKS = [
@@ -34,7 +33,7 @@ export function SiteHeader() {
 			<Container>
 				<Inline justify="between" wrap={false}>
 					<Link to="/" className="brand">
-						<img src={monogram} alt="" width={36} height={36} />
+						<img className="brand__logo" src="/assets/monogram.svg" alt="" width={36} height={36} />
 						<Text variant="h3" as="span">
 							{site.name}
 						</Text>

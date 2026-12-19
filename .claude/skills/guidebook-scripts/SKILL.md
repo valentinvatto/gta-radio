@@ -26,17 +26,18 @@ root `AGENTS.md` for imports, headings and comments. Read a sibling command firs
 - Every function has `@param` and `@returns` types. A `@type` cast is for a value TypeScript cannot know
   (a parsed JSON file), once, where it enters.
 - No `try/catch` except to translate or recover from one specific error.
-- Run other programs with an argument list, never a command string.
+- Run other programs with an argument list (`execFileSync('<program>', [...])`), never a command
+  string built from a branch name or other input.
 - An error says what is wrong and what to do about it. Never print a token, and never write one to a file.
 - Use what Node does itself before adding a dependency. Commands run on Windows, macOS and Linux.
 
 ## What the build promises
 
 - `dist/` is the whole site: plain files any static host can serve, with nothing left to build or install.
-- Every page is a finished HTML file, named so that its address needs no `.html`.
-- The page for unknown addresses is a file of its own. Without it, Cloudflare Pages answers every wrong
-  address with the home page, and search engines list them.
-- Files whose name carries a hash may be cached for good; everything else is checked on every visit.
+- It is one HTML page that the browser draws every view with. Never add a `404.html`: without it, Cloudflare Pages
+  answers every address with that page, so every view opens directly from its own.
+- Files whose name carries a hash may be cached for good, and pictures for a day. Everything else is checked on
+  every visit.
 - Cloudflare Pages takes at most 25 MiB per file and 20,000 files on the free plan.
 
 ## A command that changes something outside the repo

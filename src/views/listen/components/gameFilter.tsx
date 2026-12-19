@@ -1,36 +1,40 @@
-import type { Filter } from '../types';
-import { Heart, RadioTower } from 'lucide-react';
-import type { LucideIcon } from 'lucide-react';
-import { games } from '@radio/catalogue/stations';
+import { games } from '@/libs/catalogue';
+import type { StationList } from '@/libs/catalogue/types';
 
 interface Props {
-	value: Filter;
-	onChange: (filter: Filter) => void;
+	value: StationList;
+	onChange: (filter: StationList) => void;
 }
 
-type Option = { filter: Filter; label: string; icon: LucideIcon };
-
 // Constants
-const OPTIONS: Option[] = [
-	{ filter: 'all', label: 'All games', icon: RadioTower },
-	...games.map((game) => ({ filter: game, label: game.shortName, icon: game.icon })),
-	{ filter: 'favorites', label: 'Favorites', icon: Heart },
+const PICTURES = '/assets/games';
+const OPTIONS: { filter: StationList; id: string; name: string; logo: string }[] = [
+	{ filter: 'all', id: 'all', name: 'All games', logo: 'all.svg' },
+	...games.map((game) => ({ filter: game, id: game.id, name: game.name, logo: `${game.id}.png` })),
+	{ filter: 'favorites', id: 'favorites', name: 'Favorites', logo: 'favorites.svg' },
 ];
 
 // Buttons of our own: Grove's tags grow when picked, and its tabs hide the last games on a phone.
 export function GameFilter({ value, onChange }: Props) {
 	return (
 		<div className="game-filter" role="group" aria-labelledby="browse">
-			{OPTIONS.map(({ filter, label, icon: Icon }) => (
+			{OPTIONS.map(({ filter, id, name, logo }) => (
 				<button
-					key={label}
+					key={id}
 					type="button"
+					title={name}
 					className="game-filter__option"
-					aria-pressed={filter === value}
+					aria-pressed={value === filter}
 					onClick={() => onChange(filter)}
 				>
-					<Icon size="1.25em" aria-hidden="true" />
-					{label}
+					<img
+						className="game-filter__background"
+						src={`${PICTURES}/backgrounds/${id}.svg`}
+						alt=""
+						width={128}
+						height={128}
+					/>
+					<img className="game-filter__logo" src={`${PICTURES}/logos/${logo}`} alt={name} />
 				</button>
 			))}
 		</div>

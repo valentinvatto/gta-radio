@@ -1,26 +1,28 @@
 import { Pause, Play } from 'lucide-react';
 
 // Shared
-import { HeartButton } from '@radio/components/heartButton';
+import { HeartButton } from '@/components/heartButton';
 
 // Grove
 import { Card } from '@valentinvatto/grove/card';
 import { Image } from '@valentinvatto/grove/image';
 
 // Dependencies
-import { useFavorites } from '@radio/favorites';
-import { usePlayer } from '@radio/player/context';
+import { useFavorites } from '@/libs/favorites';
+import { usePlayer } from '@/libs/player/context';
 
 // Types
-import type { RadioStation } from '@radio/catalogue/types';
+import type { RadioStation, StationList } from '@/libs/catalogue/types';
 
 interface Props {
 	station: RadioStation;
-	/** The small line under the name. */
-	detail: string;
+	/** The list it is shown in, which plays on after it. */
+	list: StationList;
+	/** The small line under the name; none when the list already says which game. */
+	detail?: string;
 }
 
-export function StationCard({ station, detail }: Props) {
+export function StationCard({ station, list, detail }: Props) {
 	// Data
 	const player = usePlayer();
 	const favorites = useFavorites();
@@ -34,9 +36,9 @@ export function StationCard({ station, detail }: Props) {
 		<Card
 			variant="plain"
 			title={station.name}
-			meta={detail}
+			meta={detail && <span className="station-game">{detail}</span>}
 			isSelected={isCurrent}
-			onPress={() => player.toggle(station)}
+			onPress={() => (isOn ? player.pause() : player.play(station, list))}
 			media={
 				<div className="station-cover">
 					<Image src={station.coverUrl} alt="" radius="none" bordered={false} />

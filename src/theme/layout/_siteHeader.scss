@@ -1,0 +1,13 @@
+/* The logo and the name, in the navigation */
+.brand {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.75rem;
+	min-height: 2.75rem;
+	border-radius: var(--radius-control);
+
+	&__logo {
+		width: 2.25rem;
+		height: 2.25rem;
+	}
+}

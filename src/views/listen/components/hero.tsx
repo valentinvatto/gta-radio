@@ -4,12 +4,9 @@ import { Dices } from 'lucide-react';
 import { Text } from '@valentinvatto/grove/text';
 import { Stack } from '@valentinvatto/grove/stack';
 import { Button } from '@valentinvatto/grove/button';
+import { Surface } from '@valentinvatto/grove/surface';
 import { Container } from '@valentinvatto/grove/container';
 import { SearchField } from '@valentinvatto/grove/searchField';
-
-// Dependencies
-import heroPicture from '@assets/hero.svg';
-import narrowPicture from '@assets/heroNarrow.svg';
 
 interface Props {
 	query: string;
@@ -22,10 +19,7 @@ interface Props {
 export function Hero({ query, onSearch, onSearchSubmit, onSurprise }: Props) {
 	return (
 		<div className="hero">
-			<picture>
-				<source media="not all and (min-width: 64rem)" srcSet={narrowPicture} />
-				<img src={heroPicture} alt="" className="hero__picture" />
-			</picture>
+			<div className="hero__pattern" aria-hidden="true" />
 			<div className="hero__content">
 				<Container>
 					<Stack gap="md">
@@ -33,20 +27,24 @@ export function Hero({ query, onSearch, onSearchSubmit, onSurprise }: Props) {
 							The mission can wait.
 						</Text>
 						<Text variant="body-lg" align="center">
-							The radio from GTA V, GTA IV, San Andreas and more, all in one place.
+							The radio from GTA VI, GTA V, San Andreas and more, all in one place.
 						</Text>
-						<div className="hero__search">
-							<SearchField
-								aria-label="Search stations"
-								placeholder="Station, game or genre"
-								size="lg"
-								value={query}
-								onChange={onSearch}
-								onSubmit={onSearchSubmit}
-							/>
-							<Button size="lg" startIcon={Dices} onPress={onSurprise}>
-								Surprise me
-							</Button>
+						<div className="hero__panel">
+							<Surface padding="md" radius="dialog">
+								<div className="hero__search">
+									<SearchField
+										aria-label="Search stations"
+										placeholder="Station or game"
+										size="lg"
+										value={query}
+										onChange={onSearch}
+										onSubmit={onSearchSubmit}
+									/>
+									<Button size="lg" startIcon={Dices} onPress={onSurprise}>
+										Surprise me
+									</Button>
+								</div>
+							</Surface>
 						</div>
 					</Stack>
 				</Container>

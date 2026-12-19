@@ -1,12 +1,12 @@
 {
 	"name": "gta-radio",
-	"version": "1.0.0",
+	"version": "2.0.0",
 	"private": true,
 	"type": "module",
 	"description": "Grand Theft Radio: the radio stations we love from games, in the browser.",
 	"packageManager": "pnpm@12.23.0",
 	"engines": {
-		"node": ">=22.18"
+		"node": ">=22.22"
 	},
 	"repository": {
 		"type": "git",
@@ -14,7 +14,7 @@
 	},
 	"scripts": {
 		"dev": "vite",
-		"build": "node scripts/build/index.mjs",
+		"build": "vite build",
 		"preview": "vite preview",
 		"lint": "oxlint --type-aware --deny-warnings",
 		"format": "prettier --write .",
@@ -28,11 +28,11 @@
 		"ship:site": "node scripts/site/index.mjs"
 	},
 	"dependencies": {
-		"@tanstack/react-router": "1.171.0",
 		"@valentinvatto/grove": "0.3.0",
 		"lucide-react": "1.84.0",
 		"react": "19.3.1",
-		"react-dom": "19.3.1"
+		"react-dom": "19.3.1",
+		"react-router": "8.5.5"
 	},
 	"devDependencies": {
 		"@types/node": "22.20.7",
@@ -42,6 +42,7 @@
 		"oxlint": "1.97.0",
 		"oxlint-tsgolint": "7.0.2009",
 		"prettier": "3.10.1",
+		"sass": "1.109.0",
 		"typescript": "7.0.2",
 		"vite": "8.4.1",
 		"vitest": "5.1.2"

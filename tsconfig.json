@@ -13,8 +13,7 @@
 		"verbatimModuleSyntax": true,
 		"types": ["vite/client", "node"],
 		"paths": {
-			"@radio/*": ["./src/*"],
-			"@assets/*": ["./assets/*"]
+			"@/*": ["./src/*"]
 		}
 	},
 	"include": ["src", "tests", "scripts", ".claude/hooks", "vite.config.ts", "vitest.config.ts"]

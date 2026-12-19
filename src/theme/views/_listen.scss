@@ -1,0 +1,231 @@
+/* The top of the homepage: almost the page's own dark, with a hint of green from above */
+.hero {
+	position: relative;
+	display: grid;
+	place-items: center;
+	min-height: 24rem;
+	padding-block: 3rem;
+	border-bottom: 1px solid var(--color-edge);
+	background: radial-gradient(
+		ellipse 70% 80% at 50% 0%,
+		color-mix(in srgb, var(--color-primary-text) 8%, var(--color-canvas)),
+		var(--color-canvas) 80%
+	);
+	overflow: hidden;
+
+	@media (min-width: 64rem) {
+		min-height: 30rem;
+	}
+
+	/* Little pictures from the world of the radio, around the edges only: nothing lies behind the words */
+	&__pattern {
+		position: absolute;
+		inset: 0;
+		mask-image: radial-gradient(ellipse 62% 78% at center, transparent 45%, #000 110%);
+
+		/* The picture is only a stencil, so the colour is the palette's. Tilted, and larger than the hero so its
+		   corners stay filled */
+		&::before {
+			content: '';
+			position: absolute;
+			inset: -50%;
+			rotate: -14deg;
+			background: var(--color-primary-text);
+			opacity: 0.2;
+			mask: url('/assets/heroPattern.svg') center / 13rem;
+		}
+	}
+
+	&__content {
+		position: relative;
+		z-index: 1;
+		width: 100%;
+	}
+
+	/* Holds Grove's Surface, so the field stands out from the dark around it */
+	&__panel {
+		width: min(100%, 44rem);
+		margin: 1rem auto 0;
+	}
+
+	&__search {
+		display: grid;
+		gap: 0.75rem;
+
+		@media (min-width: 40rem) {
+			grid-template-columns: minmax(0, 1fr) auto;
+		}
+	}
+}
+
+/* One picture per game. Nine of them, so three or nine on a row leaves none uneven: change the columns with the
+   number of games */
+.game-filter {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 1rem;
+	max-width: 30rem; /* Three on a row would grow huge on a small tablet. */
+
+	@media (min-width: 48rem) {
+		max-width: none;
+		grid-template-columns: repeat(9, minmax(0, 1fr));
+	}
+
+	/* A mouse never drags a picture along: the press goes to the button behind it */
+	img {
+		pointer-events: none;
+	}
+
+	&__option {
+		position: relative;
+		padding: 0;
+		border: 0;
+		border-radius: var(--radius-card);
+		background: none;
+		cursor: pointer;
+		transition: box-shadow var(--duration-fast) var(--ease-gr);
+
+		&:hover {
+			box-shadow: 0 0 0 2px var(--color-ink-soft);
+		}
+
+		/* A ring with a gap, so it stands out on every picture */
+		&[aria-pressed='true'] {
+			box-shadow:
+				0 0 0 3px var(--color-canvas),
+				0 0 0 6px var(--color-primary-text);
+		}
+	}
+
+	&__background {
+		display: block;
+		box-sizing: border-box;
+		width: 100%;
+		height: auto;
+		border: 1.5px solid var(--color-edge);
+		border-radius: inherit;
+	}
+
+	/* Every logo in the same room, whatever its shape */
+	&__logo {
+		position: absolute;
+		inset: 12%;
+		width: 76%;
+		height: 76%;
+		object-fit: contain;
+	}
+}
+
+/* The stations, with the cards beside them where there is room */
+.listen-layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 2.5rem;
+
+	@media (min-width: 64rem) {
+		grid-template-columns: minmax(0, 1fr) 20rem;
+		gap: 3rem;
+	}
+}
+
+/* On small screens the cards join the page: two above the stations, the last below */
+.side-cards {
+	display: contents;
+
+	/* Follows the scroll below the navigation. In a window too low for all of it, it first scrolls on until its
+	   last card is clear of the player: 60rem is the height of the cards and the player */
+	@media (min-width: 64rem) {
+		position: sticky;
+		top: min(6.5rem, 100vh - 60rem);
+		display: grid;
+		gap: 1.5rem;
+		align-self: start;
+	}
+
+	&__first {
+		display: grid;
+		gap: 1.5rem;
+		order: -1;
+	}
+
+	&__icon {
+		display: grid;
+		flex-shrink: 0;
+		place-items: center;
+		width: 3rem;
+		height: 3rem;
+		border-radius: var(--radius-control);
+		background: var(--color-primary-soft);
+		color: var(--color-primary-text);
+	}
+}
+
+/* The game under a station's name: close to it, so the two read as one */
+.station-game {
+	display: block;
+	margin-top: -0.375rem;
+	color: var(--color-ink-soft);
+	font-size: var(--text-body-sm);
+	font-weight: 600;
+}
+
+/* What lies on a station's cover: the heart at the top, play at the bottom */
+.station-cover {
+	position: relative;
+
+	/* A plain card has no box, so the cover draws its own edge: a cover's own dark never melts into the page */
+	&::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		border: 1.5px solid color-mix(in srgb, var(--color-ink) 28%, transparent);
+		border-radius: var(--radius-card);
+		pointer-events: none;
+	}
+
+	/* A mouse never drags it along: the press goes to the card behind it */
+	img {
+		pointer-events: none;
+	}
+
+	&__heart,
+	&__play {
+		position: absolute;
+		inset-inline-end: 0.5rem;
+		background: var(--color-canvas);
+		color: var(--color-ink);
+	}
+
+	/* Above the card's own button, which covers the whole card */
+	&__heart {
+		top: 0.5rem;
+		z-index: 1;
+		border-radius: var(--radius-control);
+
+		/* With a mouse, a heart that is off waits for the pointer or the keyboard. A finger has no such moment, so
+		   there it always shows */
+		&--off {
+			transition: opacity var(--duration-fast) var(--ease-gr);
+
+			@media (hover: hover) {
+				li:not(:hover, :focus-within) & {
+					opacity: 0;
+				}
+			}
+		}
+	}
+
+	&__play {
+		bottom: 0.5rem;
+		display: grid;
+		place-items: center;
+		width: 2.25rem;
+		height: 2.25rem;
+		border-radius: var(--radius-pill);
+
+		&--on {
+			background: var(--color-primary);
+			color: var(--color-on-primary);
+		}
+	}
+}

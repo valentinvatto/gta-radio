@@ -11,7 +11,7 @@ const FOLDER = 'dist';
 // Functions
 /** @returns {void} */
 export function buildSite() {
-	runProgram(process.execPath, ['scripts/build/index.mjs']);
+	runProgram(process.execPath, ['node_modules/vite/bin/vite.js', 'build']);
 }
 
 /**

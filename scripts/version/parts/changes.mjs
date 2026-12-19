@@ -2,7 +2,7 @@ import { runProgram } from '../../shared/run.mjs';
 
 // Constants
 // What a visitor gets is built from these. `dist/` itself is never on main, so it cannot be compared.
-const SHIPPED = [/^(src|assets|public)\//, /^scripts\/build\//, /^(index\.html|package\.json|vite\.config\.ts)$/];
+const SHIPPED = [/^(src|public)\//, /^(index\.html|package\.json|vite\.config\.ts)$/];
 
 // Functions
 /**

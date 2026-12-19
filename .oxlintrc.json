@@ -91,11 +91,7 @@
 				"typescript/no-unsafe-member-access": "off",
 				"typescript/no-unsafe-return": "off"
 			}
-		},
-		{
-			"files": ["src/router/**"],
-			"rules": { "typescript/only-throw-error": "off" }
 		}
 	],
-	"ignorePatterns": ["**/dist/**", "**/dist-prerender/**", "**/node_modules/**"]
+	"ignorePatterns": ["**/dist/**", "**/node_modules/**"]
 }

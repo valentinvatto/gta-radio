@@ -1,7 +1,7 @@
 import { Heart } from 'lucide-react';
 import { IconButton } from '@valentinvatto/grove/iconButton';
-import type { RadioStation } from '@radio/catalogue/types';
-import { toggleFavorite, useFavorites } from '@radio/favorites';
+import type { RadioStation } from '@/libs/catalogue/types';
+import { toggleFavorite, useFavorites } from '@/libs/favorites';
 
 interface Props {
 	station: RadioStation;

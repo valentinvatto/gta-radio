@@ -1,5 +1,5 @@
+# Sass brings it for a watch mode that Vite doesn't use, so its install script never runs.
+allowBuilds:
+    '@parcel/watcher': false
 minimumReleaseAgeExclude:
     - '@valentinvatto/grove@0.3.0'
-permissions:
-    '@tanstack/react-router':
-        skills: false
