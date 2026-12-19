@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { getBroadcastPosition } from '@radio/libs/player/parts/broadcast';
+import { getBroadcastPosition } from '@/libs/player/parts/broadcast';
 
 describe('where a station is right now', () => {
 	it('moves with the clock', () => {

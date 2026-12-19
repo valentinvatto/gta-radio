@@ -1,4 +1,4 @@
-import type { RadioStation, StationList } from '@radio/libs/catalogue/types';
+import type { RadioStation, StationList } from '@/libs/catalogue/types';
 
 export type PlayerStatus = 'loading' | 'playing' | 'paused' | 'failed';
 

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Share2 } from 'lucide-react';
 import { IconButton } from '@valentinvatto/grove/iconButton';
 import { ShareDialog } from './shareDialog';
-import type { RadioStation } from '@radio/libs/catalogue/types';
+import type { RadioStation } from '@/libs/catalogue/types';
 
 interface Props {
 	station: RadioStation;

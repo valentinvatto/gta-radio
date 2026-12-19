@@ -1,4 +1,4 @@
-import { usePlayer } from '@radio/libs/player/context';
+import { usePlayer } from '@/libs/player/context';
 
 export function LiveButton() {
 	// Data

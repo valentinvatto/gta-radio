@@ -2,16 +2,16 @@ import { ThemeProvider } from '@valentinvatto/grove';
 import { Route, Routes, useNavigate } from 'react-router';
 
 // Views
-import { AboutView } from '@radio/views/about';
-import { ListenView } from '@radio/views/listen';
-import { NotFoundView } from '@radio/views/notFound';
-import { DownloadsView } from '@radio/views/downloads';
+import { AboutView } from '@/views/about';
+import { ListenView } from '@/views/listen';
+import { NotFoundView } from '@/views/notFound';
+import { DownloadsView } from '@/views/downloads';
 
 // Shared
-import { AppShell } from '@radio/components/layout/appShell';
+import { AppShell } from '@/components/layout/appShell';
 
 // Dependencies
-import { PlayerProvider } from '@radio/libs/player';
+import { PlayerProvider } from '@/libs/player';
 
 export function App() {
 	const navigate = useNavigate();

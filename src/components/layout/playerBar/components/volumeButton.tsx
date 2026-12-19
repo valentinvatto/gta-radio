@@ -2,7 +2,7 @@ import { Volume2, VolumeX } from 'lucide-react';
 import { Slider } from '@valentinvatto/grove/slider';
 import { Popover } from '@valentinvatto/grove/popover';
 import { IconButton } from '@valentinvatto/grove/iconButton';
-import { usePlayer } from '@radio/libs/player/context';
+import { usePlayer } from '@/libs/player/context';
 
 export function VolumeButton() {
 	// Data

@@ -11,7 +11,7 @@ import { Container } from '@valentinvatto/grove/container';
 import { IconButton } from '@valentinvatto/grove/iconButton';
 
 // Dependencies
-import { site } from '@radio/libs/site';
+import { site } from '@/libs/site';
 
 export function SiteFooter() {
 	return (

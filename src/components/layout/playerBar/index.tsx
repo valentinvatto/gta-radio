@@ -8,7 +8,7 @@ import { ShareButton } from './components/shareButton';
 import { VolumeButton } from './components/volumeButton';
 
 // Shared
-import { HeartButton } from '@radio/components/heartButton';
+import { HeartButton } from '@/components/heartButton';
 
 // Grove
 import { Text } from '@valentinvatto/grove/text';
@@ -17,7 +17,7 @@ import { Container } from '@valentinvatto/grove/container';
 import { IconButton } from '@valentinvatto/grove/iconButton';
 
 // Dependencies
-import { usePlayer } from '@radio/libs/player/context';
+import { usePlayer } from '@/libs/player/context';
 
 // Constants
 const STATUS = {

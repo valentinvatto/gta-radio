@@ -1,5 +1,5 @@
 import type { Resume } from '../types';
-import { createStoredValue } from '@radio/libs/storage';
+import { createStoredValue } from '@/libs/storage';
 
 /** On: a station is where the clock says and goes round for ever. Off: it plays like a recording. */
 export const liveSetting = createStoredValue('live', true, parseSwitch);

@@ -8,7 +8,6 @@ reformat or reorganize unrelated files.
 - **Product:** Grand Theft Radio, a website that plays the radio stations fans love from games.
 - **Audience:** fans, on a phone as often as at a desk.
 - **Voice:** one fan talking to another. Short, warm and plain; never corporate, never salesy.
-- **Import alias:** `@radio/*` for `src/*`.
 
 ## Stack and layout
 
@@ -116,8 +115,8 @@ Names in examples are illustrative, and `<names>` are patterns; use the project'
 
 - Within a group, order from shortest to longest line. Keep side-effect import order when it
   matters; correctness beats sorting.
-- Imports from another folder use the app's alias (see This project); `./` for files beside it,
-  and relative paths inside one `libs/<thing>/`.
+- Imports from another folder use the `@/` alias; `./` for files beside it, and relative paths
+  inside one `libs/<thing>/`.
 
 **Comments and docs**
 

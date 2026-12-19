@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router';
-import { site } from '@radio/libs/site';
-import { usePlayer } from '@radio/libs/player/context';
+import { site } from '@/libs/site';
+import { usePlayer } from '@/libs/player/context';
 
 // Constants
 const TITLES: Record<string, string> = {

@@ -17,15 +17,15 @@ import { Grid, GridItem } from '@valentinvatto/grove/grid';
 import { Container } from '@valentinvatto/grove/container';
 
 // Dependencies
-import { readStation, showInAddress } from '@radio/libs/address';
-import { useFavorites } from '@radio/libs/favorites';
-import { usePlayer } from '@radio/libs/player/context';
-import { isInList } from '@radio/libs/catalogue/parts/lists';
-import { stations } from '@radio/libs/catalogue/parts/stations';
-import { matchesSearch } from '@radio/libs/catalogue/parts/search';
+import { useFavorites } from '@/libs/favorites';
+import { usePlayer } from '@/libs/player/context';
+import { isInList } from '@/libs/catalogue/parts/lists';
+import { stations } from '@/libs/catalogue/parts/stations';
+import { readStation, showInAddress } from '@/libs/address';
+import { matchesSearch } from '@/libs/catalogue/parts/search';
 
 // Types
-import type { StationList } from '@radio/libs/catalogue/types';
+import type { StationList } from '@/libs/catalogue/types';
 
 export function ListenView() {
 	// Data

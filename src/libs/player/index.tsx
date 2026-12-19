@@ -2,18 +2,18 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 
 // Dependencies
 import { PlayerContext } from './context';
-import { readStation } from '@radio/libs/address';
-import { useFavorites } from '@radio/libs/favorites';
-import { useStoredValue } from '@radio/libs/storage';
+import { readStation } from '@/libs/address';
+import { useFavorites } from '@/libs/favorites';
+import { useStoredValue } from '@/libs/storage';
 import { getBroadcastPosition } from './parts/broadcast';
 import { useMediaSession } from './parts/useMediaSession';
-import { stations } from '@radio/libs/catalogue/parts/stations';
-import { findList, findNeighbour, getListId } from '@radio/libs/catalogue/parts/lists';
+import { stations } from '@/libs/catalogue/parts/stations';
+import { findList, findNeighbour, getListId } from '@/libs/catalogue/parts/lists';
 import { liveSetting, loopSetting, resumeSetting, volumeSetting } from './parts/settings';
 
 // Types
 import type { Player, PlayerStatus } from './types';
-import type { RadioStation, StationList } from '@radio/libs/catalogue/types';
+import type { RadioStation, StationList } from '@/libs/catalogue/types';
 
 // Constants
 const SAVE_EVERY = 5000; // In ms.

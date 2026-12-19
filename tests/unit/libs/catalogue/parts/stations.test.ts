@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { stations } from '@radio/libs/catalogue/parts/stations';
+import { stations } from '@/libs/catalogue/parts/stations';
 
 describe('the catalogue', () => {
 	it('gives every station a key of its own, so a click never plays another one', () => {

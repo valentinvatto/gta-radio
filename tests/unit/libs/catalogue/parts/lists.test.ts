@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import type { RadioStation } from '@radio/libs/catalogue/types';
-import { findNeighbour } from '@radio/libs/catalogue/parts/lists';
-import { games, stations } from '@radio/libs/catalogue/parts/stations';
+import type { RadioStation } from '@/libs/catalogue/types';
+import { findNeighbour } from '@/libs/catalogue/parts/lists';
+import { games, stations } from '@/libs/catalogue/parts/stations';
 
 const [firstGame, secondGame] = games;
 const ofFirst = stations.filter(({ game }) => game === firstGame);

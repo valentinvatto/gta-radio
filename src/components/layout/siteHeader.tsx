@@ -14,7 +14,7 @@ import { SidebarItem, SidebarSection } from '@valentinvatto/grove/sidebar';
 import { NavBar, NavBarItem, NavBarItems } from '@valentinvatto/grove/navBar';
 
 // Dependencies
-import { site } from '@radio/libs/site';
+import { site } from '@/libs/site';
 
 // Constants
 const LINKS = [

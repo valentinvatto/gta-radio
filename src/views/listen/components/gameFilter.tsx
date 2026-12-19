@@ -1,5 +1,5 @@
-import { games } from '@radio/libs/catalogue/parts/stations';
-import type { StationList } from '@radio/libs/catalogue/types';
+import { games } from '@/libs/catalogue/parts/stations';
+import type { StationList } from '@/libs/catalogue/types';
 
 interface Props {
 	value: StationList;

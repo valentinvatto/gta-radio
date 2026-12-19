@@ -1,18 +1,18 @@
 import { Pause, Play } from 'lucide-react';
 
 // Shared
-import { HeartButton } from '@radio/components/heartButton';
+import { HeartButton } from '@/components/heartButton';
 
 // Grove
 import { Card } from '@valentinvatto/grove/card';
 import { Image } from '@valentinvatto/grove/image';
 
 // Dependencies
-import { useFavorites } from '@radio/libs/favorites';
-import { usePlayer } from '@radio/libs/player/context';
+import { useFavorites } from '@/libs/favorites';
+import { usePlayer } from '@/libs/player/context';
 
 // Types
-import type { RadioStation, StationList } from '@radio/libs/catalogue/types';
+import type { RadioStation, StationList } from '@/libs/catalogue/types';
 
 interface Props {
 	station: RadioStation;

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { stations } from '@radio/libs/catalogue/parts/stations';
-import { matchesSearch } from '@radio/libs/catalogue/parts/search';
+import { stations } from '@/libs/catalogue/parts/stations';
+import { matchesSearch } from '@/libs/catalogue/parts/search';
 
 function search(query: string) {
 	return stations.filter((station) => matchesSearch(station, query));

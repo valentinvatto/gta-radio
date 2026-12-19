@@ -8,7 +8,7 @@ import { Grid, GridItem } from '@valentinvatto/grove/grid';
 import { Container } from '@valentinvatto/grove/container';
 
 // Dependencies
-import { games, getArchivePage } from '@radio/libs/catalogue/parts/stations';
+import { games, getArchivePage } from '@/libs/catalogue/parts/stations';
 
 export function DownloadsView() {
 	return (

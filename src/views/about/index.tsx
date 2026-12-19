@@ -3,7 +3,7 @@ import { Text } from '@valentinvatto/grove/text';
 import { Stack } from '@valentinvatto/grove/stack';
 import { Section } from '@valentinvatto/grove/section';
 import { Container } from '@valentinvatto/grove/container';
-import { site } from '@radio/libs/site';
+import { site } from '@/libs/site';
 
 export function AboutView() {
 	return (
