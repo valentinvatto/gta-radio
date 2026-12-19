@@ -1,3 +1,7 @@
-# Read by Cloudflare Pages. Files in /assets carry a hash in their name, so they never change.
-/assets/*
+# Read by Cloudflare Pages. Files in /build carry a hash in their name, so they never change.
+/build/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Pictures keep their name, so a new drawing shows after a day at most.
+/assets/*
+  Cache-Control: public, max-age=86400

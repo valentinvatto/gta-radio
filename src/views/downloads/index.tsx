@@ -8,7 +8,7 @@ import { Grid, GridItem } from '@valentinvatto/grove/grid';
 import { Container } from '@valentinvatto/grove/container';
 
 // Dependencies
-import { games, getArchivePage } from '@radio/catalogue/stations';
+import { games, getArchivePage } from '@radio/libs/catalogue/parts/stations';
 
 export function DownloadsView() {
 	return (
@@ -29,7 +29,7 @@ export function DownloadsView() {
 								<Card
 									title={game.name}
 									headingLevel={2}
-									description={`${game.stations.length} stations, as MP3.`}
+									description={`${game.stations.length} stations.`}
 									actions={
 										<Button variant="outlined" href={getArchivePage(game)}>
 											{`Get ${game.shortName}`}

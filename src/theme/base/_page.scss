@@ -1,0 +1,25 @@
+/* The page is wider than Grove's, for covers beside the cards on the right */
+:root {
+	--container-content: 104rem;
+}
+
+html {
+	/* Keeps the scrollbar's place while a dialog or popover hides it. Otherwise the window counts as wider for a
+	   moment, and every size that follows its width moves: the page shakes */
+	scrollbar-gutter: stable;
+
+	/* Scrollbars in the page's own dark. The palette's other roles don't reach this element, only the canvas */
+	scrollbar-color: color-mix(in srgb, white 38%, var(--gr-canvas, black)) var(--gr-canvas, black);
+
+	/* From 1920 px everything grows with the screen, twice as large at 4K. Added to the visitor's own text size */
+	@media (min-width: 120rem) {
+		font-size: calc(100% + (100vw - 120rem) / 120);
+	}
+}
+
+/* Grove's pictures start invisible and fade in, which would blink every time a game is picked. Here they show as
+   soon as the browser has them */
+.gr-fade-in {
+	opacity: 1;
+	transition: none;
+}

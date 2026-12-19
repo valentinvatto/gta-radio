@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 // The skill that must be loaded before a file is edited, by the file's path in this repo.
 const RULES = [
 	{ skill: 'guidebook-tests', paths: /^tests\/|\.test\.tsx?$/ },
-	{ skill: 'guidebook-web', paths: /^(src|assets|public)\/(?!.*\.test\.tsx?$)|^index\.html$/ },
+	{ skill: 'guidebook-web', paths: /^(src|public)\/(?!.*\.test\.tsx?$)|^index\.html$/ },
 	{ skill: 'guidebook-scripts', paths: /^(scripts|\.github)\// },
 ];
 

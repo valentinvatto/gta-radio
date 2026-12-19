@@ -8,11 +8,11 @@ import { Card } from '@valentinvatto/grove/card';
 import { Image } from '@valentinvatto/grove/image';
 
 // Dependencies
-import { useFavorites } from '@radio/favorites';
-import { usePlayer } from '@radio/player/context';
+import { useFavorites } from '@radio/libs/favorites';
+import { usePlayer } from '@radio/libs/player/context';
 
 // Types
-import type { RadioStation, StationList } from '@radio/catalogue/types';
+import type { RadioStation, StationList } from '@radio/libs/catalogue/types';
 
 interface Props {
 	station: RadioStation;

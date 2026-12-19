@@ -11,7 +11,7 @@ import { Inline } from '@valentinvatto/grove/inline';
 import { Surface } from '@valentinvatto/grove/surface';
 
 // Dependencies
-import { site } from '@radio/seo/site';
+import { site } from '@radio/libs/site';
 
 export function SideCards() {
 	return (

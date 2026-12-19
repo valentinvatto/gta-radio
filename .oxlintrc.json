@@ -93,5 +93,5 @@
 			}
 		}
 	],
-	"ignorePatterns": ["**/dist/**", "**/dist-prerender/**", "**/node_modules/**"]
+	"ignorePatterns": ["**/dist/**", "**/node_modules/**"]
 }

@@ -9,10 +9,10 @@ import { Dialog } from '@valentinvatto/grove/dialog';
 import { TextField } from '@valentinvatto/grove/textField';
 
 // Dependencies
-import { getStationLink } from '@radio/player/link';
+import { getStationLink } from '@radio/libs/address';
 
 // Types
-import type { RadioStation } from '@radio/catalogue/types';
+import type { RadioStation } from '@radio/libs/catalogue/types';
 
 interface Props {
 	station: RadioStation;

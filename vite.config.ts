@@ -7,12 +7,11 @@ export default defineConfig({
 	resolve: {
 		alias: {
 			'@radio': fileURLToPath(new URL('./src', import.meta.url)),
-			'@assets': fileURLToPath(new URL('./assets', import.meta.url)),
 		},
 	},
 	server: { port: 5180 },
 	build: {
-		assetsInlineLimit: 0, // Covers stay files of their own, so a page doesn't carry them all in its script.
+		assetsDir: 'build', // Apart from the pictures in public/assets, whose names carry no hash.
 		rolldownOptions: {
 			output: { codeSplitting: { groups: [{ name: 'libraries', test: /node_modules/ }] } },
 		},

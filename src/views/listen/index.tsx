@@ -1,4 +1,5 @@
-import { useRef, useState } from 'react';
+import { useLocation } from 'react-router';
+import { useEffect, useRef, useState } from 'react';
 
 // Components
 import { Hero } from './components/hero';
@@ -16,30 +17,34 @@ import { Grid, GridItem } from '@valentinvatto/grove/grid';
 import { Container } from '@valentinvatto/grove/container';
 
 // Dependencies
-import { useFavorites } from '@radio/favorites';
-import { usePlayer } from '@radio/player/context';
-import { isInList } from '@radio/catalogue/lists';
-import { stations } from '@radio/catalogue/stations';
-import { matchesSearch } from '@radio/catalogue/search';
-import { setCategory, useCategory } from '@radio/category';
+import { readStation, showInAddress } from '@radio/libs/address';
+import { useFavorites } from '@radio/libs/favorites';
+import { usePlayer } from '@radio/libs/player/context';
+import { isInList } from '@radio/libs/catalogue/parts/lists';
+import { stations } from '@radio/libs/catalogue/parts/stations';
+import { matchesSearch } from '@radio/libs/catalogue/parts/search';
 
 // Types
-import type { StationList } from '@radio/catalogue/types';
+import type { StationList } from '@radio/libs/catalogue/types';
 
 export function ListenView() {
 	// Data
 	const player = usePlayer();
 	const favorites = useFavorites();
-	const category = useCategory();
+	const { key } = useLocation(); // New on every visit, also to the page that is already open.
 
 	// State
 	const listRef = useRef<HTMLDivElement>(null);
 	const [query, setQuery] = useState('');
+	const [category, setCategory] = useState<StationList>(() => readStation()?.game ?? 'all');
 
 	// Derived values
 	const filter = query ? 'all' : category; // A search looks everywhere, and leaves the category as it was.
 	const isOneGame = typeof filter === 'object';
 	const shown = stations.filter((station) => isInList(station, filter, favorites) && matchesSearch(station, query));
+
+	// Effects
+	useEffect(() => showInAddress(player.station), [player.station, key]);
 
 	// Handlers
 	function handlePick(next: StationList) {

@@ -9,8 +9,8 @@ Tests exist so the application can be changed with confidence. A test that does 
 confidence adds cost: it must be read, run and repaired for as long as it lives.
 
 `AGENTS.md` sets how much to test, and wins if the two ever disagree. This guidebook
-explains how to apply that and how to write tests worth keeping. Tests run in Vitest, without a
-browser, and mirror `src/`.
+explains how to apply that and how to write tests worth keeping. Tests run in Vitest,
+without a browser, in `tests/unit/`, which mirrors `src/`.
 
 ## Principles
 

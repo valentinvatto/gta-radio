@@ -1,8 +1,14 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router';
-import { site } from '@radio/seo/site';
-import { findPage } from '@radio/seo/pages';
-import { usePlayer } from '@radio/player/context';
+import { site } from '@radio/libs/site';
+import { usePlayer } from '@radio/libs/player/context';
+
+// Constants
+const TITLES: Record<string, string> = {
+	'/': `${site.name} - Listen`,
+	'/downloads': `${site.name} - Downloads`,
+	'/about': `${site.name} - About`,
+};
 
 // The tab names what is on air, so someone with ten tabs finds the radio. Otherwise it names the page.
 export function TabTitle() {
@@ -11,8 +17,8 @@ export function TabTitle() {
 	const { pathname } = useLocation();
 
 	// Derived values
-	const title =
-		station && isOn ? `▶ ${station.name} · ${station.game.shortName} | ${site.name}` : findPage(pathname).title;
+	const pageTitle = TITLES[pathname] ?? `${site.name} - Nothing on this frequency`;
+	const title = station && isOn ? `▶ ${station.name} · ${station.game.shortName} | ${site.name}` : pageTitle;
 
 	// Effects
 	useEffect(() => {

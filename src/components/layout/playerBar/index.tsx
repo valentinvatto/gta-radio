@@ -17,7 +17,7 @@ import { Container } from '@valentinvatto/grove/container';
 import { IconButton } from '@valentinvatto/grove/iconButton';
 
 // Dependencies
-import { usePlayer } from '@radio/player/context';
+import { usePlayer } from '@radio/libs/player/context';
 
 // Constants
 const STATUS = {

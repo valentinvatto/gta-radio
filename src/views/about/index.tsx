@@ -3,7 +3,7 @@ import { Text } from '@valentinvatto/grove/text';
 import { Stack } from '@valentinvatto/grove/stack';
 import { Section } from '@valentinvatto/grove/section';
 import { Container } from '@valentinvatto/grove/container';
-import { site } from '@radio/seo/site';
+import { site } from '@radio/libs/site';
 
 export function AboutView() {
 	return (
@@ -44,10 +44,6 @@ export function AboutView() {
 					<Answer question="Where does the music come from?">
 						From archive.org, where other fans saved it. We don't host the files. They're big and the
 						archive is busy, so a station can take a moment to start.
-					</Answer>
-					<Answer question="Where are my favorites kept?">
-						In this browser, and nowhere else. There's no account, so another phone or computer starts
-						empty.
 					</Answer>
 				</Stack>
 			</Container>

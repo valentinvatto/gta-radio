@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { usePlayer } from '@radio/player/context';
+import { usePlayer } from '@radio/libs/player/context';
 
 interface Props {
 	/** In seconds. */

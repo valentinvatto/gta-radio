@@ -11,9 +11,8 @@ import { DownloadsView } from '@radio/views/downloads';
 import { AppShell } from '@radio/components/layout/appShell';
 
 // Dependencies
-import { PlayerProvider } from '@radio/player';
+import { PlayerProvider } from '@radio/libs/player';
 
-// Everything but the router itself: the browser has its own, and the build another to write the pages with.
 export function App() {
 	const navigate = useNavigate();
 
