@@ -1,0 +1,51 @@
+// A drawn wave with an invisible slider over it, whose thumb is the line that marks the place.
+@mixin whole-height {
+	height: 100%;
+	background: none;
+}
+
+@mixin marker {
+	width: 0.125rem;
+	height: 100%;
+	margin: 0;
+	border-radius: 0;
+}
+
+.player-waveform {
+	position: relative;
+
+	&__picture {
+		display: block;
+		width: 100%;
+	}
+
+	&__bar {
+		fill: var(--color-control-border);
+
+		&--played {
+			fill: var(--color-accent);
+		}
+	}
+
+	.player-range {
+		position: absolute;
+		inset: 0;
+		height: 100%;
+
+		&::-webkit-slider-runnable-track {
+			@include whole-height;
+		}
+
+		&::-moz-range-track {
+			@include whole-height;
+		}
+
+		&::-webkit-slider-thumb {
+			@include marker;
+		}
+
+		&::-moz-range-thumb {
+			@include marker;
+		}
+	}
+}

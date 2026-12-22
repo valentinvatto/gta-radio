@@ -28,7 +28,10 @@ export function DropdownMenu({
 	useDismiss({ boxRef, triggerRef, isOpen, onDismiss: () => setOpen(false) });
 
 	function handleMenuClick(event: MouseEvent) {
-		if (event.target instanceof Element && event.target.closest('a, button')) setOpen(false);
+		if (!(event.target instanceof Element) || !event.target.closest('a, button')) return;
+
+		setOpen(false);
+		triggerRef.current?.focus(); // The pressed item disappears, and the focus would be lost with it.
 	}
 
 	return (

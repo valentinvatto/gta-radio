@@ -1,0 +1,172 @@
+@use 'bulma/sass/utilities/mixins' as mx;
+
+// The player on a phone, a tablet and a small laptop. The line along its top is a strip of its own that no
+// button reaches into, so a thumb never moves the recording by mistake.
+.player-bar {
+	--player-bar-strip: 1rem;
+
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 0.25rem;
+	height: var(--player-bar-height);
+	padding: var(--player-bar-strip) 1rem 0.5rem;
+
+	@include mx.tablet {
+		display: grid;
+		grid-template-columns: minmax(0, 1.3fr) auto minmax(0, 1fr);
+		gap: 0.75rem;
+		padding-inline: 1.5rem;
+	}
+
+	@include mx.desktop {
+		grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+	}
+
+	// A phone held sideways has little height to give
+	@media (max-height: 30rem) {
+		--player-bar-strip: 0.75rem;
+
+		padding-inline: 1rem;
+		padding-bottom: 0.125rem;
+	}
+
+	@include mx.fullhd {
+		display: none;
+	}
+
+	&__timeline {
+		position: absolute;
+		inset: 0 0 auto;
+		height: var(--player-bar-strip);
+	}
+
+	&__station {
+		display: flex;
+		flex: 1;
+		align-items: center;
+		gap: 0.75rem;
+		min-width: 0;
+	}
+
+	// On the narrowest phones the name needs the room more
+	&__cover {
+		display: none;
+		flex-shrink: 0;
+		width: 2.75rem;
+		height: 2.75rem;
+		border-radius: var(--radius-artwork);
+
+		@media (min-width: 23.4375rem) {
+			display: block;
+		}
+
+		@include mx.tablet {
+			width: 3rem;
+			height: 3rem;
+		}
+
+		@media (max-height: 30rem) {
+			width: 2.5rem;
+			height: 2.5rem;
+		}
+	}
+
+	&__names {
+		min-width: 0;
+	}
+
+	// Two lines hold every station's name, at every width
+	&__name {
+		display: -webkit-box;
+		color: var(--color-text);
+		font-family: var(--font-station);
+		font-size: 0.8125rem;
+		letter-spacing: -0.02em;
+		line-height: 1.15;
+		overflow: hidden;
+		overflow-wrap: anywhere;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 2;
+
+		@media (min-width: 24.375rem) {
+			font-size: 0.875rem;
+		}
+
+		@include mx.tablet {
+			font-size: 0.875rem;
+		}
+
+		@include mx.desktop {
+			font-size: 1.0625rem;
+		}
+
+		@media (max-height: 30rem) {
+			font-size: 0.875rem;
+		}
+	}
+
+	&__details {
+		display: flex;
+		gap: 0.5rem;
+		min-width: 0;
+		margin-top: 0.125rem;
+		font-size: 0.8125rem;
+		line-height: 1.25;
+		white-space: nowrap;
+
+		// Off live the times matter more than the game, and a phone has room for one
+		@include mx.mobile {
+			&:has(.player-times) .player-status__game {
+				display: none;
+			}
+
+			// Heard but not seen while it plays, so it takes no room beside the times
+			&:has(.player-times) .player-status--playing {
+				position: absolute;
+			}
+
+			// Beside a word such as "Paused" there is room for one time
+			.player-status:not(.player-status--playing) + .player-times > :last-child {
+				display: none;
+			}
+		}
+	}
+
+	&__transport,
+	&__extras {
+		display: flex;
+		flex-shrink: 0;
+		align-items: center;
+	}
+
+	&__transport {
+		gap: 0.25rem;
+
+		@include mx.tablet {
+			gap: 0.5rem;
+		}
+
+		.play-button {
+			--icon-button-size: 3rem;
+
+			@include mx.tablet {
+				--icon-button-size: 3.125rem;
+			}
+
+			@media (max-height: 30rem) {
+				--icon-button-size: 2.75rem;
+			}
+		}
+	}
+
+	&__extras {
+		justify-content: flex-end;
+		gap: 0.75rem;
+		margin-right: -0.625rem; // The dots line up with the edge, not the room around them
+	}
+
+	&__volume {
+		width: 11rem;
+	}
+}

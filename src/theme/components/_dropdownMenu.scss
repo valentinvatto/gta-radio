@@ -18,9 +18,15 @@
 		gap: 0.75rem;
 		min-height: var(--touch-target);
 		font-weight: 500;
+	}
 
-		&:not(:hover, .is-active) {
-			background: transparent;
+	// Bulma paints each of these in the page's colour, darker than the menu around it
+	a.dropdown-item:not(.is-active),
+	button.dropdown-item {
+		background: none;
+
+		&:hover {
+			background: color-mix(in srgb, var(--color-text) 8%, transparent);
 		}
 	}
 }
