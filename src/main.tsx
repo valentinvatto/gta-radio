@@ -10,7 +10,8 @@ if (!root) throw new Error('index.html has lost its #root element.');
 
 createRoot(root).render(
 	<StrictMode>
-		<BrowserRouter>
+		{/* No transitions: a text field in the address would lose letters and jump its cursor. */}
+		<BrowserRouter useTransitions={false}>
 			{/* Above the pages, so the music goes on while someone looks around. */}
 			<PlayerProvider>
 				<App />

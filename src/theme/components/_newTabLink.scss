@@ -1,0 +1,10 @@
+// A link that leaves the site. The arrow shows it, and the text for screen readers says it.
+.new-tab-link {
+	&__icon {
+		display: inline-block;
+		width: 1em;
+		height: 1em;
+		margin-inline-start: 0.25em;
+		vertical-align: -0.125em;
+	}
+}
