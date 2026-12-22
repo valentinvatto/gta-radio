@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 
 // Dependencies
 import { useFavorites } from '@/hooks/useFavorites';
+import { usePlayer } from '@/hooks/usePlayer';
 import { buildAddress } from '@/libs/address';
 import { getLogoUrl } from '@/libs/catalogue';
 import { getListName, listStations } from '@/libs/catalogue/lists';
@@ -18,11 +19,16 @@ interface Props {
 export function LibraryLink({ list }: Props) {
 	const isCurrent = useCurrentList() === list;
 	const favorites = useFavorites();
+	const { station } = usePlayer();
 
 	const count = listStations(list, favorites).length;
 
 	return (
-		<Link to={buildAddress({ list })} className="library-link" aria-current={isCurrent ? 'true' : undefined}>
+		<Link
+			to={buildAddress({ list }, station)}
+			className="library-link"
+			aria-current={isCurrent ? 'true' : undefined}
+		>
 			<ListPicture list={list} />
 			<span className="library-link__name">{getListName(list)}</span>
 			<span className="library-link__count">

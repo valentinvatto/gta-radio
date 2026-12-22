@@ -1,7 +1,8 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Link } from 'react-router';
 import { usePlayer } from '@/hooks/usePlayer';
-import { buildAddress, type Browsing } from '@/libs/address';
+import { buildAddress } from '@/libs/address';
+import type { Browsing } from '@/libs/catalogue/types';
 
 // Constants
 const MAX_LINKS = 7; // With the gaps counted, so the row stays as wide on every page.

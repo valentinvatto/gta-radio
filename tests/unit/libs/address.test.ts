@@ -24,7 +24,7 @@ describe('the address of the Listen page', () => {
 		const places: Browsing[] = [
 			{ list: 'all', search: '', page: 4 },
 			{ list: 'favorites', search: '', page: 1 },
-			{ list: sanAndreas, search: 'rock & roll', page: 2 },
+			{ list: sanAndreas, search: "rock & roll, don't stop", page: 2 },
 			{ list: flash.game, search: '', page: 3 },
 		];
 
@@ -36,6 +36,14 @@ describe('the address of the Listen page', () => {
 				expect(readStation(params)).toBe(station ?? undefined);
 			}
 		}
+	});
+
+	it('spells a search as the browser does, or the page would go on replacing its own address', () => {
+		const address = buildAddress({ search: 'don\'t & "stop" (é) + 100%' });
+
+		const inBrowser = new URL(address, 'https://example.com');
+
+		expect(inBrowser.pathname + inBrowser.search).toBe(address);
 	});
 
 	it('shows all stations when someone broke the address', () => {

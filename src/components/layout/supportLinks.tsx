@@ -1,4 +1,5 @@
-import { ArrowUpRight, Coffee, Gamepad2 } from 'lucide-react';
+import { Coffee, Gamepad2 } from 'lucide-react';
+import { NewTabLink } from '@/components/newTabLink';
 import { SITE } from '@/libs/site';
 
 // Constants
@@ -11,14 +12,11 @@ interface Props {
 	className?: string;
 }
 
-/** They open in a new tab, so the music keeps playing in this one. */
 export function SupportLinks({ className = '' }: Props) {
 	return LINKS.map(({ label, href, icon: Icon }) => (
-		<a key={href} className={`support-link ${className}`} href={href} target="_blank" rel="noopener noreferrer">
+		<NewTabLink key={href} href={href} className={`support-link ${className}`}>
 			<Icon className="support-link__icon" aria-hidden="true" />
 			{label}
-			<span className="is-sr-only"> (opens in a new tab)</span>
-			<ArrowUpRight className="support-link__arrow" aria-hidden="true" />
-		</a>
+		</NewTabLink>
 	));
 }

@@ -27,7 +27,7 @@ export function buildAddress(
 ): string {
 	const parts: string[] = [];
 	if (list !== (station?.game ?? 'all')) parts.push(`list=${getListId(list)}`);
-	if (search) parts.push(`search=${encodeURIComponent(search)}`);
+	if (search) parts.push(new URLSearchParams({ search }).toString()); // Spelled as the browser would, so both stay equal.
 	if (page > 1) parts.push(`page=${page}`);
 	if (station) parts.push(`station=${station.key}`);
 

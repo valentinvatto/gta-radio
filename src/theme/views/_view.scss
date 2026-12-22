@@ -3,10 +3,10 @@
 
 .view {
 	container: view / inline-size;
-	padding: 1.25rem 1rem 2.5rem;
+	padding: 1.25rem var(--page-margin) 2.5rem;
 
 	@include mx.desktop {
-		padding: 0 2.375rem 2.5rem;
+		padding-top: 0;
 	}
 
 	&__header {
