@@ -18,7 +18,7 @@ What changed in each version of Grand Theft Radio, for everyone who listens on i
 
 - 🎨 **A whole new look:** near-black with pink, a new logo to match, and the covers in front.
 - 🗂️ **Games are always in reach.** On a computer they stay on the left, each with its number of stations. On a
-  phone they are in the row at the top, which stays with you while you scroll.
+  phone they are in the row at the top.
 - 📱 **Better on a phone.** Bigger covers, and buttons with room for your thumb.
 - 📻 **A shared link takes you right to the station.** Its game opens, with the station highlighted and in view.
 - 🎬 **The games' pictures moved to Downloads,** one card for each collection.

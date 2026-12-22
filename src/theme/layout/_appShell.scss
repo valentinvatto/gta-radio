@@ -3,14 +3,14 @@
 
 :root {
 	--header-height: 3.875rem;
-	--library-bar-height: 3.375rem;
+	--library-bar-height: 4.25rem;
 	--player-bar-height: 4.75rem;
 	--library-width: clamp(16.25rem, 16.25rem + (100vw - 88rem) * 0.1113, 19.8125rem); // 317px of 1920
 	--player-width: clamp(22.5rem, 22.5rem + (100vw - 88rem) * 0.207, 29.125rem); // 466px of 1920
 	--page-margin: 1rem; // Beside what a page shows
 
-	// What stays on top of the page while it scrolls: on a phone the header leaves and only the library bar does
-	--sticky-top: var(--library-bar-height);
+	// What stays over the page while it scrolls. At the top that is nothing, until there is room for the header
+	--sticky-top: 0rem;
 	--sticky-bottom: calc(var(--player-bar-height) + env(safe-area-inset-bottom));
 
 	@include mx.tablet {

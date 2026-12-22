@@ -13,7 +13,7 @@ import { buildAddress } from '@/libs/address';
 import { GAMES } from '@/libs/catalogue';
 import { useCurrentList } from './hooks/useCurrentList';
 
-/** The library on a phone or a tablet: one row that stays in sight while the stations scroll. */
+/** The library on a phone or a tablet: one row under the header. */
 export function LibraryBar() {
 	const list = useCurrentList();
 	const { station } = usePlayer();
