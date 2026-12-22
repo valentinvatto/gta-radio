@@ -1,0 +1,79 @@
+@use 'bulma/sass/utilities/mixins' as mx;
+
+// Everything the player has no button for. On a phone it is a sheet as wide as the bar, just above it.
+.player-options {
+	.dropdown-item {
+		padding-inline-end: 1rem;
+	}
+
+	.dropdown-item svg {
+		flex-shrink: 0;
+		width: 1.25rem;
+		height: 1.25rem;
+	}
+
+	[aria-disabled='true'] {
+		cursor: progress;
+		opacity: 0.6;
+	}
+
+	// So the menu measures itself against the bar, not against its button, and never covers the line on top
+	.player-bar & .dropdown {
+		position: static;
+
+		.dropdown-menu {
+			right: 0.5rem;
+		}
+	}
+
+	@include mx.mobile {
+		.player-bar & .dropdown-menu {
+			left: 0.5rem;
+		}
+
+		.dropdown-content {
+			max-height: calc(100dvh - 7rem);
+		}
+
+		.dropdown-item {
+			min-height: 3rem;
+			font-size: 1rem;
+		}
+	}
+
+	&__station {
+		padding: 0.5rem 1rem;
+		margin-bottom: 0.5rem;
+		border-bottom: 1px solid var(--color-divider);
+	}
+
+	&__name {
+		color: var(--color-text);
+		font-family: var(--font-station);
+		font-size: 1.125rem;
+		line-height: 1.2;
+	}
+
+	&__game {
+		font-size: 0.875rem;
+	}
+
+	// Always as tall, so the menu stays where it is once the length is known
+	&__times {
+		height: 1.25rem;
+	}
+
+	// A phone held sideways has buttons of its own for it
+	&__volume {
+		padding-inline: 1rem;
+
+		@media (max-height: 30rem) {
+			display: none;
+		}
+	}
+
+	&__state {
+		margin-left: auto;
+		color: var(--color-text-soft);
+	}
+}

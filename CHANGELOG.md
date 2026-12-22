@@ -1,9 +1,33 @@
 # Changelog
 
-What changed in each version of Grand Theft Radio. Every change adds its lines under **Unreleased**;
-`pnpm bump <version>` turns them into that version's section, which becomes the GitHub release notes.
+What changed in each version of Grand Theft Radio, for everyone who listens on it.
 
 ## Unreleased
+
+## 3.0.0 - 2026-12-22
+
+### New
+
+- 💿 **The player has a place of its own.** On a wide screen it sits on the right, with the cover, the record
+  behind it, the volume, and the station that comes next. On smaller screens it is the bar at the bottom.
+- 🎚️ **A line you can grab.** The wave under the station shows where you are in the recording. Drag it to move
+  around.
+- 🔗 **Every list has its own link.** Copy the address of a game or a search, and a friend sees the same
+  stations. Back and forward work too.
+- ⌨️ **Press `/` to search** from anywhere on the page with the stations.
+
+### Changed
+
+- 🎨 **A whole new look:** near-black with pink, a new logo to match, and the covers in front.
+- 🗂️ **Games are always in reach.** On a computer they stay on the left, each with its number of stations. On a
+  phone they are in the row at the top.
+- 📱 **Better on a phone.** Bigger covers, buttons with room for your thumb, and a menu that slides in from the
+  side.
+- 🐙 **The footer moved to About.** That is where you can tell us about a missing station, and find the code.
+- 📻 **A shared link takes you right to the station.** Its game opens, with the station highlighted and in view.
+- 🎬 **The games' pictures moved to Downloads,** one card for each collection.
+- 🎧 **What you saved stays.** Your favorites, your volume, your last station and the links you shared before
+  still work.
 
 ## 2.0.0 - 2026-12-18
 

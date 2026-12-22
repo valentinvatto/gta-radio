@@ -1,74 +1,29 @@
-import { useState } from 'react';
-import { Menu } from 'lucide-react';
-import { Link, useLocation } from 'react-router';
-
-// Grove
-import { Show } from '@valentinvatto/grove/show';
-import { Text } from '@valentinvatto/grove/text';
-import { Sheet } from '@valentinvatto/grove/sheet';
-import { Stack } from '@valentinvatto/grove/stack';
-import { Inline } from '@valentinvatto/grove/inline';
-import { Container } from '@valentinvatto/grove/container';
-import { IconButton } from '@valentinvatto/grove/iconButton';
-import { SidebarItem, SidebarSection } from '@valentinvatto/grove/sidebar';
-import { NavBar, NavBarItem, NavBarItems } from '@valentinvatto/grove/navBar';
-
-// Dependencies
-import { site } from '@/libs/site';
-
-// Constants
-const LINKS = [
-	{ label: 'Listen', href: '/' },
-	{ label: 'Downloads', href: '/downloads' },
-	{ label: 'About', href: '/about' },
-];
+import { Link } from 'react-router';
+import { SurpriseButton } from '@/components/surpriseButton';
+import { useSurprise } from '@/hooks/useSurprise';
+import { PageLinks } from './pageLinks';
+import { SiteMenu } from './siteMenu';
 
 export function SiteHeader() {
-	// State
-	const { pathname } = useLocation();
-	const [isMenuOpen, setMenuOpen] = useState(false);
+	const playSurprise = useSurprise();
 
 	return (
-		<NavBar>
-			<Container>
-				<Inline justify="between" wrap={false}>
-					<Link to="/" className="brand">
-						<img className="brand__logo" src="/assets/monogram.svg" alt="" width={36} height={36} />
-						<Text variant="h3" as="span">
-							{site.name}
-						</Text>
-					</Link>
-					<Show from="md">
-						<NavBarItems aria-label="Main">
-							{LINKS.map((link) => (
-								<NavBarItem key={link.href} {...link} isCurrent={link.href === pathname} />
-							))}
-						</NavBarItems>
-					</Show>
-					<Show below="md">
-						<IconButton
-							icon={Menu}
-							aria-label="Menu"
-							variant="outlined"
-							onPress={() => setMenuOpen(true)}
-						/>
-					</Show>
-				</Inline>
-			</Container>
-			<Sheet isOpen={isMenuOpen} onOpenChange={setMenuOpen} title="Menu" placement="end">
-				<Stack as="nav" aria-label="Main">
-					<SidebarSection>
-						{LINKS.map((link) => (
-							<SidebarItem
-								key={link.href}
-								{...link}
-								isCurrent={link.href === pathname}
-								onPress={() => setMenuOpen(false)}
-							/>
-						))}
-					</SidebarSection>
-				</Stack>
-			</Sheet>
-		</NavBar>
+		<header className="site-header">
+			<Link to="/" className="site-header__brand">
+				<img className="site-header__monogram" src="/assets/monogram.svg" alt="" width={52} height={50} />
+				<span>
+					Grand Theft <span className="site-header__accent">Radio</span>
+				</span>
+			</Link>
+
+			<nav className="site-header__pages is-hidden-touch" aria-label="Main">
+				<PageLinks className="site-header__page" />
+			</nav>
+			<div className="is-hidden-touch">
+				<SurpriseButton className="surprise-button--boxed" onClick={playSurprise} />
+			</div>
+
+			<SiteMenu />
+		</header>
 	);
 }

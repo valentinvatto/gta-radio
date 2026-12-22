@@ -1,123 +1,29 @@
-import { useLocation } from 'react-router';
-import { useEffect, useRef, useState } from 'react';
-
 // Components
-import { Hero } from './components/hero';
-import { SideCards } from './components/sideCards';
-import { GameFilter } from './components/gameFilter';
+import { ListHeader } from './components/listHeader';
 import { NoStations } from './components/noStations';
-import { StationCard } from './components/stationCard';
-
-// Grove
-import { Text } from '@valentinvatto/grove/text';
-import { Stack } from '@valentinvatto/grove/stack';
-import { Inline } from '@valentinvatto/grove/inline';
-import { Section } from '@valentinvatto/grove/section';
-import { Grid, GridItem } from '@valentinvatto/grove/grid';
-import { Container } from '@valentinvatto/grove/container';
+import { StationGrid } from './components/stationGrid';
 
 // Dependencies
-import { stations } from '@/libs/catalogue';
-import { useFavorites } from '@/libs/favorites';
-import { usePlayer } from '@/libs/player/context';
-import { isInList } from '@/libs/catalogue/lists';
+import { useFavorites } from '@/hooks/useFavorites';
+import { listStations } from '@/libs/catalogue/lists';
 import { matchesSearch } from '@/libs/catalogue/search';
-import { readStation, showInAddress } from '@/libs/address';
-
-// Types
-import type { StationList } from '@/libs/catalogue/types';
+import { useBrowsing } from './hooks/useBrowsing';
 
 export function ListenView() {
-	// Data
-	const player = usePlayer();
+	const { list, search, setSearch } = useBrowsing();
 	const favorites = useFavorites();
-	const { key } = useLocation(); // New on every visit, also to the page that is already open.
 
-	// State
-	const listRef = useRef<HTMLDivElement>(null);
-	const [query, setQuery] = useState('');
-	const [category, setCategory] = useState<StationList>(() => readStation()?.game ?? 'all');
-
-	// Derived values
-	const filter = query ? 'all' : category; // A search looks everywhere, and leaves the category as it was.
-	const isOneGame = typeof filter === 'object';
-	const shown = stations.filter((station) => isInList(station, filter, favorites) && matchesSearch(station, query));
-
-	// Effects
-	useEffect(() => showInAddress(player.station), [player.station, key]);
-
-	// Handlers
-	function handlePick(next: StationList) {
-		setQuery('');
-		setCategory(next);
-	}
-
-	function handleSurprise() {
-		const others = stations.filter((station) => station !== player.station);
-		player.play(others[Math.floor(Math.random() * others.length)], 'all');
-	}
+	const shownList = search ? 'all' : list; // A search looks everywhere.
+	const stations = listStations(shownList, favorites).filter((station) => matchesSearch(station, search));
 
 	return (
-		<>
-			<Hero
-				query={query}
-				onSearch={setQuery}
-				onSearchSubmit={() => listRef.current?.scrollIntoView()}
-				onSurprise={handleSurprise}
-			/>
-			<Section spacing="md">
-				<Container>
-					<Stack gap="2xl">
-						<Stack gap="md">
-							<Text variant="h2" id="browse">
-								Browse by game
-							</Text>
-							<GameFilter value={filter} onChange={handlePick} />
-						</Stack>
-						<div className="listen-layout">
-							<div ref={listRef}>
-								<Stack gap="lg">
-									<Inline justify="between" align="baseline">
-										<Text variant="h2">{getListTitle(filter)}</Text>
-										<div role="status">
-											<Text variant="caption">
-												{shown.length === 1 ? '1 station' : `${shown.length} stations`}
-											</Text>
-										</div>
-									</Inline>
-									{shown.length === 0 && (
-										<NoStations isSearch={query !== ''} onShowAll={() => handlePick('all')} />
-									)}
-									<Grid
-										as="ul"
-										columns={{ base: 2, sm: 3, lg: 4, xl: 5 }}
-										gap={{ base: 'md', sm: 'lg' }}
-									>
-										{shown.map((station) => (
-											<GridItem key={station.key} as="li">
-												<StationCard
-													station={station}
-													list={filter}
-													detail={isOneGame ? undefined : station.game.shortName}
-												/>
-											</GridItem>
-										))}
-									</Grid>
-								</Stack>
-							</div>
-							<SideCards />
-						</div>
-					</Stack>
-				</Container>
-			</Section>
-		</>
+		<div className="view">
+			<ListHeader list={shownList} count={stations.length} search={search} onSearch={setSearch} />
+			{stations.length === 0 ? (
+				<NoStations list={list} isSearch={search !== ''} />
+			) : (
+				<StationGrid stations={stations} list={shownList} isLarge={stations.length < 9} />
+			)}
+		</div>
 	);
-}
-
-// Internals
-function getListTitle(filter: StationList): string {
-	if (filter === 'all') return 'All stations';
-	if (filter === 'favorites') return 'Your favorites';
-
-	return `${filter.shortName} stations`;
 }

@@ -2,10 +2,9 @@ import { readFileSync, writeFileSync } from 'node:fs';
 
 // Constants
 const PACKAGE = 'package.json';
-const VERSION_LINE = /("version":\s*")[^"]*(")/; // The first match is the package's own version.
-const VERSION_FORMAT = /^(\d+)\.(\d+)\.(\d+)$/; // A release never carries a pre-release suffix.
+const VERSION_LINE = /("version":\s*")[^"]*(")/; // The first match is the package's own
+const VERSION_FORMAT = /^(\d+)\.(\d+)\.(\d+)$/; // A release never has a suffix, such as -rc
 
-// Functions
 /** @returns {string} */
 export function readVersion() {
 	return JSON.parse(readFileSync(PACKAGE, 'utf8')).version;
@@ -21,6 +20,7 @@ export function writeVersion(version) {
 }
 
 /**
+ * Whether the text is a version a release may have: major.minor.patch, nothing else.
  * @param {unknown} text
  * @returns {text is string}
  */
@@ -52,7 +52,6 @@ export function nextVersion(version) {
 	return `${major}.${minor}.${patch + 1}`;
 }
 
-// Internals
 /**
  * @param {string} version
  * @returns {number[]}

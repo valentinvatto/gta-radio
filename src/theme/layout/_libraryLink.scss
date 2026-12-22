@@ -1,0 +1,49 @@
+// One list of stations: its logo, its name and how many it holds. In the library, and in the phone's Games menu.
+.library-link {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	min-height: 3rem;
+	padding: 0.25rem 0.8125rem;
+	border-radius: var(--radius-artwork);
+	color: var(--color-text);
+	font-weight: 500;
+	line-height: 1.2;
+
+	&:hover {
+		background: var(--color-card);
+		color: var(--color-text);
+	}
+
+	// The bar at its side tells it too, for who can't see the colour
+	&[aria-current] {
+		box-shadow: inset 3px 0 var(--color-accent);
+		background: var(--color-card-selected);
+		color: var(--color-accent-text);
+	}
+
+	&__icon {
+		flex-shrink: 0;
+		width: 1.25rem;
+	}
+
+	&__logo {
+		flex-shrink: 0;
+		width: 3rem;
+		height: 3rem;
+		object-fit: contain;
+	}
+
+	&__name {
+		flex: 1;
+	}
+
+	&__count {
+		color: var(--color-text-soft);
+		font-size: 0.9375em;
+	}
+
+	&[aria-current] &__count {
+		color: inherit;
+	}
+}

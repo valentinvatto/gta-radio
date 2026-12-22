@@ -1,25 +1,38 @@
-/* The page is wider than Grove's, for covers beside the cards on the right */
-:root {
-	--container-content: 104rem;
-}
-
 html {
-	/* Keeps the scrollbar's place while a dialog or popover hides it. Otherwise the window counts as wider for a
-	   moment, and every size that follows its width moves: the page shakes */
+	background: var(--color-canvas);
+	scrollbar-color: var(--color-control-border) var(--color-canvas);
+
+	// Keeps the scrollbar's place while a dialog hides it, or the whole page would shake
 	scrollbar-gutter: stable;
 
-	/* Scrollbars in the page's own dark. The palette's other roles don't reach this element, only the canvas */
-	scrollbar-color: color-mix(in srgb, white 38%, var(--gr-canvas, black)) var(--gr-canvas, black);
-
-	/* From 1920 px everything grows with the screen, twice as large at 4K. Added to the visitor's own text size */
+	// From 1920 px everything grows with the screen, twice as large at 4K, on top of the visitor's own text size
 	@media (min-width: 120rem) {
 		font-size: calc(100% + (100vw - 120rem) / 120);
 	}
+
+	@media (prefers-reduced-motion: reduce) {
+		*,
+		::before,
+		::after {
+			animation-duration: 0.01ms !important;
+			animation-iteration-count: 1 !important;
+			transition-duration: 0.01ms !important;
+		}
+	}
 }
 
-/* Grove's pictures start invisible and fade in, which would blink every time a game is picked. Here they show as
-   soon as the browser has them */
-.gr-fade-in {
-	opacity: 1;
-	transition: none;
+:focus-visible {
+	outline: 2px solid var(--color-text);
+	outline-offset: 2px;
+}
+
+// A picture is never dragged along: the press belongs to the button or link around it
+img {
+	-webkit-user-drag: none;
+	user-select: none;
+}
+
+// The page behind an open dialog stays where it is
+:root:has(dialog[open]) {
+	overflow: hidden;
 }

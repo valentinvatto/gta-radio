@@ -1,17 +1,13 @@
-import { createStoredValue, useStoredValue } from './storage';
+import { createStoredValue } from './storage';
 
-// Constants
-const favorites = createStoredValue<readonly string[]>('favorites', [], (saved) =>
-	Array.isArray(saved) ? saved.filter((key) => typeof key === 'string') : null
-);
-
-// Functions
 /** The keys of the stations this visitor loves. */
-export function useFavorites(): readonly string[] {
-	return useStoredValue(favorites);
-}
+export const storedFavorites = createStoredValue<readonly string[]>('favorites', [], parseFavorites);
 
 export function toggleFavorite(key: string): void {
-	const current = favorites.read();
-	favorites.save(current.includes(key) ? current.filter((other) => other !== key) : [...current, key]);
+	const current = storedFavorites.read();
+	storedFavorites.save(current.includes(key) ? current.filter((other) => other !== key) : [...current, key]);
+}
+
+function parseFavorites(saved: unknown): string[] | null {
+	return Array.isArray(saved) ? saved.filter((key) => typeof key === 'string') : null;
 }

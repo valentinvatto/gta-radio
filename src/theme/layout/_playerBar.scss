@@ -1,347 +1,172 @@
-/* Keeps what the keyboard reaches out from under the player, which is taller on a phone */
-html:has(.player) {
-	--player-room: 8rem;
+@use 'bulma/sass/utilities/mixins' as mx;
 
-	scroll-padding-bottom: var(--player-room);
+// The player on a phone, a tablet and a small laptop. The line along its top is a strip of its own that no
+// button reaches into, so a thumb never moves the recording by mistake.
+.player-bar {
+	--player-bar-strip: 1rem;
 
-	@media (max-width: 39.99rem) {
-		--player-room: 12rem;
-	}
-}
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 0.25rem;
+	height: var(--player-bar-height);
+	padding: var(--player-bar-strip) 1rem 0.5rem;
 
-/* Floats above the page, at the bottom of the window. A phone gets two rows: what is playing above, what a thumb
-   reaches for below, with play in the middle */
-.player {
-	position: sticky;
-	bottom: 0;
-	z-index: 20; /* Below the navigation. */
-	padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
-	pointer-events: none;
-
-	/* The player itself is always in view, so reaching it never scrolls the page */
-	:is(button, input) {
-		scroll-margin-bottom: calc(-1 * var(--player-room));
-	}
-
-	&__box {
-		--thumb: 0.875rem;
-		--played-end: calc(
-			var(--radius-dialog) + var(--thumb) / 2 + var(--played) * (100% - 2 * var(--radius-dialog) - var(--thumb))
-		);
-
-		position: relative;
+	@include mx.tablet {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) auto auto;
-		align-items: center;
-		gap: 0.25rem;
-		padding: 0.75rem;
-		border: 1.5px solid var(--color-edge-strong);
-		border-radius: var(--radius-dialog);
-		background: var(--color-surface);
-		box-shadow: 0 1rem 3rem var(--gr-shadow);
-		pointer-events: auto;
-
-		@media (max-width: 39.99rem) {
-			grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-			row-gap: 0.5rem;
-		}
-
-		/* The narrowest phones keep what matters most */
-		@media (max-width: 21.99rem) {
-			grid-template-columns: 0 auto minmax(0, 1fr);
-			column-gap: 0;
-		}
-
-		@media (min-width: 40rem) {
-			gap: 1rem;
-			padding-inline: 1rem;
-		}
-
-		/* Both sides as wide, so play is in the middle */
-		@media (min-width: 64rem) {
-			grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-		}
-
-		/* The line: the box's top edge, round corners and all. A shape with the box's corners, of which the mask
-		   keeps only the rim, thick at the top and thin at the sides */
-		&::before {
-			content: '';
-			position: absolute;
-			inset: -1.5px -1.5px auto;
-			height: var(--radius-dialog);
-			padding: 0.25rem 1.5px 0;
-			border-radius: var(--radius-dialog) var(--radius-dialog) 0 0;
-			background: linear-gradient(
-				to right,
-				var(--color-primary-text) var(--played-end),
-				var(--color-edge-strong) 0
-			);
-			mask:
-				linear-gradient(#000 0 0) content-box exclude,
-				linear-gradient(#000 0 0);
-			clip-path: inset(0 0 1px); /* The mask leaves a faint line at the bottom on some screens. */
-			pointer-events: none;
-		}
-
-		/* Until the station's length is known there is nothing to move along */
-		&:has(.player__timeline:disabled)::before {
-			background: var(--color-edge-strong);
-		}
+		grid-template-columns: minmax(0, 1.3fr) auto minmax(0, 1fr);
+		gap: 0.75rem;
+		padding-inline: 1.5rem;
 	}
 
-	/* Only its thumb shows, on the straight part of the line. The padding above belongs to the input too, so it is
-	   easy to grab and still clear of the buttons */
+	@include mx.desktop {
+		grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+	}
+
+	// A phone held sideways has little height to give
+	@media (max-height: 30rem) {
+		--player-bar-strip: 0.75rem;
+
+		padding-inline: 1rem;
+		padding-bottom: 0.125rem;
+	}
+
+	@include mx.fullhd {
+		display: none;
+	}
+
 	&__timeline {
 		position: absolute;
-		inset-inline: var(--radius-dialog);
-		bottom: calc(100% - var(--thumb) / 2 - 0.5px);
-		box-sizing: content-box;
-		height: var(--thumb);
-		margin: 0;
-		padding: 0.625rem 0 0;
-		appearance: none;
-		background: none;
-		cursor: pointer;
-
-		@media (pointer: coarse) {
-			padding-top: 1.875rem;
-		}
-
-		/* One rule per browser: a list with a name it doesn't know is dropped whole */
-		&::-webkit-slider-thumb {
-			width: var(--thumb);
-			height: var(--thumb);
-			border: 0;
-			border-radius: var(--radius-pill);
-			appearance: none;
-			background: var(--color-ink);
-		}
-
-		&::-moz-range-thumb {
-			width: var(--thumb);
-			height: var(--thumb);
-			border: 0;
-			border-radius: var(--radius-pill);
-			background: var(--color-ink);
-		}
-
-		&:focus-visible {
-			outline: none; /* Its thumb shows the focus. */
-
-			&::-webkit-slider-thumb {
-				outline: 2px solid var(--color-focus-ring);
-				outline-offset: 2px;
-			}
-
-			&::-moz-range-thumb {
-				outline: 2px solid var(--color-focus-ring);
-				outline-offset: 2px;
-			}
-		}
-
-		&:disabled {
-			cursor: default;
-
-			&::-webkit-slider-thumb {
-				visibility: hidden;
-			}
-
-			&::-moz-range-thumb {
-				visibility: hidden;
-			}
-		}
+		inset: 0 0 auto;
+		height: var(--player-bar-strip);
 	}
 
 	&__station {
 		display: flex;
+		flex: 1;
 		align-items: center;
 		gap: 0.75rem;
 		min-width: 0;
-
-		@media (max-width: 39.99rem) {
-			grid-area: 1 / 1 / auto / -1;
-			padding-inline-end: 3rem; /* The close button's place. */
-		}
 	}
 
+	// On the narrowest phones the name needs the room more
 	&__cover {
+		display: none;
 		flex-shrink: 0;
-		width: 3rem;
+		width: 2.75rem;
+		height: 2.75rem;
+		border-radius: var(--radius-artwork);
 
-		img {
-			pointer-events: none; /* A mouse never drags it along. */
+		@media (min-width: 23.4375rem) {
+			display: block;
+		}
+
+		@include mx.tablet {
+			width: 3rem;
+			height: 3rem;
+		}
+
+		@media (max-height: 30rem) {
+			width: 2.5rem;
+			height: 2.5rem;
 		}
 	}
 
-	&__name {
+	&__names {
 		min-width: 0;
 	}
 
-	/* The game and how far it is, or what is wrong */
-	&__status {
-		display: flex;
-		font-variant-numeric: tabular-nums;
-
-		> * {
-			min-width: 0;
-		}
-	}
-
-	&__game {
-		display: flex;
-		flex-shrink: 99; /* Short of room, it gives way before the time. */
-
-		/* Until there is room for both, only what comes after it */
-		&--led {
-			display: none;
-
-			@media (min-width: 64rem) {
-				display: flex;
-			}
-
-			&::after {
-				content: '·';
-				margin-inline: 0.375rem;
-				color: var(--color-ink-muted);
-				font-size: var(--text-caption);
-				line-height: var(--text-caption--line-height);
-			}
-		}
-	}
-
-	&__unseen {
-		position: absolute;
-		width: 1px;
-		height: 1px;
+	// Two lines hold every station's name, at every width
+	&__name {
+		display: -webkit-box;
+		color: var(--color-text);
+		font-family: var(--font-station);
+		font-size: 0.8125rem;
+		letter-spacing: -0.02em;
+		line-height: 1.15;
 		overflow: hidden;
-		clip-path: inset(50%);
+		overflow-wrap: anywhere;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 2;
+
+		@media (min-width: 24.375rem) {
+			font-size: 0.875rem;
+		}
+
+		@include mx.tablet {
+			font-size: 0.875rem;
+		}
+
+		@include mx.desktop {
+			font-size: 1.0625rem;
+		}
+
+		@media (max-height: 30rem) {
+			font-size: 0.875rem;
+		}
 	}
 
-	&__buttons {
+	&__details {
 		display: flex;
+		gap: 0.5rem;
+		min-width: 0;
+		margin-top: 0.125rem;
+		font-size: 0.8125rem;
+		line-height: 1.25;
+		white-space: nowrap;
+
+		// Off live the times matter more than the game, and a phone has room for one
+		@include mx.mobile {
+			&:has(.player-times) .player-status__game {
+				display: none;
+			}
+
+			// Heard but not seen while it plays, so it takes no room beside the times
+			&:has(.player-times) .player-status--playing {
+				position: absolute;
+			}
+
+			// Beside a word such as "Paused" there is room for one time
+			.player-status:not(.player-status--playing) + .player-times > :last-child {
+				display: none;
+			}
+		}
+	}
+
+	&__transport,
+	&__extras {
+		display: flex;
+		flex-shrink: 0;
 		align-items: center;
+	}
+
+	&__transport {
 		gap: 0.25rem;
 
-		@media (max-width: 39.99rem) {
-			grid-area: 2 / 2;
+		@include mx.tablet {
 			gap: 0.5rem;
 		}
 
-		@media (min-width: 64rem) {
-			gap: 0.5rem;
-		}
+		.play-button {
+			--icon-button-size: 3rem;
 
-		/* An arrow with a small spinner: busy, and the rest of the page still works */
-		button[aria-busy='true'] {
-			cursor: progress;
-		}
-
-		&--end {
-			@media (max-width: 39.99rem) {
-				display: contents;
+			@include mx.tablet {
+				--icon-button-size: 3.125rem;
 			}
 
-			@media (min-width: 64rem) {
-				justify-content: flex-end;
+			@media (max-height: 30rem) {
+				--icon-button-size: 2.75rem;
 			}
 		}
 	}
 
-	/* The narrowest phones and small tablets have no room for it. It is on the station's card too */
-	&__heart {
-		margin-inline-start: auto;
-
-		@media (max-width: 21.99rem), (min-width: 40rem) {
-			display: none;
-		}
-
-		@media (min-width: 64rem) {
-			display: contents;
-		}
+	&__extras {
+		justify-content: flex-end;
+		gap: 0.75rem;
+		margin-right: -0.625rem; // The dots line up with the edge, not the room around them
 	}
 
-	&__share {
-		@media (max-width: 39.99rem) {
-			grid-area: 2 / 1;
-		}
-
-		@media (max-width: 21.99rem) {
-			display: none;
-		}
-	}
-
-	&__close {
-		@media (max-width: 39.99rem) {
-			grid-area: 1 / 3;
-			justify-self: end;
-		}
-	}
-
-	/* As wide as "Go live", so nothing moves when it changes */
-	&__live {
-		width: 5.5rem;
-		min-height: 2.75rem;
-		border: 1.5px solid var(--color-edge-strong);
-		border-radius: var(--radius-pill);
-		color: var(--color-ink);
-		font-size: var(--text-caption);
-		font-weight: 700;
-		cursor: pointer;
-
-		@media (max-width: 39.99rem) {
-			grid-area: 2 / 3;
-			justify-self: end;
-			max-width: 100%;
-		}
-
-		&:hover {
-			background: var(--color-raised);
-		}
-
-		&--on {
-			border-color: var(--color-primary-text);
-			color: var(--color-primary-text);
-
-			&::before {
-				content: '';
-				display: inline-block;
-				width: 0.5rem;
-				height: 0.5rem;
-				margin-inline-end: 0.4rem;
-				border-radius: var(--radius-pill);
-				background: currentcolor;
-			}
-		}
-
-		/* While a station loads it is not a press target */
-		&[aria-disabled] {
-			border-color: var(--color-edge);
-			background: none;
-			color: var(--color-ink-muted);
-			cursor: progress;
-		}
-	}
-
-	&__loop {
-		display: none;
-
-		/* Not on a phone held sideways: turned back, it would go on looping with no button to stop it */
-		@media (min-width: 48rem) and (min-height: 30rem) {
-			display: contents;
-		}
-	}
-
-	/* Only on a computer: a phone has its own buttons for it */
-	&__volume-button {
-		display: none;
-
-		@media (min-width: 64rem) {
-			display: contents;
-		}
-	}
-
-	/* Inside its popover */
 	&__volume {
-		width: 12rem;
+		width: 11rem;
 	}
 }

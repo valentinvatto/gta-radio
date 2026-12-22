@@ -1,42 +1,12 @@
-/* Grove's fonts, declared again until Grove does this itself. On a first visit they arrive after the page, and
-   the stand-in was so much wider that every heading jumped. index.html asks for both files early; here the
-   headings wait for theirs, and the stand-ins take as much room as the real ones, so nothing moves */
-@font-face {
-	font-family: 'Big Shoulders Display';
-	src: url('../../../node_modules/@valentinvatto/grove/dist/fonts/BigShouldersDisplay-Variable.woff2') format('woff2');
-	font-weight: 700 900;
-	font-display: block;
-}
+// Served from our own site, never from a font host: that would see every visitor.
+@use '@fontsource-variable/geist';
+@use '@fontsource-variable/space-grotesk';
+@use '@fontsource-variable/unbounded';
+@use '@fontsource/archivo-black';
 
+// Stands in until Unbounded is there: as wide as it, so the menu next to the site's name doesn't move
 @font-face {
-	font-family: 'Figtree';
-	src: url('../../../node_modules/@valentinvatto/grove/dist/fonts/Figtree-Variable.woff2') format('woff2');
-	font-weight: 400 700;
-	font-display: swap;
-}
-
-@font-face {
-	font-family: 'Display stand-in';
-	src: local('Arial Bold'), local('Arial'), local('Roboto');
-	font-weight: 700 900;
-	size-adjust: 68.6%;
-}
-
-@font-face {
-	font-family: 'Text stand-in';
-	src: local('Arial'), local('Roboto');
-	font-weight: 400 600;
-	size-adjust: 100%;
-}
-
-@font-face {
-	font-family: 'Text stand-in';
-	src: local('Arial Bold'), local('Roboto Bold');
-	font-weight: 700;
-	size-adjust: 95%;
-}
-
-:root {
-	--font-display: 'Big Shoulders Display', 'Display stand-in', 'Arial Narrow', sans-serif;
-	--font-text: 'Figtree', 'Text stand-in', system-ui, sans-serif;
+	font-family: 'Unbounded Fallback';
+	src: local('Arial Black');
+	size-adjust: 118.85%;
 }

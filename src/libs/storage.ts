@@ -1,12 +1,9 @@
-import { useSyncExternalStore } from 'react';
-
-export type StoredValue<T> = {
+export interface StoredValue<T> {
 	read: () => T;
 	save: (value: T) => void;
 	subscribe: (notify: () => void) => () => void;
-};
+}
 
-// Functions
 /**
  * Something the visitor chose, kept in their own browser and shared between tabs. `parse` turns what was
  * saved into a value, or returns null when it is damaged.
@@ -21,7 +18,7 @@ export function createStoredValue<T>(key: string, initial: T, parse: (saved: unk
 		return current;
 	}
 
-	function save(value: T) {
+	function save(value: T): void {
 		current = value;
 		try {
 			localStorage.setItem(key, JSON.stringify(value));
@@ -31,14 +28,14 @@ export function createStoredValue<T>(key: string, initial: T, parse: (saved: unk
 		for (const notify of listeners) notify();
 	}
 
-	function handleOtherTab(event: StorageEvent) {
+	function handleOtherTab(event: StorageEvent): void {
 		if (event.key !== key && event.key !== null) return; // Null when everything was cleared.
 
 		current = null;
 		for (const notify of listeners) notify();
 	}
 
-	function subscribe(notify: () => void) {
+	function subscribe(notify: () => void): () => void {
 		listeners.add(notify);
 		window.addEventListener('storage', handleOtherTab);
 
@@ -51,11 +48,6 @@ export function createStoredValue<T>(key: string, initial: T, parse: (saved: unk
 	return { read, save, subscribe };
 }
 
-export function useStoredValue<T>({ read, subscribe }: StoredValue<T>): T {
-	return useSyncExternalStore(subscribe, read);
-}
-
-// Internals
 function load<T>(key: string, parse: (saved: unknown) => T | null): T | null {
 	try {
 		return parse(JSON.parse(localStorage.getItem(key) ?? 'null'));

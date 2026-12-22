@@ -1,26 +1,23 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router';
-import { site } from '@/libs/site';
-import { usePlayer } from '@/libs/player/context';
+import { usePlayer } from '@/hooks/usePlayer';
+import { SITE } from '@/libs/site';
 
 // Constants
 const TITLES: Record<string, string> = {
-	'/': `${site.name} - Listen`,
-	'/downloads': `${site.name} - Downloads`,
-	'/about': `${site.name} - About`,
+	'/': `${SITE.name} - Listen`,
+	'/downloads': `${SITE.name} - Downloads`,
+	'/about': `${SITE.name} - About`,
 };
 
-// The tab names what is on air, so someone with ten tabs finds the radio. Otherwise it names the page.
+/** Names what is on air, so someone with ten tabs finds the radio. Otherwise it names the page. */
 export function TabTitle() {
-	// Data
 	const { station, isOn } = usePlayer();
 	const { pathname } = useLocation();
 
-	// Derived values
-	const pageTitle = TITLES[pathname] ?? `${site.name} - Nothing on this frequency`;
-	const title = station && isOn ? `▶ ${station.name} · ${station.game.shortName} | ${site.name}` : pageTitle;
+	const pageTitle = TITLES[pathname] ?? `${SITE.name} - Nothing on this frequency`;
+	const title = station && isOn ? `▶ ${station.name} · ${station.game.shortName} | ${SITE.name}` : pageTitle;
 
-	// Effects
 	useEffect(() => {
 		document.title = title;
 	}, [title]);

@@ -1,34 +1,35 @@
-import { useLayoutEffect } from 'react';
-import { Page, PageContent } from '@valentinvatto/grove/page';
-import { NavigationType, Outlet, useLocation, useNavigationType } from 'react-router';
+import { Outlet } from 'react-router';
 
 // Components
-import { TabTitle } from './tabTitle';
-import { PlayerBar } from './playerBar';
-import { SiteFooter } from './siteFooter';
+import { Library } from './library';
+import { LibraryBar } from './libraryBar';
+import { Player } from './player';
 import { SiteHeader } from './siteHeader';
+import { TabTitle } from './tabTitle';
+
+// Dependencies
+import { usePlayer } from '@/hooks/usePlayer';
+import { useScrollToTop } from './hooks/useScrollToTop';
 
 export function AppShell() {
-	// Data
-	const { key } = useLocation(); // New on every visit, also to the page that is already open.
-	const navigation = useNavigationType();
-
-	// Effects
-	useLayoutEffect(() => {
-		if (navigation !== NavigationType.Pop) window.scrollTo(0, 0); // On back and forward the browser finds the old place.
-	}, [key, navigation]);
+	const { station } = usePlayer();
+	useScrollToTop();
 
 	return (
-		<>
+		<div className={`app-shell ${station ? 'app-shell--with-station' : ''}`}>
 			<TabTitle />
-			<Page>
-				<SiteHeader />
-				<PageContent>
-					<Outlet />
-				</PageContent>
-				<SiteFooter />
-				<PlayerBar />
-			</Page>
-		</>
+			<a className="app-shell__skip-link" href="#content">
+				Skip to the content
+			</a>
+			<SiteHeader />
+			<Library />
+			<LibraryBar />
+			<main className="app-shell__content" id="content" tabIndex={-1}>
+				<Outlet />
+			</main>
+			<div className="app-shell__player">
+				<Player />
+			</div>
+		</div>
 	);
 }

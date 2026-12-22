@@ -1,0 +1,160 @@
+@use 'bulma/sass/utilities/mixins' as mx;
+
+// The player on a wide window. In a low window the gaps close first and then the artwork shrinks; it scrolls only
+// when there is nothing left to give.
+.player-column {
+	display: none;
+
+	@include mx.fullhd {
+		--player-column-gap: clamp(0.625rem, 5.55dvh - 1.875rem, 1.875rem);
+
+		container-type: inline-size;
+		display: flex;
+		flex-direction: column;
+		gap: var(--player-column-gap);
+		height: 100%;
+		padding: var(--player-column-gap) clamp(1.5rem, 2vw, 2.375rem);
+		background:
+			radial-gradient(
+				ellipse 23rem 23rem at 32% 32%,
+				color-mix(in srgb, var(--color-accent) 11%, transparent),
+				transparent
+			),
+			var(--color-player);
+		overflow-y: auto;
+	}
+
+	> * {
+		flex-shrink: 0;
+	}
+
+	&--empty {
+		align-items: center;
+		justify-content: center;
+		gap: 1rem;
+		text-align: center;
+		text-wrap: balance;
+	}
+
+	&__lone-vinyl {
+		width: min(70%, 40dvh);
+		margin-bottom: 1rem;
+	}
+
+	&__header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	&__heading {
+		color: var(--color-text);
+		font-family: var(--font-brand);
+		font-size: 1.25rem;
+		font-weight: 800;
+		letter-spacing: -0.04em;
+	}
+
+	// As tall as the sleeve when there is room. The record measures itself against what is left
+	&__artwork {
+		container-type: size;
+		flex: 0 1 77.4cqi;
+		min-height: 7rem;
+	}
+
+	&__record {
+		position: relative;
+		display: flex;
+		align-items: center;
+		width: calc(100cqb / 0.774);
+		height: 100%;
+		margin-inline: auto;
+
+		.player-vinyl {
+			position: absolute;
+			right: 0;
+			width: 75%;
+		}
+	}
+
+	&__sleeve {
+		position: relative;
+		width: 77.4%;
+		height: auto;
+		border-radius: var(--radius-artwork);
+		box-shadow: 0.375rem 0.5rem 1.625rem color-mix(in srgb, var(--color-canvas) 60%, transparent);
+	}
+
+	&__station {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.75rem;
+
+		// The heart lines up with the edge, not the room around it
+		.favorite-button {
+			margin-right: -0.625rem;
+		}
+	}
+
+	&__names {
+		min-width: 0;
+
+		.player-status {
+			margin-top: 0.375rem;
+		}
+	}
+
+	&__name {
+		color: var(--color-text);
+		font-family: var(--font-brand);
+		font-size: min(2.1875rem, 10cqi);
+		font-weight: 900;
+		letter-spacing: -0.05em;
+		line-height: 1.15;
+		overflow-wrap: anywhere;
+
+		&--long {
+			font-size: min(1.625rem, 7.4cqi);
+		}
+	}
+
+	// Always as tall, so leaving live moves nothing
+	&__times {
+		height: 1.125rem;
+	}
+
+	&__transport {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+
+		> :first-child {
+			margin-left: -0.625rem;
+		}
+
+		> :last-child {
+			margin-right: -0.625rem;
+		}
+	}
+
+	&__steps {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+
+		svg {
+			width: 1.75rem;
+			height: 1.75rem;
+		}
+
+		.play-button {
+			--icon-button-size: 4.75rem;
+
+			svg {
+				width: 2rem;
+				height: 2rem;
+			}
+		}
+	}
+}

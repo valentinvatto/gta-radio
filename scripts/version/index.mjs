@@ -1,16 +1,16 @@
-import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+import { failCommand } from '../shared/output.mjs';
 import { bumpVersion } from './bump.mjs';
 import { checkVersion } from './check.mjs';
 import { printReleaseNotes } from './notes.mjs';
-import { failCommand } from '../shared/output.mjs';
 
 // Constants
 const USAGE = 'Use one of: pnpm bump <version>, pnpm version:check [base branch].';
-const [command, argument] = process.argv.slice(2);
-
-process.chdir(fileURLToPath(new URL('../..', import.meta.url))); // Paths are the repo root's.
 
 // Main
+process.chdir(path.resolve(import.meta.dirname, '../..')); // Paths are the repo root's
+const [command, argument] = process.argv.slice(2);
+
 try {
 	switch (command) {
 		case 'bump':
@@ -19,7 +19,7 @@ try {
 		case 'check':
 			checkVersion(argument ?? 'origin/main');
 			break;
-		case 'notes': // Used by `pnpm ship`.
+		case 'notes': // Used by `pnpm ship`
 			printReleaseNotes();
 			break;
 		default:

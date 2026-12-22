@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { stations } from '@/libs/catalogue';
+import { STATIONS } from '@/libs/catalogue';
 import { matchesSearch } from '@/libs/catalogue/search';
 
 function search(query: string) {
-	return stations.filter((station) => matchesSearch(station, query));
+	return STATIONS.filter((station) => matchesSearch(station, query));
 }
 
 describe('searching the stations', () => {

@@ -1,0 +1,32 @@
+// Bulma's dropdown, in the site's colours. A list too long for a small window scrolls inside it.
+.dropdown-menu {
+	--bulma-dropdown-content-background-color: var(--color-card);
+	--bulma-dropdown-content-radius: var(--radius-card);
+	--bulma-dropdown-item-color: var(--color-text);
+
+	min-width: 14rem;
+
+	.dropdown-content {
+		max-height: min(28rem, 70dvh);
+		border: 1px solid var(--color-divider);
+		overflow-y: auto;
+	}
+
+	.dropdown-item {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		min-height: var(--touch-target);
+		font-weight: 500;
+	}
+
+	// Bulma paints each of these in the page's colour, darker than the menu around it
+	a.dropdown-item:not(.is-active),
+	button.dropdown-item {
+		background: none;
+
+		&:hover {
+			background: color-mix(in srgb, var(--color-text) 8%, transparent);
+		}
+	}
+}

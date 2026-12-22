@@ -3,7 +3,7 @@ import type { Series } from '../types';
 // Every station on the site. Games show in this order, and their stations by name. A new station needs its
 // line here and a cover in public/assets/stations, named after the game's and the station's id.
 // Nothing else changes.
-export const series: Series[] = [
+export const SERIES: Series[] = [
 	{
 		id: 'gta',
 		name: 'Grand Theft Auto',

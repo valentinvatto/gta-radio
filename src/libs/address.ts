@@ -1,27 +1,35 @@
-import { stations } from './catalogue';
-import type { RadioStation } from './catalogue/types';
+import { STATIONS } from './catalogue';
+import { findList, getListId } from './catalogue/lists';
+import type { Browsing, RadioStation } from './catalogue/types';
 
-// Constants
-const PARAM = 'station';
-
-// Functions
-export function getStationLink(station: RadioStation): string {
-	return `${window.location.origin}${buildAddress(station)}`;
+export function readBrowsing(params: URLSearchParams): Browsing {
+	return {
+		// A shared link names only its station, and opens among the others from its game.
+		list: findList(params.get('list')) ?? readStation(params)?.game ?? 'all',
+		search: params.get('search') ?? '',
+	};
 }
 
 /** The station a link or a reload asks for, if the address has one. */
-export function readStation(): RadioStation | undefined {
-	const key = new URL(window.location.href).searchParams.get(PARAM);
+export function readStation(params: URLSearchParams): RadioStation | undefined {
+	const key = params.get('station');
 
-	return stations.find((station) => station.key === key);
+	return STATIONS.find((station) => station.key === key);
 }
 
-/** Keeps the homepage's address on the station in the player, so a reload or a copied link opens with it. */
-export function showInAddress(station: RadioStation | null): void {
-	window.history.replaceState(window.history.state, '', buildAddress(station));
+/** The Listen page's address, without what `readBrowsing` would work out by itself. */
+export function buildAddress(
+	{ list = 'all', search = '' }: Partial<Browsing>,
+	station: RadioStation | null = null
+): string {
+	const parts: string[] = [];
+	if (list !== (station?.game ?? 'all')) parts.push(`list=${getListId(list)}`);
+	if (search) parts.push(new URLSearchParams({ search }).toString()); // Spelled as the browser would, so both stay equal.
+	if (station) parts.push(`station=${station.key}`);
+
+	return parts.length > 0 ? `/?${parts.join('&')}` : '/';
 }
 
-// Internals
-function buildAddress(station: RadioStation | null): string {
-	return station ? `/?${PARAM}=${station.key}` : '/';
+export function getStationLink(station: RadioStation): string {
+	return `${window.location.origin}${buildAddress({ list: station.game }, station)}`;
 }

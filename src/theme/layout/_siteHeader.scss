@@ -1,13 +1,82 @@
-/* The logo and the name, in the navigation */
-.brand {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.75rem;
-	min-height: 2.75rem;
-	border-radius: var(--radius-control);
+// The top of every page. It stays in sight only where there is room for it, from the library column's width.
+@use 'bulma/sass/utilities/mixins' as mx;
 
-	&__logo {
-		width: 2.25rem;
-		height: 2.25rem;
+.site-header {
+	position: relative;
+	z-index: 30;
+	display: flex;
+	grid-area: header;
+	align-items: center;
+	justify-content: space-between;
+	height: var(--header-height);
+	padding-inline: max(1rem, env(safe-area-inset-left)) max(1rem, env(safe-area-inset-right));
+	border-bottom: 1px solid var(--color-divider);
+	background: var(--color-surface);
+
+	@include mx.desktop {
+		position: sticky;
+		top: 0;
+		padding-inline: 1.6875rem 2.5rem;
+	}
+
+	&__brand {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		min-height: var(--touch-target);
+		color: var(--color-text);
+		font-family: var(--font-brand);
+		font-size: 0.9375rem;
+		font-weight: 900;
+		letter-spacing: -0.03em;
+		white-space: nowrap;
+
+		&:hover {
+			color: var(--color-text);
+		}
+
+		@include mx.desktop {
+			gap: 1rem;
+			font-size: 1.1875rem;
+		}
+	}
+
+	&__monogram {
+		width: auto;
+		height: calc(var(--header-height) * 0.54);
+	}
+
+	&__accent {
+		color: var(--color-accent);
+	}
+
+	&__pages {
+		display: flex;
+		gap: 2.25rem;
+		height: 100%;
+		margin-inline: 3.25rem auto;
+	}
+
+	&__page {
+		display: flex;
+		align-items: center;
+		border-block: 3px solid transparent;
+		color: var(--color-text-soft);
+		font-size: 1.0625rem;
+		font-weight: 600;
+
+		&:hover {
+			color: var(--color-text);
+		}
+
+		&[aria-current] {
+			border-bottom-color: var(--color-accent);
+			color: var(--color-text);
+		}
+	}
+
+	// The menu button's icon, not its touch area, lines up with the page's margin
+	&__menu {
+		margin-right: -0.625rem;
 	}
 }
