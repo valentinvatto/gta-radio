@@ -1,0 +1,58 @@
+// The column on the left. On a low window it scrolls by itself, with the outside links at its end.
+.library {
+	position: sticky;
+	top: var(--header-height);
+	display: flex;
+	grid-area: library;
+	flex-direction: column;
+	gap: 1.5rem;
+	align-self: start;
+	height: calc(100dvh - var(--header-height));
+	padding: clamp(1.25rem, 3dvh, 2.125rem) 0.75rem 1.5rem;
+	border-right: 1px solid var(--color-divider);
+	background: var(--color-surface);
+	overflow-y: auto;
+	scrollbar-width: thin;
+	overscroll-behavior: contain;
+
+	// Below this, the names need the room
+	@media (min-width: 100rem) {
+		padding-inline: 1.25rem;
+	}
+
+	&__divider {
+		height: 1px;
+		margin: clamp(0.75rem, 1.8dvh, 1.25rem) 0.8125rem clamp(1rem, 2.6dvh, 1.75rem);
+		background: var(--color-divider);
+	}
+
+	&__heading {
+		margin: 0 0.8125rem 0.875rem;
+		color: var(--color-text-soft);
+		font-size: 0.75rem;
+		font-weight: 600;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+	}
+
+	// The rows get lower with the window, so every game stays in sight as long as it can
+	.library-link {
+		min-height: clamp(3rem, 5dvh, 3.375rem);
+	}
+
+	&__games {
+		display: grid;
+		gap: 0.4375rem;
+
+		.library-link {
+			min-height: clamp(3.5rem, 6.4dvh, 4.3125rem);
+		}
+	}
+
+	&__support {
+		margin: auto 0.8125rem 0;
+		padding-top: 1rem;
+		border-top: 1px solid var(--color-divider);
+		font-size: 0.9375rem;
+	}
+}
