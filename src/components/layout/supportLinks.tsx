@@ -5,7 +5,7 @@ import { SITE } from '@/libs/site';
 // Constants
 const LINKS = [
 	{ label: 'Buy me a coffee', href: SITE.coffee, icon: Coffee },
-	{ label: 'Visit VI:MP', href: SITE.multiplayer, icon: Gamepad2 },
+	{ label: 'GTA:VI Multiplayer', href: SITE.multiplayer, icon: Gamepad2 },
 ];
 
 interface Props {
