@@ -1,0 +1,120 @@
+// The frame around every page: its rows and columns, and the sizes the parts share.
+@use 'bulma/sass/utilities/mixins' as mx;
+
+:root {
+	--header-height: 3.875rem;
+	--library-bar-height: 3.375rem;
+	--player-bar-height: 5.375rem;
+	--library-width: clamp(16.25rem, 16.25rem + (100vw - 88rem) * 0.1113, 19.8125rem); // 317px of 1920
+	--player-width: clamp(22.5rem, 22.5rem + (100vw - 88rem) * 0.207, 29.125rem); // 466px of 1920
+	--page-margin: 1rem; // Beside what a page shows
+
+	// What stays on top of the page while it scrolls: on a phone the header leaves and only the library bar does
+	--sticky-top: var(--library-bar-height);
+	--sticky-bottom: calc(var(--player-bar-height) + env(safe-area-inset-bottom));
+
+	@include mx.desktop {
+		--header-height: 5.75rem;
+		--sticky-top: var(--header-height);
+		--page-margin: 2.375rem;
+	}
+
+	@include mx.fullhd {
+		--sticky-bottom: 0rem;
+	}
+
+	// A phone held sideways, or a window zoomed far in: the bars give their room to the stations
+	@media (max-height: 30rem) {
+		--header-height: 3.25rem;
+		--library-bar-height: 2.8125rem;
+		--player-bar-height: 4rem;
+	}
+}
+
+// Whatever gets the focus never hides under a bar
+html {
+	scroll-padding-block: calc(var(--sticky-top) + 0.5rem) calc(var(--sticky-bottom) + 0.5rem);
+}
+
+.app-shell {
+	display: grid;
+	grid-template:
+		'header' auto
+		'library-bar' auto
+		'content' 1fr
+		'footer' auto
+		/ minmax(0, 1fr);
+	min-height: 100dvh;
+
+	@include mx.desktop {
+		grid-template:
+			'header header' auto
+			'library content' 1fr
+			'library footer' auto
+			/ var(--library-width) minmax(0, 1fr);
+	}
+
+	@include mx.fullhd {
+		grid-template:
+			'header header header' auto
+			'library content player' 1fr
+			'library footer player' auto
+			/ var(--library-width) minmax(0, 1fr) var(--player-width);
+	}
+
+	// Room for the player's bar, so the end of the page is never behind it
+	&--with-station {
+		padding-bottom: var(--sticky-bottom);
+	}
+
+	// Only there for the keyboard, before everything else
+	&__skip-link {
+		position: fixed;
+		top: 0.5rem;
+		left: 0.5rem;
+		z-index: 40;
+		padding: 0.75rem 1rem;
+		border-radius: var(--radius-control);
+		background: var(--color-accent);
+		color: var(--color-on-accent);
+		font-weight: 600;
+
+		&:not(:focus) {
+			transform: translateY(-200%);
+		}
+	}
+
+	&__content {
+		grid-area: content;
+		min-width: 0;
+		padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+		outline: none; // It gets the focus only from the skip link, and is no control
+	}
+
+	// The player's place: a bar at the bottom of the window, or the column on the right
+	&__player {
+		position: fixed;
+		inset: auto 0 0;
+		z-index: 20;
+
+		@include mx.fullhd {
+			position: sticky;
+			inset: var(--header-height) auto auto;
+			z-index: auto;
+			display: grid;
+			grid-area: player;
+			align-self: start;
+			height: calc(100dvh - var(--header-height));
+			border-left: 1px solid var(--color-divider);
+			background: var(--color-player);
+			overflow-y: auto;
+		}
+	}
+
+	&--with-station &__player {
+		@include mx.until-fullhd {
+			padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+			background: var(--color-player-bar);
+		}
+	}
+}

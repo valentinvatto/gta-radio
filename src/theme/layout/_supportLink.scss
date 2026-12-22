@@ -1,0 +1,22 @@
+// A link that leaves the site, at the bottom of the library and of the phone's menu.
+.support-link {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	min-height: var(--touch-target);
+	color: var(--color-text-soft);
+	font-weight: 500;
+
+	&:hover {
+		color: var(--color-text);
+	}
+
+	&__icon {
+		width: 1.125rem;
+	}
+
+	&__arrow {
+		width: 1rem;
+		margin-left: auto;
+	}
+}
