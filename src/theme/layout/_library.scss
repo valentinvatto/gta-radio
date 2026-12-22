@@ -40,9 +40,16 @@
 		text-transform: uppercase;
 	}
 
-	// The rows get lower with the window, so every game stays in sight as long as it can
+	// Smaller than the page's text, so the longest name fits on one line. The rows get lower with the window, so
+	// every game stays in sight as long as it can
 	.library-link {
 		min-height: clamp(3rem, 5dvh, 3.375rem);
+		font-size: 0.875rem;
+
+		@media (min-width: 100rem) {
+			gap: 1rem;
+			font-size: 0.9375rem;
+		}
 	}
 
 	&__games {
@@ -58,6 +65,6 @@
 		margin: auto 0.8125rem 0;
 		padding-top: 1rem;
 		border-top: 1px solid var(--color-divider);
-		font-size: 0.9375rem;
+		font-size: 0.875rem;
 	}
 }

@@ -10,11 +10,6 @@
 	font-weight: 500;
 	line-height: 1.2;
 
-	@media (min-width: 100rem) {
-		gap: 1rem;
-		font-size: 1.0625rem;
-	}
-
 	&:hover {
 		background: var(--color-card);
 		color: var(--color-text);
@@ -45,7 +40,7 @@
 
 	&__count {
 		color: var(--color-text-soft);
-		font-size: 0.9375rem;
+		font-size: 0.9375em;
 	}
 
 	&[aria-current] &__count {
