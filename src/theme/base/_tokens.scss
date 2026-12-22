@@ -1,0 +1,38 @@
+// Every colour, font and size with a role. The partials name a role, never a value.
+:root {
+	// Surfaces, from the back to the front
+	--color-canvas: #100f15;
+	--color-surface: #15141b;
+	--color-card: #1a1921;
+	--color-player: #15141c;
+	--color-player-bar: #1b1922;
+	--color-card-selected: #412031;
+	--color-card-playing: #371e2b;
+
+	// Lines
+	--color-divider: #2e2c36;
+	--color-card-border: #2b2934;
+	--color-control-border: #56515f;
+
+	// Text
+	--color-text: #f8f6f6;
+	--color-text-soft: #aba9b8;
+
+	// The accent, and what goes on it
+	--color-accent: #ff6086;
+	--color-accent-text: #ff789f;
+	--color-on-accent: #100f15;
+
+	--font-body: 'Space Grotesk Variable', system-ui, sans-serif;
+	--font-heading: 'Geist Variable', system-ui, sans-serif;
+	--font-station: 'Archivo Black', 'Arial Black', sans-serif;
+	--font-brand: 'Unbounded Variable', 'Arial Black', sans-serif;
+
+	--radius-card: 0.75rem;
+	--radius-control: 0.5rem;
+	--radius-artwork: 0.4375rem;
+	--radius-round: 9999px;
+
+	--duration-fast: 120ms;
+	--touch-target: 2.75rem;
+}

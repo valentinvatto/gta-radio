@@ -1,11 +1,15 @@
-// Base: the page itself, before anything inside it.
+// Base: Bulma with our settings, then the page itself.
+@use 'base/bulma';
 @use 'base/fonts';
+@use 'base/tokens';
 @use 'base/page';
 
 // Layout: the site's frame, from components/layout.
-@use 'layout/siteHeader';
-@use 'layout/siteFooter';
-@use 'layout/playerBar';
 
-// Views: what only one view styles. Later partials win a tie, so views come last.
-@use 'views/listen';
+// Components: the shared ones, from components.
+@use 'components/iconButton';
+@use 'components/dropdownMenu';
+@use 'components/favoriteButton';
+@use 'components/surpriseButton';
+
+// Views: what only one view styles. They come last, so a view can adjust a shared component.

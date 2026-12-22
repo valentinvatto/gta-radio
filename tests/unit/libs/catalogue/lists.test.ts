@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { games, stations } from '@/libs/catalogue';
+import { GAMES, STATIONS } from '@/libs/catalogue';
 import { findNeighbour } from '@/libs/catalogue/lists';
 import type { RadioStation } from '@/libs/catalogue/types';
 
-const [firstGame, secondGame] = games;
-const ofFirst = stations.filter(({ game }) => game === firstGame);
-const ofSecond = stations.filter(({ game }) => game === secondGame);
+const [firstGame, secondGame] = GAMES;
+const ofFirst = STATIONS.filter(({ game }) => game === firstGame);
+const ofSecond = STATIONS.filter(({ game }) => game === secondGame);
 
 describe('what plays next', () => {
 	it('stays in the game it was started from, round and round', () => {
@@ -17,7 +17,7 @@ describe('what plays next', () => {
 
 	it('goes on to the next game when it was started from all stations', () => {
 		expect(findNeighbour(ofFirst[ofFirst.length - 1], 1, 'all', [])).toBe(ofSecond[0]);
-		expect(findNeighbour(stations[stations.length - 1], 1, 'all', [])).toBe(stations[0]);
+		expect(findNeighbour(STATIONS[STATIONS.length - 1], 1, 'all', [])).toBe(STATIONS[0]);
 	});
 
 	it('stays in the favorites, across games', () => {

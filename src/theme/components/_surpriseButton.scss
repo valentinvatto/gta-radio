@@ -1,0 +1,26 @@
+// Starts any station. The header, the phone's bar and the empty player each place it in their own way.
+.surprise-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.75rem;
+	min-height: var(--touch-target);
+	color: var(--color-text);
+	font-weight: 600;
+	cursor: pointer;
+
+	&__icon {
+		color: var(--color-accent);
+	}
+
+	&--boxed {
+		padding-inline: 1.125rem;
+		border: 1px solid var(--color-divider);
+		border-radius: var(--radius-control);
+		background: var(--color-card);
+
+		&:hover {
+			border-color: var(--color-control-border);
+		}
+	}
+}

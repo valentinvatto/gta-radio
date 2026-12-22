@@ -1,13 +1,11 @@
-import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
 import { fileURLToPath } from 'node:url';
+import react from '@vitejs/plugin-react';
+import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
 	plugins: [react()],
 	resolve: {
-		alias: {
-			'@': fileURLToPath(new URL('./src', import.meta.url)),
-		},
+		alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
 	},
 	server: { port: 5180 },
 	build: {
@@ -16,4 +14,5 @@ export default defineConfig({
 			output: { codeSplitting: { groups: [{ name: 'libraries', test: /node_modules/ }] } },
 		},
 	},
+	test: { include: ['tests/unit/**/*.test.ts'], environment: 'node' },
 });

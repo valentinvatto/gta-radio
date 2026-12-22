@@ -1,0 +1,52 @@
+// Bulma's settings, and only the parts of it the site uses. The page asks for its dark theme in index.html.
+@use 'bulma/sass/utilities' with (
+	$scheme-h: 250,
+	$scheme-s: 15%,
+	$primary: #ff6086,
+	$link: #ff6086,
+	$family-sans-serif: (
+		'Space Grotesk Variable',
+		system-ui,
+		sans-serif,
+	),
+	$radius-small: 0.4375rem,
+	$radius: 0.5rem,
+	$radius-large: 0.75rem
+);
+
+@use 'bulma/sass/themes';
+@use 'bulma/sass/base';
+@use 'bulma/sass/elements/button';
+@use 'bulma/sass/elements/content';
+@use 'bulma/sass/elements/icon';
+@use 'bulma/sass/elements/title';
+@use 'bulma/sass/form';
+@use 'bulma/sass/components/card';
+@use 'bulma/sass/components/dropdown';
+@use 'bulma/sass/components/menu';
+@use 'bulma/sass/components/modal';
+@use 'bulma/sass/components/pagination';
+@use 'bulma/sass/helpers/flexbox';
+@use 'bulma/sass/helpers/gap';
+@use 'bulma/sass/helpers/overflow';
+@use 'bulma/sass/helpers/position';
+@use 'bulma/sass/helpers/spacing';
+@use 'bulma/sass/helpers/typography';
+@use 'bulma/sass/helpers/visibility';
+
+// Bulma works its shades out from these: how light each role is, in the page's own near-black violet
+[data-theme='dark'] {
+	--bulma-scheme-main-l: 7%;
+	--bulma-scheme-main-bis-l: 9%;
+	--bulma-scheme-main-ter-l: 12%;
+	--bulma-background-l: 12%;
+	--bulma-border-l: 19%;
+	--bulma-border-weak-l: 18%;
+	--bulma-text-l: 70%;
+	--bulma-text-strong-l: 97%;
+	--bulma-text-title-l: 97%;
+
+	// Dark on the accent, never white: white on this pink is too faint to read
+	--bulma-primary-invert-l: 7%;
+	--bulma-link-invert-l: 7%;
+}

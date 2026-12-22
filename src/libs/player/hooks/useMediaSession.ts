@@ -4,7 +4,6 @@ import type { Player } from '../types';
 // Constants
 const ACTIONS = ['play', 'pause', 'previoustrack', 'nexttrack'] as const;
 
-// Functions
 /** Shows the station on the lock screen and lets headphones and media keys control it. */
 export function useMediaSession({ station, status, resume, pause, step }: Player): void {
 	useEffect(() => {

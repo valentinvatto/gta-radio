@@ -1,5 +1,5 @@
-import type { Resume } from '../types';
 import { createStoredValue } from '@/libs/storage';
+import type { Resume } from '../types';
 
 /** On: a station is where the clock says and goes round for ever. Off: it plays like a recording. */
 export const liveSetting = createStoredValue('live', true, parseSwitch);
@@ -13,7 +13,6 @@ export const volumeSetting = createStoredValue('volume', 1, parseVolume);
 /** The station and the place to come back to; null once the player is closed. */
 export const resumeSetting = createStoredValue<Resume | null>('resume', null, parseResume);
 
-// Internals
 function parseResume(saved: unknown): Resume | null {
 	if (typeof saved !== 'object' || saved === null) return null;
 	if (!('key' in saved) || typeof saved.key !== 'string') return null;

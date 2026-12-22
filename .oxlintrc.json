@@ -67,7 +67,6 @@
 		"promise/always-return": "off",
 		"vitest/expect-expect": "off",
 		"jsx-a11y/prefer-tag-over-role": "off",
-		"jsx-a11y/media-has-caption": "off",
 		"no-underscore-dangle": "off"
 	},
 	"overrides": [
@@ -91,6 +90,11 @@
 				"typescript/no-unsafe-member-access": "off",
 				"typescript/no-unsafe-return": "off"
 			}
+		},
+		{
+			// The radio's one audio element: there are no captions for these recordings.
+			"files": ["src/libs/player/index.tsx"],
+			"rules": { "jsx-a11y/media-has-caption": "off" }
 		}
 	],
 	"ignorePatterns": ["**/dist/**", "**/node_modules/**"]
