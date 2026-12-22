@@ -2,6 +2,7 @@ import { LoaderCircle, Pause, Play } from 'lucide-react';
 import { FavoriteButton } from '@/components/favoriteButton';
 import { usePlayer } from '@/hooks/usePlayer';
 import type { RadioStation, StationList } from '@/libs/catalogue/types';
+import { useSharedCard } from '../hooks/useSharedCard';
 
 interface Props {
 	station: RadioStation;
@@ -11,6 +12,7 @@ interface Props {
 
 export function StationCard({ station, list }: Props) {
 	const player = usePlayer();
+	const cardRef = useSharedCard(station);
 
 	const isCurrent = player.station === station;
 	const isOn = isCurrent && player.isOn;
@@ -25,7 +27,7 @@ export function StationCard({ station, list }: Props) {
 	}
 
 	return (
-		<div className={`station-card ${isCurrent ? 'station-card--current' : ''}`}>
+		<div ref={cardRef} className={`station-card ${isCurrent ? 'station-card--current' : ''}`}>
 			<img
 				className="station-card__cover"
 				src={station.coverUrl}

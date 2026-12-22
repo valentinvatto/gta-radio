@@ -330,52 +330,6 @@
 	}
 }
 
-// Which stations this page shows, and the way to the others.
-.station-pages {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	justify-content: space-between;
-	gap: 0.75rem 1.5rem;
-	margin-top: 1.75rem;
-	color: var(--color-text-soft);
-	font-weight: 500;
-
-	.pagination {
-		--bulma-pagination-min-width: 2.375rem;
-		--bulma-control-height: 2.375rem;
-		--bulma-pagination-item-margin: 0;
-		--bulma-pagination-margin: 0;
-
-		gap: 0.5rem;
-		font-size: 0.9375rem;
-		font-weight: 600;
-
-		@media (pointer: coarse) {
-			--bulma-pagination-min-width: var(--touch-target);
-			--bulma-control-height: var(--touch-target);
-		}
-	}
-
-	.pagination-list {
-		gap: 0.5rem;
-	}
-
-	.pagination-previous,
-	.pagination-next {
-		padding-inline: 0;
-
-		svg {
-			width: 1.125rem;
-			height: 1.125rem;
-		}
-
-		&.is-disabled {
-			cursor: default;
-		}
-	}
-}
-
 // What stands in for the cards when there are none.
 .no-stations {
 	display: grid;

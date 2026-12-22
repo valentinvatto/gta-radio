@@ -16,16 +16,16 @@ describe('the address of the Listen page', () => {
 		const params = open('/?station=gta-vi/flash-fm');
 
 		expect(readStation(params)).toBe(flash);
-		expect(readBrowsing(params)).toEqual({ list: flash.game, search: '', page: 1 });
+		expect(readBrowsing(params)).toEqual({ list: flash.game, search: '' });
 	});
 
 	it('comes back to the same place after a reload', () => {
 		// Every kind of list, with and without a station that belongs to another one.
 		const places: Browsing[] = [
-			{ list: 'all', search: '', page: 4 },
-			{ list: 'favorites', search: '', page: 1 },
-			{ list: sanAndreas, search: "rock & roll, don't stop", page: 2 },
-			{ list: flash.game, search: '', page: 3 },
+			{ list: 'all', search: '' },
+			{ list: 'favorites', search: '' },
+			{ list: sanAndreas, search: "rock & roll, don't stop" },
+			{ list: flash.game, search: '' },
 		];
 
 		for (const place of places) {
@@ -47,8 +47,8 @@ describe('the address of the Listen page', () => {
 	});
 
 	it('shows all stations when someone broke the address', () => {
-		for (const address of ['/?list=gta-ix&page=2.5', '/?station=nope&page=-1', '/?page=abc']) {
-			expect(readBrowsing(open(address))).toEqual({ list: 'all', search: '', page: 1 });
+		for (const address of ['/?list=gta-ix', '/?station=nope', '/?list=&station=']) {
+			expect(readBrowsing(open(address))).toEqual({ list: 'all', search: '' });
 		}
 	});
 });

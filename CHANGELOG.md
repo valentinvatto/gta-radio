@@ -20,7 +20,7 @@ What changed in each version of Grand Theft Radio, for everyone who listens on i
 - 🗂️ **Games are always in reach.** On a computer they stay on the left, each with its number of stations. On a
   phone they are in the row at the top, which stays with you while you scroll.
 - 📱 **Better on a phone.** Bigger covers, and buttons with room for your thumb.
-- 📄 **Ten stations at a time** on a computer, with pages below them. A phone just scrolls.
+- 📻 **A shared link takes you right to the station.** Its game opens, with the station highlighted and in view.
 - 🎬 **The games' pictures moved to Downloads,** one card for each collection.
 - 🎧 **What you saved stays.** Your favorites, your volume, your last station and the links you shared before
   still work.

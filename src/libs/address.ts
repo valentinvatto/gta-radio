@@ -3,13 +3,10 @@ import { findList, getListId } from './catalogue/lists';
 import type { Browsing, RadioStation } from './catalogue/types';
 
 export function readBrowsing(params: URLSearchParams): Browsing {
-	const page = Number(params.get('page'));
-
 	return {
 		// A shared link names only its station, and opens among the others from its game.
 		list: findList(params.get('list')) ?? readStation(params)?.game ?? 'all',
 		search: params.get('search') ?? '',
-		page: Number.isInteger(page) && page > 0 ? page : 1,
 	};
 }
 
@@ -22,13 +19,12 @@ export function readStation(params: URLSearchParams): RadioStation | undefined {
 
 /** The Listen page's address, without what `readBrowsing` would work out by itself. */
 export function buildAddress(
-	{ list = 'all', search = '', page = 1 }: Partial<Browsing>,
+	{ list = 'all', search = '' }: Partial<Browsing>,
 	station: RadioStation | null = null
 ): string {
 	const parts: string[] = [];
 	if (list !== (station?.game ?? 'all')) parts.push(`list=${getListId(list)}`);
 	if (search) parts.push(new URLSearchParams({ search }).toString()); // Spelled as the browser would, so both stay equal.
-	if (page > 1) parts.push(`page=${page}`);
 	if (station) parts.push(`station=${station.key}`);
 
 	return parts.length > 0 ? `/?${parts.join('&')}` : '/';
