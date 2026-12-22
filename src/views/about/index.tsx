@@ -1,3 +1,4 @@
+import { NewTabLink } from '@/components/newTabLink';
 import { SITE } from '@/libs/site';
 
 export function AboutView() {
@@ -36,7 +37,23 @@ export function AboutView() {
 				<h2>Where does the music come from?</h2>
 				<p>
 					From archive.org, where other fans saved it. We don't host the files. They're big and the archive is
-					busy, so a station can take a moment to start.
+					busy, so a station can take a moment to start. And we're not affiliated with Rockstar Games or
+					Take-Two Interactive.
+				</p>
+				<h2>Is a station missing?</h2>
+				<p>
+					<NewTabLink href={`${SITE.repository}/issues`} className="view__link">
+						Tell us on GitHub
+					</NewTabLink>
+					, and we'll tune it in.
+				</p>
+				<h2>Where can I see the source code of this?</h2>
+				<p>
+					All of it is{' '}
+					<NewTabLink href={SITE.repository} className="view__link">
+						on GitHub
+					</NewTabLink>
+					. Have a look around.
 				</p>
 			</div>
 		</div>

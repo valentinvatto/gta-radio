@@ -46,7 +46,6 @@ html {
 		'header' auto
 		'library-bar' auto
 		'content' 1fr
-		'footer' auto
 		/ minmax(0, 1fr);
 	min-height: 100dvh;
 
@@ -54,7 +53,6 @@ html {
 		grid-template:
 			'header header' auto
 			'library content' 1fr
-			'library footer' auto
 			/ var(--library-width) minmax(0, 1fr);
 	}
 
@@ -62,7 +60,6 @@ html {
 		grid-template:
 			'header header header' auto
 			'library content player' 1fr
-			'library footer player' auto
 			/ var(--library-width) minmax(0, 1fr) var(--player-width);
 	}
 

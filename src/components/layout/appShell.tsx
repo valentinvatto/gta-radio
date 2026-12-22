@@ -4,7 +4,6 @@ import { Outlet } from 'react-router';
 import { Library } from './library';
 import { LibraryBar } from './libraryBar';
 import { Player } from './player';
-import { SiteFooter } from './siteFooter';
 import { SiteHeader } from './siteHeader';
 import { TabTitle } from './tabTitle';
 
@@ -28,7 +27,6 @@ export function AppShell() {
 			<main className="app-shell__content" id="content" tabIndex={-1}>
 				<Outlet />
 			</main>
-			<SiteFooter />
 			<div className="app-shell__player">
 				<Player />
 			</div>

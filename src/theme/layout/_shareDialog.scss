@@ -53,8 +53,3 @@
 		padding-top: 0.75rem;
 	}
 }
-
-// The page behind an open dialog stays where it is
-:root:has(.share-dialog[open]) {
-	overflow: hidden;
-}

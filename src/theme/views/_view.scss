@@ -3,7 +3,7 @@
 
 .view {
 	container: view / inline-size;
-	padding: 1.25rem var(--page-margin) 2.5rem;
+	padding: 1.25rem var(--page-margin) 4rem;
 
 	@include mx.desktop {
 		padding-top: 0;
@@ -47,12 +47,12 @@
 	}
 
 	&__note {
-		max-width: 44rem;
 		margin-top: 2rem;
 	}
 
 	&__link {
 		color: var(--color-accent-text);
+		white-space: nowrap; // Its arrow never ends up alone on a line
 		text-decoration: underline;
 		text-underline-offset: 0.2em;
 

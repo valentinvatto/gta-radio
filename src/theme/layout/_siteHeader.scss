@@ -78,26 +78,5 @@
 	// The menu button's icon, not its touch area, lines up with the page's margin
 	&__menu {
 		margin-right: -0.625rem;
-
-		.dropdown.is-right .dropdown-menu {
-			right: 0.625rem;
-			width: min(20rem, 100vw - 2rem);
-		}
-
-		.dropdown-menu .dropdown-content {
-			max-height: calc(100dvh - var(--header-height) - var(--sticky-bottom) - 0.75rem);
-		}
-
-		.dropdown-menu .dropdown-item {
-			min-height: 3rem;
-			padding-inline: 1rem;
-			font-size: 1rem;
-
-			&[aria-current] {
-				box-shadow: inset 3px 0 var(--color-accent);
-				background: var(--color-card-selected);
-				color: var(--color-accent-text);
-			}
-		}
 	}
 }

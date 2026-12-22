@@ -19,7 +19,7 @@ Interactive.
 - **Player** (`src/libs/player/`): the one audio element, which keeps playing while you look around and puts
   each station where the clock says it is.
 - **Pages** (`src/views/`): one folder per page, in React.
-- **Frame** (`src/components/layout/`): what stays around the pages: header, library, player and footer.
+- **Frame** (`src/components/layout/`): what stays around the pages: header, library and player.
 - **Look** (`src/theme/`): [Bulma](https://bulma.io) with our own colours, fonts and Sass.
 - **Pictures** (`public/assets/`): the station covers and game logos, named after the ids in the catalogue.
 - **Commands** (`scripts/`): what sets a version, releases it and puts the site online.

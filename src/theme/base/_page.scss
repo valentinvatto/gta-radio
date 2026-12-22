@@ -31,3 +31,8 @@ img {
 	-webkit-user-drag: none;
 	user-select: none;
 }
+
+// The page behind an open dialog stays where it is
+:root:has(dialog[open]) {
+	overflow: hidden;
+}
