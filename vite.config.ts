@@ -4,6 +4,7 @@ import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
 	plugins: [react()],
+	css: { preprocessorOptions: { scss: { quietDeps: true } } }, // Bulma's own Sass warnings are Bulma's to fix.
 	resolve: {
 		alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
 	},

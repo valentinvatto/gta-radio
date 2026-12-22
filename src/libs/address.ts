@@ -1,14 +1,6 @@
 import { STATIONS } from './catalogue';
 import { findList, getListId } from './catalogue/lists';
-import type { RadioStation, StationList } from './catalogue/types';
-
-export interface Browsing {
-	list: StationList;
-	/** Empty when nobody is searching. A search looks everywhere and leaves the list as it was. */
-	search: string;
-	/** From 1. It may be past the last page: an old link, or a list that got shorter. */
-	page: number;
-}
+import type { Browsing, RadioStation } from './catalogue/types';
 
 export function readBrowsing(params: URLSearchParams): Browsing {
 	const page = Number(params.get('page'));

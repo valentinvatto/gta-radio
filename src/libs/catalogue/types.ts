@@ -32,3 +32,11 @@ export interface RadioStation extends Station {
 }
 
 export type StationList = 'all' | 'favorites' | Game;
+
+export interface Browsing {
+	list: StationList;
+	/** Empty when nobody is searching. A search looks everywhere and leaves the list as it was. */
+	search: string;
+	/** From 1. It may be past the last page: an old link, or a list that got shorter. */
+	page: number;
+}
