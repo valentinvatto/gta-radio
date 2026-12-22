@@ -17,6 +17,11 @@
 @use 'components/iconButton';
 @use 'components/dropdownMenu';
 @use 'components/favoriteButton';
+@use 'components/newTabLink';
 @use 'components/surpriseButton';
 
 // Views: what only one view styles. They come last, so a view can adjust a shared component.
+@use 'views/view';
+@use 'views/listen';
+@use 'views/downloads';
+@use 'views/about';
