@@ -7,6 +7,7 @@ import { SurpriseButton } from '@/components/surpriseButton';
 import { LibraryLink } from './libraryLink';
 
 // Dependencies
+import { useSurprise } from '@/hooks/useSurprise';
 import { buildAddress } from '@/libs/address';
 import { GAMES } from '@/libs/catalogue';
 import { useCurrentList } from './hooks/useCurrentList';
@@ -14,6 +15,7 @@ import { useCurrentList } from './hooks/useCurrentList';
 /** The library on a phone or a tablet: one row that stays in sight while the stations scroll. */
 export function LibraryBar() {
 	const list = useCurrentList();
+	const playSurprise = useSurprise();
 
 	const game = list === 'all' || list === 'favorites' ? null : list;
 
@@ -45,7 +47,7 @@ export function LibraryBar() {
 				<Heart className="library-bar__icon" aria-hidden="true" />
 				Favorites
 			</Link>
-			<SurpriseButton className="library-bar__entry" />
+			<SurpriseButton className="library-bar__entry" onClick={playSurprise} />
 		</nav>
 	);
 }

@@ -2,6 +2,7 @@ import { Menu } from 'lucide-react';
 import { Link, NavLink } from 'react-router';
 import { DropdownMenu } from '@/components/dropdownMenu';
 import { SurpriseButton } from '@/components/surpriseButton';
+import { useSurprise } from '@/hooks/useSurprise';
 import { SupportLinks } from './supportLinks';
 
 // Constants
@@ -12,6 +13,8 @@ const PAGES = [
 ];
 
 export function SiteHeader() {
+	const playSurprise = useSurprise();
+
 	return (
 		<header className="site-header">
 			<Link to="/" className="site-header__brand">
@@ -29,7 +32,7 @@ export function SiteHeader() {
 				))}
 			</nav>
 			<div className="is-hidden-touch">
-				<SurpriseButton className="surprise-button--boxed" />
+				<SurpriseButton className="surprise-button--boxed" onClick={playSurprise} />
 			</div>
 
 			<nav className="site-header__menu is-hidden-desktop" aria-label="Main">
