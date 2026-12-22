@@ -51,44 +51,6 @@ You need [Node](https://nodejs.org) 22.22 or newer.
 If a station says **No signal**, archive.org is busy or down. The site itself is fine: try another station, or
 the same one a minute later.
 
-## Adding a station
-
-1. **Find the recording** on archive.org, and copy its file name exactly, with its extension.
-2. **Add its line** to its game in `src/libs/catalogue/parts/series.ts`. The id is lowercase words with dashes.
-3. **Add its cover** as `public/assets/stations/<game id>/<station id>.svg`. A new game also needs a logo and a
-   background in `public/assets/games/`.
-4. **Play it.** A wrong file name shows only when someone presses play.
-
-## Putting a new version online
-
-Cloudflare Pages serves the `dist` branch as it is. Nobody edits that branch: `pnpm ship` builds the site on
-your computer and pushes it there. It needs [`gh`](https://cli.github.com), signed in.
-
-1. **Set the version** on your branch. The lines under `## Unreleased` in [CHANGELOG.md](CHANGELOG.md) become
-   its release notes:
-
-   ```bash
-   pnpm bump 3.1.0
-   ```
-
-2. **Merge the branch** into `main`, and wait for GitHub's checks there to pass.
-3. **Look before you leap.** This runs every check and changes nothing:
-
-   ```bash
-   git switch main
-   git pull
-   pnpm ship --dry
-   ```
-
-4. **Ship it:**
-
-   ```bash
-   pnpm ship
-   ```
-
-If the release worked but the site didn't go online, run `pnpm ship site` to finish. If Cloudflare shows a
-blank page, its production branch isn't set to `dist`, or it has a build command: it should have none.
-
 ## Development
 
 Run `pnpm dev`, and the page follows your changes as you save. Run `pnpm check` before you open a pull request;
