@@ -106,12 +106,12 @@ html {
 			inset: var(--header-height) auto auto;
 			z-index: auto;
 			display: grid;
+			grid-template: minmax(0, 1fr) / minmax(0, 1fr); // Never taller than the window, so the artwork shrinks instead
 			grid-area: player;
 			align-self: start;
 			height: calc(100dvh - var(--header-height));
 			border-left: 1px solid var(--color-divider);
 			background: var(--color-player);
-			overflow-y: auto;
 		}
 	}
 
