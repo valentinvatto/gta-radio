@@ -1,0 +1,17 @@
+// How far the recording is, and how long it is. Digits of one width, so nothing shakes every second.
+.player-times {
+	display: flex;
+	justify-content: space-between;
+	color: var(--color-text-soft);
+	font-size: 0.8125rem;
+	font-variant-numeric: tabular-nums;
+
+	// Beside the status they are read as one: "12:03 / 58:10"
+	.player-bar__details & {
+		gap: 0.25rem;
+
+		> :last-child::before {
+			content: '/ ';
+		}
+	}
+}

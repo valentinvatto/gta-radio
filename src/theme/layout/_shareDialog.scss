@@ -1,0 +1,60 @@
+// Bulma's modal on the browser's own dialog, which keeps the focus inside and gives it back.
+.share-dialog {
+	--bulma-modal-content-width: 28rem;
+	--bulma-modal-card-head-padding: 1rem 1.5rem;
+	--bulma-modal-card-body-padding: 0.25rem 1.5rem 0;
+	--bulma-modal-card-head-background-color: var(--color-card);
+	--bulma-modal-card-body-background-color: var(--color-card);
+	--bulma-modal-card-foot-background-color: var(--color-card);
+	--bulma-modal-card-title-size: 1.25rem;
+
+	width: 100%;
+	max-width: none;
+	height: 100%;
+	max-height: none;
+	border: none;
+	background: none;
+
+	&[open] {
+		display: flex;
+	}
+
+	&::backdrop {
+		background: color-mix(in srgb, var(--color-canvas) 80%, transparent);
+	}
+
+	.modal-card {
+		width: min(100% - 2rem, var(--bulma-modal-content-width));
+		margin-inline: auto;
+	}
+
+	.modal-card-head {
+		box-shadow: none;
+	}
+
+	.modal-card-title {
+		font-family: var(--font-heading);
+		font-weight: 800;
+	}
+
+	.modal-card-foot {
+		gap: 0.75rem;
+		padding-top: 0.75rem;
+	}
+
+	.button {
+		gap: 0.5rem;
+		min-height: var(--touch-target);
+	}
+
+	// Its room is always there, so the buttons stay where they are when it speaks
+	&__result {
+		min-height: 3.75rem;
+		padding-top: 0.75rem;
+	}
+}
+
+// The page behind an open dialog stays where it is
+:root:has(.share-dialog[open]) {
+	overflow: hidden;
+}

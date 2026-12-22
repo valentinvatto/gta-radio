@@ -5,6 +5,20 @@
 @use 'base/page';
 
 // Layout: the site's frame, from components/layout.
+@use 'layout/player';
+@use 'layout/playerColumn';
+@use 'layout/playerBar';
+@use 'layout/playerNext';
+@use 'layout/playerOptions';
+@use 'layout/playerRange';
+@use 'layout/playerStatus';
+@use 'layout/playerTimes';
+@use 'layout/playerVinyl';
+@use 'layout/playerVolume';
+@use 'layout/playerWaveform';
+@use 'layout/liveButton';
+@use 'layout/playButton';
+@use 'layout/shareDialog';
 
 // Components: the shared ones, from components.
 @use 'components/iconButton';

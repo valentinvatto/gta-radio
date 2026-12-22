@@ -1,0 +1,21 @@
+@use 'bulma/sass/utilities/mixins' as mx;
+
+// The station that is on. The app shell places it: a column on a wide window, a bar at the bottom of any other.
+.player {
+	// The icons that move between stations are solid, like on a stereo
+	.lucide-play,
+	.lucide-pause,
+	.lucide-skip-back,
+	.lucide-skip-forward {
+		fill: currentcolor;
+	}
+
+	// Without a station the bar has nothing to say, but the column invites
+	&--empty {
+		display: none;
+
+		@include mx.fullhd {
+			display: block;
+		}
+	}
+}
