@@ -10,8 +10,8 @@ What changed in each version of Grand Theft Radio, for everyone who listens on i
   behind it, the volume, and the station that comes next. On smaller screens it is the bar at the bottom.
 - 🎚️ **A line you can grab.** The wave under the station shows where you are in the recording. Drag it to move
   around.
-- 🔗 **Every list has its own link.** Copy the address of a game, a search or your favorites page, and it opens
-  the same way for a friend, or for you tomorrow. Back and forward work too.
+- 🔗 **Every list has its own link.** Copy the address of a game or a search, and a friend sees the same
+  stations. Back and forward work too.
 - ⌨️ **Press `/` to search** from anywhere on the page with the stations.
 
 ### Changed
@@ -22,10 +22,7 @@ What changed in each version of Grand Theft Radio, for everyone who listens on i
 - 📱 **Better on a phone.** Bigger covers, and buttons with room for your thumb.
 - 📄 **Ten stations at a time** on a computer, with pages below them. A phone just scrolls.
 - 🎬 **The games' pictures moved to Downloads,** one card for each collection.
-
-### Fixed
-
-- 🎧 **Nothing you saved is lost.** Your favorites, your volume, your last station and the links you shared before
+- 🎧 **What you saved stays.** Your favorites, your volume, your last station and the links you shared before
   still work.
 
 ## 2.0.0 - 2026-12-18

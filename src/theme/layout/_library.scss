@@ -15,6 +15,11 @@
 	scrollbar-width: thin;
 	overscroll-behavior: contain;
 
+	// It ends above the player's bar, or the last links would hide behind it
+	.app-shell--with-station & {
+		height: calc(100dvh - var(--header-height) - var(--sticky-bottom));
+	}
+
 	// Below this, the names need the room
 	@media (min-width: 100rem) {
 		padding-inline: 1.25rem;
