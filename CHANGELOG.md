@@ -4,6 +4,8 @@ What changed in each version of Grand Theft Radio, for everyone who listens on i
 
 ## Unreleased
 
+## 3.0.0 - 2026-12-22
+
 ### New
 
 - 💿 **The player has a place of its own.** On a wide screen it sits on the right, with the cover, the record
