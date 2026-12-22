@@ -3,3 +3,10 @@
 @use '@fontsource-variable/space-grotesk';
 @use '@fontsource-variable/unbounded';
 @use '@fontsource/archivo-black';
+
+// Stands in until Unbounded is there: as wide as it, so the menu next to the site's name doesn't move
+@font-face {
+	font-family: 'Unbounded Fallback';
+	src: local('Arial Black');
+	size-adjust: 118.85%;
+}
