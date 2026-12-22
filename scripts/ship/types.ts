@@ -1,11 +1,40 @@
-export type ShipConfig = { official: string; releaseName: string };
+export type StepName = 'release' | 'site';
 
-export type ShipContext = {
+export interface ShipConfig {
+	/** The only branch that releases. */
+	official: string;
+	/** The release is titled "<name> <version>". */
+	releaseName: string;
+	/** The workflow file that must have passed for the commit. */
+	workflow: string;
+	/** What `pnpm ship` runs, in order. */
+	steps: StepName[];
+	site: {
+		/** Where the build ends up. */
+		folder: string;
+		/** What the host serves. Only the site step writes to it. */
+		branch: string;
+	};
+}
+
+export interface ShipContext {
 	config: ShipConfig;
 	version: string;
-	branch: string;
 	commit: string;
-	repo: string; // owner/name on GitHub
-};
+	/** Empty when HEAD is detached, as it is on a tag. */
+	branch: string;
+}
 
-export type CheckResult = { label: string; ok: boolean; hint: string };
+export interface ShipStep {
+	/** What it does, as `--dry` says it after "would". */
+	plan: string;
+	/** Returns what happened, and where to look. */
+	run: (context: ShipContext) => string;
+}
+
+export interface CheckResult {
+	label: string;
+	ok: boolean;
+	/** How to fix it when it fails. */
+	hint: string;
+}

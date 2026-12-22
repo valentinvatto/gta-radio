@@ -1,8 +1,8 @@
 import { execFileSync } from 'node:child_process';
 
-// Functions
 /**
- * Returns what the program printed. `input` is what it reads from its standard input.
+ * Runs a program and returns what it printed. A failure says what the program itself said. `input` is
+ * what the program reads from its standard input; `env` is added to this process's own.
  * @param {string} program
  * @param {string[]} args
  * @param {{ input?: string, env?: Record<string, string> }} [options]
@@ -23,6 +23,7 @@ export function runProgram(program, args, { input, env } = {}) {
 }
 
 /**
+ * Whether the program runs and succeeds.
  * @param {string} program
  * @param {string[]} args
  * @returns {boolean}
@@ -33,6 +34,6 @@ export function canRunProgram(program, args) {
 
 		return true;
 	} catch {
-		return false; // The caller asked whether it works, so the reason is not its concern.
+		return false; // The caller asks only whether it works, not why
 	}
 }

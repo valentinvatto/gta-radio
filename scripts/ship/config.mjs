@@ -1,8 +1,9 @@
-/** @typedef {import('./types').ShipConfig} ShipConfig */
-
-// What to change when this command is copied to another repository.
-/** @type {ShipConfig} */
+// What to change when this command is copied to another repo
+/** @type {import('./types').ShipConfig} */
 export default {
-	official: 'main', // The only branch that releases.
-	releaseName: 'Grand Theft Radio', // The release is titled "<name> <version>".
+	official: 'main',
+	releaseName: 'Grand Theft Radio',
+	workflow: 'check.yml',
+	steps: ['release', 'site'],
+	site: { folder: 'dist', branch: 'dist' },
 };

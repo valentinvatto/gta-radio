@@ -1,8 +1,7 @@
-import { readVersion } from './parts/versions.mjs';
 import { printMessage } from '../shared/output.mjs';
 import { readChangelogSection } from './parts/changelog.mjs';
+import { readVersion } from './parts/versions.mjs';
 
-// Functions
 /**
  * Prints the current version's CHANGELOG.md section, which becomes the GitHub release's notes.
  * @returns {void}
