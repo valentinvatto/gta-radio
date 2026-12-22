@@ -1,4 +1,3 @@
-// Functions
 /**
  * @param {string} message
  * @returns {void}

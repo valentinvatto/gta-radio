@@ -1,9 +1,12 @@
-# Every pull request, and every change on main: the same checks as `pnpm check`. `pnpm ship` refuses
-# to release a commit that did not pass here.
+# When: every pull request into main, and every change on main.
+# What: the same checks as `pnpm check`, and on a pull request `pnpm version:check` too. It never releases:
+# that is `pnpm ship`, on the maintainer's machine, which refuses a commit that did not pass here on main.
+# To set up: nothing. It needs no secret and no variable.
 name: Check
 
 on:
     pull_request:
+        branches: [main]
     push:
         branches: [main]
 
@@ -18,22 +21,17 @@ jobs:
     check:
         runs-on: ubuntu-latest
         timeout-minutes: 20
-        permissions:
-            contents: read
-            packages: read # Grove, which must also give this repo access in its package settings.
         steps:
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
               with:
                   persist-credentials: false
+            # Before setup-node, which asks pnpm where its store is to cache it.
+            - run: npm install --global "$(node -p "require('./package.json').packageManager")"
             - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
               with:
                   node-version: 22
-                  registry-url: https://npm.pkg.github.com
-                  scope: '@valentinvatto' # Only Grove comes from there.
-            - run: npm install --global "$(node -p "require('./package.json').packageManager")"
+                  cache: pnpm # Keyed on pnpm-lock.yaml.
             - run: pnpm install --frozen-lockfile
-              env:
-                  NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
             - run: pnpm check
 
     # A change to what ships needs a new version. Needs only Node and git, so nothing is installed.
